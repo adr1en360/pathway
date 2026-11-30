@@ -148,38 +148,64 @@
       "id": "SNAP",
       "name": "SNAP (food assistance)",
       "agency": "Indiana FSSA, Division of Family Resources",
-      "in_scope": true
+      "in_scope": true,
+      "expected_tests": [
+        "SNAP_INCOME",
+        "SNAP_RESIDENCY",
+        "SNAP_CATEGORY",
+        "SNAP_CITIZENSHIP"
+      ]
     },
     {
       "id": "WIC",
       "name": "WIC (women, infants and children)",
       "agency": "Indiana State Department of Health",
-      "in_scope": true
+      "in_scope": true,
+      "expected_tests": [
+        "WIC_INCOME",
+        "WIC_RESIDENCY",
+        "WIC_CATEGORY",
+        "WIC_CLINIC"
+      ]
     },
     {
       "id": "MEDICAID_CHIP",
       "name": "Medicaid / CHIP",
       "agency": "Indiana FSSA, OMPP",
-      "in_scope": true
+      "in_scope": true,
+      "expected_tests": [
+        "MEDICAID_INCOME",
+        "MEDICAID_RESIDENCY",
+        "MEDICAID_CATEGORY"
+      ]
     },
     {
       "id": "CCDF",
       "name": "CCDF childcare assistance",
       "agency": "Indiana FSSA, Office of Early Childhood and Out-of-School Learning",
-      "in_scope": true
+      "in_scope": true,
+      "expected_tests": [
+        "CCDF_INCOME",
+        "CCDF_WORK",
+        "CCDF_RESIDENCY"
+      ]
     },
     {
       "id": "SCHOOL_MEALS",
       "name": "Free school meals",
       "agency": "Local education agency, via state direct certification",
-      "in_scope": true
+      "in_scope": true,
+      "expected_tests": [
+        "SCHOOL_MEALS_ELIGIBILITY"
+      ]
     },
     {
       "id": "TANF",
       "name": "TANF cash assistance",
       "agency": "Indiana FSSA, Division of Family Resources",
       "in_scope": false,
-      "note": "Not one of the five in-scope programmes. Seeded only as the source node of the verified two-level chain. Carries no tests of its own in this build."
+      "note": "Not one of the five in-scope programmes. Seeded only as the source node of the verified two-level chain. Carries no tests of its own in this build.",
+      "expected_tests": []
     }
   ],
   "tests": [
@@ -187,7 +213,47 @@
       "id": "SNAP_INCOME",
       "programme": "SNAP",
       "name": "Income test",
-      "kind": "INCOME"
+      "kind": "INCOME",
+      "limits": {
+        "gross": {
+          "1": 1729,
+          "2": 2345,
+          "3": 2960,
+          "4": 3575,
+          "5": 4191,
+          "6": 4806,
+          "7": 5421,
+          "8": 6037
+        },
+        "net": {
+          "1": 1330,
+          "2": 1804,
+          "3": 2277,
+          "4": 2750,
+          "5": 3224,
+          "6": 3697,
+          "7": 4170,
+          "8": 4644
+        },
+        "max_allotment": {
+          "1": 306,
+          "2": 562,
+          "3": 808,
+          "4": 1023,
+          "5": 1217,
+          "6": 1463,
+          "7": 1616,
+          "8": 1841
+        },
+        "per_additional": {
+          "gross": 616,
+          "net": 474,
+          "max_allotment": 225
+        },
+        "source": "in_dfr_snap_income",
+        "basis": "gross_monthly",
+        "rule": "Most households must meet both gross and net income limits."
+      }
     },
     {
       "id": "SNAP_RESIDENCY",
@@ -211,7 +277,36 @@
       "id": "WIC_INCOME",
       "programme": "WIC",
       "name": "Income test (adjunctive route available)",
-      "kind": "INCOME"
+      "kind": "INCOME",
+      "limits": {
+        "annual": {
+          "1": 29526,
+          "2": 40034,
+          "3": 50542,
+          "4": 61050,
+          "5": 71558,
+          "6": 82066,
+          "7": 92574,
+          "8": 103082
+        },
+        "monthly": {
+          "1": 2461,
+          "2": 3337,
+          "3": 4212,
+          "4": 5088,
+          "5": 5964,
+          "6": 6839,
+          "7": 7715,
+          "8": 8591
+        },
+        "per_additional": {
+          "annual": 10508,
+          "monthly": 876
+        },
+        "source": "in_wic_eligibility",
+        "basis": "annual",
+        "rule": "2026 WIC Income Guidelines; if pregnant, count yourself as two."
+      }
     },
     {
       "id": "WIC_RESIDENCY",
@@ -670,7 +765,44 @@
         "max_allotment": 1023
       },
       "source": "in_dfr_snap_income",
-      "notes": "If every member of the household receives SSI or TANF cash assistance, income limits do not apply."
+      "notes": "If every member of the household receives SSI or TANF cash assistance, income limits do not apply.",
+      "table": {
+        "gross": {
+          "1": 1729,
+          "2": 2345,
+          "3": 2960,
+          "4": 3575,
+          "5": 4191,
+          "6": 4806,
+          "7": 5421,
+          "8": 6037
+        },
+        "net": {
+          "1": 1330,
+          "2": 1804,
+          "3": 2277,
+          "4": 2750,
+          "5": 3224,
+          "6": 3697,
+          "7": 4170,
+          "8": 4644
+        },
+        "max_allotment": {
+          "1": 306,
+          "2": 562,
+          "3": 808,
+          "4": 1023,
+          "5": 1217,
+          "6": 1463,
+          "7": 1616,
+          "8": 1841
+        },
+        "per_additional": {
+          "gross": 616,
+          "net": 474,
+          "max_allotment": 225
+        }
+      }
     },
     "WIC": {
       "household_4": {
@@ -679,7 +811,33 @@
         "weekly": 1175
       },
       "source": "in_wic_eligibility",
-      "notes": "2026 WIC Income Guidelines. If pregnant, count yourself as two."
+      "notes": "2026 WIC Income Guidelines. If pregnant, count yourself as two.",
+      "table": {
+        "annual": {
+          "1": 29526,
+          "2": 40034,
+          "3": 50542,
+          "4": 61050,
+          "5": 71558,
+          "6": 82066,
+          "7": 92574,
+          "8": 103082
+        },
+        "monthly": {
+          "1": 2461,
+          "2": 3337,
+          "3": 4212,
+          "4": 5088,
+          "5": 5964,
+          "6": 6839,
+          "7": 7715,
+          "8": 8591
+        },
+        "per_additional": {
+          "annual": 10508,
+          "monthly": 876
+        }
+      }
     },
     "CCDF": {
       "test": "135% or less of the Sliding Fee Scale",

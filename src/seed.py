@@ -49,12 +49,14 @@ def lit(v):
         return repr(v)
     if isinstance(v, list):
         return "[" + ", ".join(lit(x) for x in v) + "]"
+    if isinstance(v, dict):
+        return json.dumps(json.dumps(v, separators=(",", ":"), sort_keys=True))
     return json.dumps(str(v))
 
 
 def node(label, attrs, skip=()):
     """MERGE a node by id and SET its properties (lists become Cypher lists)."""
-    flat = {k: v for k, v in attrs.items() if not isinstance(v, dict) and k not in skip}
+    flat = {k: v for k, v in attrs.items() if k not in skip}
     sets = ", ".join(f"n.{k} = {lit(v)}" for k, v in flat.items() if k != "id")
     head = f'MERGE (n:{label} {{id: {lit(attrs["id"])}}})'
     return f"{head} SET {sets}" if sets else head
