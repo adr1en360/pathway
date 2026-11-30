@@ -1,0 +1,721 @@
+id,location_type,url,organization_id,name,alternate_name,description,transportation,latitude,longitude,external_identifier,external_identifier_type
+loc-885,physical,,org-780706be,Gleaners Food Bank of Indiana,,,,39.7467,-86.2283,885,feedam-resource-id
+loc-5391,physical,,org-7d13126e,Westside Church of the Nazarene,,,,39.81077,-86.32665,5391,feedam-resource-id
+loc-5393,physical,,org-759a28a0,Bridgeport Central Baptist Church Food Pantry,,,,39.72086,-86.32712,5393,feedam-resource-id
+loc-5706,physical,,org-031a2c2c,Midwest Food Bank,,,,39.67254,-86.19338,5706,feedam-resource-id
+loc-5707,physical,,org-8795d1c8,Gleaners Community Cupboard Southwest,,,,39.72389,-86.26842,5707,feedam-resource-id
+loc-5708,physical,,org-e3db967e,Brightwood Community Center Food Pantry,,,,39.80713,-86.09958,5708,feedam-resource-id
+loc-5709,physical,,org-2ce743e8,Central Christian Church Food Pantry,,,,39.77134,-86.15703,5709,feedam-resource-id
+loc-5710,physical,,org-ae8234ea,Hunger Inc.,,,,39.67607,-86.13145,5710,feedam-resource-id
+loc-5711,physical,,org-a696e2fa,Centenary Christian Church Food Pantry,,,,39.77369,-86.10949,5711,feedam-resource-id
+loc-5712,physical,,org-2f45d128,Salvation Army Fountain Square Corps,,,,39.7368,-86.09586,5712,feedam-resource-id
+loc-5713,physical,,org-90459620,Northwood Christian Church Food Pantry,,,,39.82813,-86.13499,5713,feedam-resource-id
+loc-5714,physical,,org-a9fc4fab,New Bethel Baptist Church,,,,39.78363,-86.16187,5714,feedam-resource-id
+loc-5715,physical,,org-7dda620e,Mt. Olive Missionary Baptist Church,,,,39.78363,-86.16187,5715,feedam-resource-id
+loc-5716,physical,,org-fd4f9990,Carters Memorial Baptist Church,,,,39.82307,-86.17307,5716,feedam-resource-id
+loc-5717,physical,,org-32595d9c,Metropolitan Baptist Center,,,,39.77134,-86.15703,5717,feedam-resource-id
+loc-5718,physical,,org-7f17e756,Linwood Christian Church Food Pantry,,,,39.77369,-86.10949,5718,feedam-resource-id
+loc-5719,physical,,org-26e91b18,Forest Manor United Methodist - Food Pantry,,,,39.80713,-86.09958,5719,feedam-resource-id
+loc-5720,physical,,org-bd7b4202,Fellowship Baptist Church,,,,39.77369,-86.10949,5720,feedam-resource-id
+loc-5721,physical,,org-10e5d174,Emmaus Lutheran Food Pantry,,,,39.7368,-86.09586,5721,feedam-resource-id
+loc-5722,physical,,org-18e47820,Community Caring and Sharing,,,,39.72389,-86.26842,5722,feedam-resource-id
+loc-5723,physical,,org-786018d2,Capitol City Seventh-day Adventist Church Community Service,,,,39.72311,-86.0004,5723,feedam-resource-id
+loc-5724,physical,,org-a43051d8,Cathedral Soup Kitchen and Food Pantry,,,,39.78363,-86.16187,5724,feedam-resource-id
+loc-5725,physical,,org-d87a7242,Mary Rigg Neighborhood Center,,,,39.69288,-86.23664,5725,feedam-resource-id
+loc-5726,physical,,org-45f1fa6a,Dayspring Center Food Pantry,,,,39.78363,-86.16187,5726,feedam-resource-id
+loc-5727,physical,,org-816752d8,God's Bounty Food Pantry,,,,39.72311,-86.0004,5727,feedam-resource-id
+loc-5728,physical,,org-232d7780,University United Methodist Church  Feed My Sheep,,,,39.8487,-86.20045,5728,feedam-resource-id
+loc-5729,physical,,org-92320768,Augusta Christian Church & Powerhouse International Christian Church Food Pantry,,,,39.89769,-86.23253,5729,feedam-resource-id
+loc-5730,physical,,org-e1f12d50,HVAF – Helping Veterans And Families,,,,39.77134,-86.15703,5730,feedam-resource-id
+loc-5731,physical,,org-a7b455e4,Westminster Neighborhood Ministries,,,,39.77369,-86.10949,5731,feedam-resource-id
+loc-5732,physical,,org-13ef1432,Oasis of Hope Southern Baptist Food Pantry,,,,39.80713,-86.09958,5732,feedam-resource-id
+loc-5733,physical,,org-609d3b3e,Purpose Of Life Ministries,,,,39.79088,-86.21477,5733,feedam-resource-id
+loc-5734,physical,,org-dcbca58a,Southeastern Church of Christ Food Pantry,,,,39.7368,-86.09586,5734,feedam-resource-id
+loc-5735,physical,,org-da456f58,Capitol City Seventh-day Adventist Church Food Pantry,,,,39.82813,-86.13499,5735,feedam-resource-id
+loc-5736,physical,,org-fa054366,The Cross Church - Father's Table,,,,39.67607,-86.13145,5736,feedam-resource-id
+loc-5737,physical,,org-9d61de78,Mt Pleasant M.B. Church Pantry,,,,39.89769,-86.23253,5737,feedam-resource-id
+loc-5738,physical,,org-7e317e08,Boulevard Place Food Pantry,,,,39.82307,-86.17307,5738,feedam-resource-id
+loc-171955,physical,,org-4c64b2a6,Vineyard Life Church,,,,39.7751197,-86.2718043,171955,feedam-resource-id
+loc-172184,physical,,org-6c56e580,Capital City Church of Christ,,,,39.8327719,-86.0107023,172184,feedam-resource-id
+loc-172373,physical,,org-1f7ae8a0,Roberts Park UMC,,,,39.773014,-86.1536665,172373,feedam-resource-id
+loc-172452,physical,,org-663677a2,Zion Hope Church,,,,39.8410368,-86.0662224,172452,feedam-resource-id
+loc-172748,physical,,org-ccfa8362,Shiloh Missionary Baptist Church,,,,39.8264542,-86.0970045,172748,feedam-resource-id
+loc-172934,physical,,org-fd66fcda,Deliverance Temple COGIC,,,,39.8377123,-86.0154857,172934,feedam-resource-id
+loc-173231,physical,,org-bb539c28,Resurrection Lutheran Church,,,,39.6502068,-86.150613,173231,feedam-resource-id
+loc-173701,physical,,org-7128da80,Christamore House,,,,39.7753796,-86.2013808,173701,feedam-resource-id
+loc-173758,physical,,org-f2cbd3b6,Light of the World Christian Church,,,,39.8404985,-86.190008,173758,feedam-resource-id
+loc-174230,physical,,org-ba0c02c8,Liberation AME Zion Outreach Ministry,,,,39.8431821,-86.1282163,174230,feedam-resource-id
+loc-174265,physical,,org-58914240,Lincoln Veteran Apartments,,,,39.7760029,-86.2058043,174265,feedam-resource-id
+loc-174287,physical,,org-19808e26,Plentiful Harvest Food Pantry - Food Distribution Center,,,,39.637739,-86.205031,174287,feedam-resource-id
+loc-174502,physical,,org-47346778,Saints Peter and Paul Cathedral,,,,39.7854004,-86.1568281,174502,feedam-resource-id
+loc-175020,physical,,org-f79a0298,Success Center at East,,,,39.8352499,-85.9891101,175020,feedam-resource-id
+loc-175161,physical,,org-2e9532e8,Pathway Resource Center,,,,39.8219535,-85.9901241,175161,feedam-resource-id
+loc-175269,physical,,org-b5df3b4a,Edna Martin Christian Center,,,,39.8030534,-86.1190772,175269,feedam-resource-id
+loc-175296,physical,,org-f8e12cb0,Breeding Tabernacle C.M.E Church,,,,39.8234744,-86.0823951,175296,feedam-resource-id
+loc-176061,physical,,org-d4914fe8,Marion County Agency on Aging,,,,39.769421,-86.154032,176061,feedam-resource-id
+loc-178966,physical,,org-e1f12d50,HVAF - Helping Veterans and Families,,,,39.7809958,-86.156226,178966,feedam-resource-id
+loc-178999,physical,,org-b66117a2,Jane Pauley - Community Health Pavilion,,,,39.79542,-86.0473,178999,feedam-resource-id
+loc-179862,physical,,org-e984e828,New Era Church,,,,39.8099405,-86.1681219,179862,feedam-resource-id
+loc-180585,physical,,org-27d00b2a,Ebenezer Missionary Baptist Church,,,,39.7932903,-86.1870511,180585,feedam-resource-id
+loc-180610,physical,,org-b0a109b0,Life Church-Eagle Creek Hunger Relief,,,,39.8607829,-86.2699222,180610,feedam-resource-id
+loc-180749,physical,,org-4b7d9768,Sabeel'Ul Faoz Islamic Association of Indianapolis,,,,39.81541,-86.32191,180749,feedam-resource-id
+loc-181111,physical,,org-84b86af0,DaVine Outreach dba True Vine MBC,,,,39.8301678,-86.1229262,181111,feedam-resource-id
+loc-181473,physical,,org-559b47d6,Salvation Army Harbor Lights,,,,39.8009928,-86.2180929,181473,feedam-resource-id
+loc-181967,physical,,org-0079b386,Uplifting Spirits Church in Christ,,,,39.8385235,-86.1262172,181967,feedam-resource-id
+loc-182117,physical,,org-40a2c5d0,State Of Indiana - Food Distribution Center,,,,39.767889,-86.16587729999999,182117,feedam-resource-id
+loc-182357,physical,,org-a9467372,Northwood Christian Church,,,,39.8393554,-86.1510947,182357,feedam-resource-id
+loc-183069,physical,,org-9642dc48,Eastern Star Care Center (JEWEL Human Services),,,,39.8158741,-86.0698877,183069,feedam-resource-id
+loc-183685,physical,,org-84413b5a,ICAN Food Pantry at Downey Avenue,,,,39.768368099999996,-86.0761146,183685,feedam-resource-id
+loc-183836,physical,,org-2971edd0,Rock of the World Salt of the Earth,,,,39.8280841,-86.0116471,183836,feedam-resource-id
+loc-184023,physical,,org-7d13126e,Westside Church of the Nazarene,,,,39.779855,-86.3133828,184023,feedam-resource-id
+loc-184403,physical,,org-11f601e2,Mount Pleasant Missionary Baptist Church,,,,39.8668586,-86.2479579,184403,feedam-resource-id
+loc-184556,physical,,org-254f8706,Lakeview Church,,,,39.7666532,-86.2642853,184556,feedam-resource-id
+loc-184616,physical,,org-d6d758eb,Christ United Methodist Church,,,,39.6416264,-86.1323018,184616,feedam-resource-id
+loc-184625,physical,,org-767f9ece,Monarca Academy,,,,39.8144401,-86.2577751,184625,feedam-resource-id
+loc-184913,physical,,org-aaa22c72,Bethel United Methodist Church,,,,39.8462627,-86.2520641,184913,feedam-resource-id
+loc-184956,physical,,org-6b5a355a,One More Neighborhood Market,,,,39.9202984,-86.1156163,184956,feedam-resource-id
+loc-185117,physical,,org-07459028,FHL Community Training Center,,,,39.8301285,-86.18237979999999,185117,feedam-resource-id
+loc-185310,physical,,org-162b5094,Bethel Family Worship Center,,,,39.763418,-86.251172,185310,feedam-resource-id
+loc-185615,physical,,org-5298a834,Lighthouse Baptist Church,,,,39.7400349,-86.0455107,185615,feedam-resource-id
+loc-186278,physical,,org-37517592,Metro Baptist Center,,,,39.7805033,-86.1561387,186278,feedam-resource-id
+loc-186641,physical,,org-c6d419ec,Brown Bag Ministries,,,,39.8158819,-86.2607419,186641,feedam-resource-id
+loc-187604,physical,,org-2c60f48a,Douglass Park - Indy Parks,,,,39.8037238,-86.1315478,187604,feedam-resource-id
+loc-187759,physical,,org-1a9edfc2,St. John's Missionary Baptist,,,,39.7905767,-86.1350056,187759,feedam-resource-id
+loc-187925,physical,,org-480af15c,Good News Ministries,,,,39.768605,-86.1170447,187925,feedam-resource-id
+loc-188240,physical,,org-07990c9a,Providence Cristo Rey High School Food Pantry,,,,39.7273467,-86.1474585,188240,feedam-resource-id
+loc-188663,physical,,org-0b7f4962,Indiana Youth Group - Main Office,,,,39.8229806,-86.1564462,188663,feedam-resource-id
+loc-189780,physical,,org-00d71b78,Gleaners Food Bank of Indiana Drive-Thru Pantry - Waldemere Ave,,,,39.7107011,-86.2605341,189780,feedam-resource-id
+loc-189879,physical,,org-a40d9ca8,Christ Church Apostolic,,,,39.8776169,-86.1867136,189879,feedam-resource-id
+loc-190169,physical,,org-668fa8d8,HVAF Indianapolis,,,,39.7811504,-86.1564484,190169,feedam-resource-id
+loc-190651,physical,,org-1370a9e2,Circle City Relief at School 60,,,,39.8168485,-86.154906,190651,feedam-resource-id
+loc-190666,physical,,org-ff70edd8,Westminster Neighborhood Services - Indianapolis,,,,39.7714092,-86.122129,190666,feedam-resource-id
+loc-190897,physical,,org-e8521830,Perry Township Academic Center,,,,39.66431,-86.12322,190897,feedam-resource-id
+loc-191436,physical,,org-ec503c70,Shiloh Missionary Baptist Church Inc Food Pantry,,,,39.8264797,-86.0972327,191436,feedam-resource-id
+loc-191837,physical,,org-d0063e20,Indianapolis Metropolitan High School: Puma Pantry,,,,39.7736017,-86.1918624,191837,feedam-resource-id
+loc-191846,physical,,org-44f2bb00,Emmaus Food Pantry,,,,39.7505877,-86.136643,191846,feedam-resource-id
+loc-191940,physical,,org-95c93f96,Shortridge High School,,,,39.8181082,-86.1552244,191940,feedam-resource-id
+loc-191974,physical,,org-b76a39c4,Caring Place,,,,39.81012,-86.00871,191974,feedam-resource-id
+loc-192346,physical,,org-9e058bc4,Barnes UMC - You Feed Them Missional Pantry,,,,39.8104682,-86.1765335,192346,feedam-resource-id
+loc-193126,physical,,org-941f9382,Antioch Fountain of Grave,,,,39.8144214,-86.14453,193126,feedam-resource-id
+loc-193512,physical,,org-e181c34e,Church of the Living Water Pantry at Meadowlark Apts,,,,39.8347014,-86.0031875,193512,feedam-resource-id
+loc-193526,physical,,org-3f0e9df9,Tabernacle Presbyterian Church - Open Door Cafe,,,,39.8179543,-86.1506335,193526,feedam-resource-id
+loc-194417,physical,,org-fae80c14,Christel House at Manual,,,,39.7333845,-86.1521237,194417,feedam-resource-id
+loc-194807,physical,,org-610dba78,Crooked Creek Food Pantry,,,,39.8818727,-86.2117587,194807,feedam-resource-id
+loc-194908,physical,,org-3eeebb92,Turning Point Family Worship Center,,,,39.8395199,-86.0087376,194908,feedam-resource-id
+loc-195479,physical,,org-704982fe,SVDP Love Your Neighbor Center (LYNC),,,,39.7330639,-86.1154427,195479,feedam-resource-id
+loc-195553,physical,,org-2d332973,Servants Heart of Indy Inc - Elmwood Ave,,,,39.7066078,-86.0718595,195553,feedam-resource-id
+loc-195702,physical,,org-0cb26120,New Wineskin Ministries,,,,39.82394,-86.23543,195702,feedam-resource-id
+loc-196388,physical,,org-25b8f800,The Salvation Army Eagle Creek,,,,39.83364,-86.2711,196388,feedam-resource-id
+loc-196475,physical,,org-53992892,Lynhurst Baptist Church,,,,39.7491725,-86.2506189,196475,feedam-resource-id
+loc-196755,physical,,org-011c707c,CAFE Community Coolers at VOICES,,,,39.8226917,-86.0004387,196755,feedam-resource-id
+loc-197880,physical,,org-e69bca0e,Greater Morning Star Baptist Church,,,,39.7990925,-86.1483252,197880,feedam-resource-id
+loc-197897,physical,,org-5c708f3e,R.I.S.E Learning Center Pantry,,,,39.6889159,-86.1379107,197897,feedam-resource-id
+loc-198235,physical,,org-43c6d7ea,Zion Tabernacle Apostolic Faith Church,,,,39.8304654,-86.1012578,198235,feedam-resource-id
+loc-198387,physical,,org-785e7388,Stout Field Elementary School: Star Pantry,,,,39.7322809,-86.2264894,198387,feedam-resource-id
+loc-198570,physical,,org-26381006,Dalton's Food Pantry,,,,39.780889,-86.2142736,198570,feedam-resource-id
+loc-198735,physical,,org-6f5f3348,New Day Pentecostal Church,,,,39.782381,-86.1934333,198735,feedam-resource-id
+loc-198792,physical,,org-588c74c2,Powerhouse International Ministries/Augusta Christian Church,,,,39.881008,-86.2185233,198792,feedam-resource-id
+loc-199503,physical,,org-f9316bbe,Harmonie Hearts Community Services - Indianapolis,,,,39.768596,-86.2519148,199503,feedam-resource-id
+loc-200768,physical,,org-b680f708,Indianapolis South Side Church of the Nazarene,,,,39.693512,-86.1185612,200768,feedam-resource-id
+loc-201355,physical,,org-77067d06,Mid-North Food Pantry,,,,39.81649,-86.1563061,201355,feedam-resource-id
+loc-202103,physical,,org-a0e08db0,Gleaners Food Pantry,,,,39.7106552,-86.260878,202103,feedam-resource-id
+loc-202215,physical,,org-9a960120,Billie's Food Pantry,,,,39.7512763,-86.1918823,202215,feedam-resource-id
+loc-202464,physical,,org-930d560e,Old Bethel and Partners Food Pantry,,,,39.7971099,-86.0258502,202464,feedam-resource-id
+loc-202642,physical,,org-6b042198,Southport Heights Christian Church,,,,39.6623481,-86.1122285,202642,feedam-resource-id
+loc-203084,physical,,org-dd73114c,Living Word Baptist Church,,,,39.7971092,-86.086109,203084,feedam-resource-id
+loc-203348,physical,,org-fde249f6,Ivy Tech - Lawrence Campus,,,,39.8618962,-86.0051117,203348,feedam-resource-id
+loc-203354,physical,,org-31e80e67,City of Indianapolis - Indy Parks and Recreation,,,,39.8021695,-86.1941016,203354,feedam-resource-id
+loc-203838,physical,,org-dd530e1e,Glick Thompson Village Apartments,,,,39.6916282,-86.1552851,203838,feedam-resource-id
+loc-204047,physical,,org-648a0ca8,Faith United Church of Christ,,,,39.6942881,-86.0966979,204047,feedam-resource-id
+loc-204048,physical,,org-041b6668,Ivy Tech Community College - Indianapolis,,,,39.8039,-86.15817,204048,feedam-resource-id
+loc-204101,physical,,org-8160358a,St. Simon the Apostle Catholic Church - Food Pantry,,,,39.9049562,-85.9551581,204101,feedam-resource-id
+loc-204221,physical,,org-c09c4098,Henry W Longfellow IPS 28,,,,39.7592305,-86.1364969,204221,feedam-resource-id
+loc-204291,physical,,org-683e9440,Julian Center,,,,39.7936363,-86.1569379,204291,feedam-resource-id
+loc-204364,physical,,org-f89d37d8,Liberty Baptist Church,,,,39.8303875,-86.3386022,204364,feedam-resource-id
+loc-204436,physical,,org-da6de572,Mt Pleasant Baptist Church Great Oak,,,,39.6916137,-86.2430091,204436,feedam-resource-id
+loc-204778,physical,,org-5b978aeb,Garfield Park Baptist Church,,,,39.7310011,-86.1254481,204778,feedam-resource-id
+loc-204868,physical,,org-29824b58,Enlace Academy,,,,39.8228315,-86.2618289,204868,feedam-resource-id
+loc-205516,physical,,org-ef3bebc4,Brightwood Community Center,,,,39.7973224,-86.1346792,205516,feedam-resource-id
+loc-205779,physical,,org-c9ab090e,Chapelwood Elementary School: Farmer's Market Food Pantry,,,,39.78188,-86.28785,205779,feedam-resource-id
+loc-205835,physical,,org-5093c1ca,Community Cupboard of Lawrence,,,,39.8276727,-86.044157,205835,feedam-resource-id
+loc-205976,physical,,org-33829f40,Pike High School: Pike Red Zone Pantry,,,,39.8755613,-86.2550802,205976,feedam-resource-id
+loc-206118,physical,,org-b937f270,Avondale Meadows YMCA,,,,39.8282572,-86.1153137,206118,feedam-resource-id
+loc-206193,physical,,org-372c2978,Victory in the City,,,,39.7662157,-86.2044763,206193,feedam-resource-id
+loc-206578,physical,,org-1eb3ef90,"New Direction Christian Church, Inc.",,,,39.8259757,-86.0782071,206578,feedam-resource-id
+loc-206639,physical,,org-284ec6a8,Church of the Living Water Pantry at Blackburn Terrace,,,,39.8125413,-86.1246015,206639,feedam-resource-id
+loc-206712,physical,,org-9297489a,St. Christopher Catholic Church,,,,39.7864569,-86.2511874,206712,feedam-resource-id
+loc-206746,physical,,org-6746e9c6,SENSE Charter School Family Food Pantry,,,,39.7458708,-86.1406732,206746,feedam-resource-id
+loc-207167,physical,,org-560a7e0a,IUI: PAWS Pantry @ IUI,,,,39.7739985,-86.1760547,207167,feedam-resource-id
+loc-207381,physical,,org-9afc93cb,Tabernacle of Hope SDA,,,,39.8644313,-86.199993,207381,feedam-resource-id
+loc-207654,physical,,org-dce1cba6,Jane Pauley-Castleton Clinic,,,,39.8970423,-86.0460852,207654,feedam-resource-id
+loc-207836,physical,,org-53d9f286,Jane Pauley-Arlington Health Clinic,,,,39.7863521,-86.0638314,207836,feedam-resource-id
+loc-207914,physical,,org-b5ccf3f5,Damien Center,,,,39.7674388,-86.1345967,207914,feedam-resource-id
+loc-207927,physical,,org-d7dd2e2e,North UMC - Bread and Bowl,,,,39.825512,-86.157581,207927,feedam-resource-id
+loc-208036,physical,,org-fdb795e8,Harshman Magnet Middle School: Viking Galley Food Pantry,,,,39.7805303,-86.1325516,208036,feedam-resource-id
+loc-208368,physical,,org-b645f97a,CAFE Community Coolers at Ransburg YMCA,,,,39.7788856,-86.0397262,208368,feedam-resource-id
+loc-208647,physical,,org-c2a2a7ac,Indiana School for the Deaf,,,,39.8360132,-86.1363711,208647,feedam-resource-id
+loc-209029,physical,,org-db2b7097,Compassion Temple Church of God in Christ Inc.,,,,39.8180756,-86.0782722,209029,feedam-resource-id
+loc-209033,physical,,org-1e0563b2,First Samuel Missionary Baptist,,,,39.7860538,-86.2032801,209033,feedam-resource-id
+loc-209321,physical,,org-8b7bdafc,Pilgrim Lutheran Church,,,,39.93293299999999,-86.159515,209321,feedam-resource-id
+loc-209587,physical,,org-1880bce2,Believers of Faith Missionary Baptist Church,,,,39.8353195,-86.2120338,209587,feedam-resource-id
+loc-209737,physical,,org-ecbfd738,Hope Christian Community Center,,,,39.7942145,-86.124716,209737,feedam-resource-id
+loc-210105,physical,,org-c4d408f6,Christ our King,,,,39.8055351,-86.1699145,210105,feedam-resource-id
+loc-210280,physical,,org-0672a390,Children's Bureau Inc. - Indianapolis,,,,39.8964346,-86.1692382,210280,feedam-resource-id
+loc-210520,physical,,org-d3f3d9d8,Life Connect Ministries,,,,39.8686984,-86.2385062,210520,feedam-resource-id
+loc-210523,physical,,org-6f898068,St. Vincent De Paul Food Pantry,,,,39.8101149,-86.1143575,210523,feedam-resource-id
+loc-210717,physical,,org-13fc4360,MTCA Holy Angels Catholic School,,,,39.8068956,-86.1732549,210717,feedam-resource-id
+loc-210779,physical,,org-9cde1a6a,Servant's Heart of Indy,,,,39.67889,-86.1299337,210779,feedam-resource-id
+loc-210965,physical,,org-b800ede6,Iglesia Tierra Prometida Food Pantry,,,,39.7966278,-86.0734697,210965,feedam-resource-id
+loc-211319,physical,,org-96235a30,First Samuel Church (W)Holistic Ministries,,,,39.7861605,-86.2034978,211319,feedam-resource-id
+loc-211324,physical,,org-06b7e562,Share Pantry Diversity Church,,,,39.736897,-86.1563558,211324,feedam-resource-id
+loc-211504,physical,,org-69ed89de,Crooked Creek,,,,39.881172,-86.2086453,211504,feedam-resource-id
+loc-211519,physical,,org-1ecddaa6,Carl Wilde School 79,,,,39.8173554,-86.2450522,211519,feedam-resource-id
+loc-211642,physical,,org-e38023a6,One Body Ministries,,,,39.720673,-86.1349377,211642,feedam-resource-id
+loc-211819,physical,,org-8cfacaf8,Nora Elementary: Nora Elementary Panther Cub Food Pantry,,,,39.9198037,-86.1434904,211819,feedam-resource-id
+loc-212438,physical,,org-c2a26588,Warren Township Sonny Day Community Center,,,,39.7828399,-86.01786,212438,feedam-resource-id
+loc-212536,physical,,org-bc14477e,Clay Township Trustee Office,,,,39.9435303,-86.1453252,212536,feedam-resource-id
+loc-212576,physical,,org-9f871854,SoBro Community Church,,,,39.8399469,-86.1303934,212576,feedam-resource-id
+loc-212671,physical,,org-71b02cb0,Arsenal Technical High School: Titan's Table Pantry,,,,39.7768249,-86.132781,212671,feedam-resource-id
+loc-212713,physical,,org-48d2308a,The Path School (formerly Stephen Foster),,,,39.7760893,-86.2213286,212713,feedam-resource-id
+loc-212817,physical,,org-a9eb3b1c,Hawthorne Community Center,,,,39.7677118,-86.2017628,212817,feedam-resource-id
+loc-213166,physical,,org-f9a72f48,Holy Family Shelter,,,,39.7791388,-86.2049416,213166,feedam-resource-id
+loc-213198,physical,,org-2b089ff3,Changing Lives Through Jesus Christ Ministries - Main Location,,,,39.7793532,-86.09846,213198,feedam-resource-id
+loc-213209,physical,,org-09971bb8,Barney Kroger Pantry at Daniel Webster School 46,,,,39.7466186,-86.1899626,213209,feedam-resource-id
+loc-213440,physical,,org-3970eaa0,Pilgrim Missionary Baptist Church,,,,39.8104069,-86.1798646,213440,feedam-resource-id
+loc-213584,physical,,org-346ad2e0,Church of the Living Water,,,,39.7701149,-86.0086018,213584,feedam-resource-id
+loc-214223,physical,,org-1f340cce,Praise and Worship Ministries,,,,39.7816819,-86.0980095,214223,feedam-resource-id
+loc-214352,physical,,org-149e66d8,Community Fairbanks Recovery Housing,,,,39.9082687,-86.088225,214352,feedam-resource-id
+loc-214482,physical,,org-8a675ef0,The Ross Foundation,,,,39.8330857,-86.011659,214482,feedam-resource-id
+loc-214561,physical,,org-873264c8,MTCA Central Catholic School,,,,39.72492,-86.13719,214561,feedam-resource-id
+loc-215056,physical,,org-c7e1646e,Deliverance Temple Client Choice Food Pantry,,,,39.70259,-86.25853,215056,feedam-resource-id
+loc-215258,physical,,org-c0770e32,IPS # 54 Brookside Elementary,,,,39.7822264,-86.112339,215258,feedam-resource-id
+loc-215271,physical,,org-cfc7b148,God's Bounty Inc.,,,,39.7035029,-86.0072773,215271,feedam-resource-id
+loc-215371,physical,,org-aaa8be38,Judah International Evangelistic Ministries,,,,39.7074567,-86.1507818,215371,feedam-resource-id
+loc-215514,physical,,org-68ba4810,Jane Pauley - 16th St Clinic,,,,39.788182,-86.0775248,215514,feedam-resource-id
+loc-215632,physical,,org-ef0dbd62,MTCA St. Philip Neri Catholic School,,,,39.77557,-86.1175681,215632,feedam-resource-id
+loc-216595,physical,,org-555b973a,The Salvation Army - Shelby Street Corps,,,,39.7368,-86.09586,216595,feedam-resource-id
+loc-216610,physical,,org-0d7938d0,The Salvation Army - N High School Road Corps,,,,39.84796,-86.26936,216610,feedam-resource-id
+loc-217260,physical,,org-7d401ac4,The Salvation Army - E Washington,,,,39.78363,-86.16187,217260,feedam-resource-id
+loc-217265,physical,,org-e23c41e8,The Salvation Army - E Washington Street,,,,39.78314,-86.04444,217265,feedam-resource-id
+loc-218539,physical,,org-c3d8324a,The Salvation Army - N Alabama,,,,39.77134,-86.15703,218539,feedam-resource-id
+loc-218901,physical,,org-86276b30,Hodge-Daniels Food Pantry,,,,39.7505722,-86.136467,218901,feedam-resource-id
+loc-218916,physical,,org-f6ed6400,Community Cupboard Southwest,,,,39.7104492,-86.2609558,218916,feedam-resource-id
+loc-218974,physical,,org-6f898068,St Vincent de Paul Food Pantry,,,,39.8100166,-86.1144485,218974,feedam-resource-id
+loc-219174,physical,,org-34de9dc0,Mount Olive Food Pantry,,,,39.7879753,-86.179306,219174,feedam-resource-id
+loc-219289,physical,,org-0016e632,Community Alliance of the Far Eastside,,,,39.8272591,-86.0115433,219289,feedam-resource-id
+loc-219535,physical,,org-dfcfede0,Our Daily Bread (food & clothing pantry of Southeastern Christian Fellowship Church),,,,39.7450829,-86.0882034,219535,feedam-resource-id
+loc-219840,physical,,org-d34045d2,The Giving Tree,,,,39.8165207,-86.3241043,219840,feedam-resource-id
+loc-219899,physical,,org-e1145842,Olive Branch Christian Church,,,,39.7369385,-86.156044,219899,feedam-resource-id
+loc-221213,physical,,org-aef6d410,Deliverance Temple Food Pantry,,,,39.8377342,-86.01548,221213,feedam-resource-id
+loc-221406,physical,,org-0d0aab06,FHL Missional Pantry,,,,39.8284645,-86.1585541,221406,feedam-resource-id
+loc-221520,physical,,org-05e9fb98,JEWEL Human Services,,,,39.815876,-86.0698776,221520,feedam-resource-id
+loc-221870,physical,,org-57883b56,Plentiful Harvest,,,,39.6378937,-86.204422,221870,feedam-resource-id
+loc-221898,physical,,org-614d511c,New Birth Ministries,,,,39.7599068,-86.1360245,221898,feedam-resource-id
+loc-222019,physical,,org-10feaa96,The Liberty Hope Center,,,,39.7814903,-86.1079178,222019,feedam-resource-id
+loc-222043,physical,,org-320fc448,The Creek Food Co-op,,,,39.6763802,-86.0205383,222043,feedam-resource-id
+loc-222746,physical,,org-19ecbad3,Forest Manor Multi-Service Center,,,,39.8254166,-86.0721436,222746,feedam-resource-id
+loc-223109,physical,,org-a3e7f83e,4KEEPS Mobile Pantry,,,,39.7815817,-86.1156763,223109,feedam-resource-id
+loc-223656,physical,,org-8efdfad0,Share Food Pantry,,,,39.7368622,-86.1563797,223656,feedam-resource-id
+loc-223807,physical,,org-d87a7242,Mary Rigg Neighborhood Center,,,,39.7514152,-86.1950841,223807,feedam-resource-id
+loc-223973,physical,,org-57620e80,Second Helpings,,,,39.7657166,-86.1394882,223973,feedam-resource-id
+loc-224749,physical,,org-686c4848,Andrews Harvest,,,,39.6412315,-86.1321793,224749,feedam-resource-id
+loc-225263,physical,,org-0a6cb4b4,Trinity Lutheran Church,,,,39.7905417,-86.0164837,225263,feedam-resource-id
+loc-225571,physical,,org-77067d06,Mid North Food Pantry,,,,39.8162575,-86.1561432,225571,feedam-resource-id
+loc-226050,physical,,org-bced6eb8,"Westminster Neighborhood Services, Inc.",,,,39.7714157,-86.122139,226050,feedam-resource-id
+loc-226127,physical,,org-930d560e,Old Bethel and Partners Food Pantry,,,,39.7970581,-86.0258102,226127,feedam-resource-id
+loc-226310,physical,,org-1155d670,Indiana Diaper Bank,,,,39.77369,-86.10949,226310,feedam-resource-id
+loc-226519,physical,,org-8573b42a,State Board Of Health — Commodity Supplemental Food Program (CSFP) — seniors 60+,,,,39.827938,-86.135147,226519,feedam-resource-id
+loc-317101,physical,,org-ee05e876,Matchbook Learning at No 63,,,,39.79088,-86.21477,317101,feedam-resource-id
+loc-317595,physical,,org-e5c89576,Washington Irving School 14 - Urban Act Academy,,,,39.78363,-86.16187,317595,feedam-resource-id
+loc-317663,physical,,org-fa39d68e,Adult and Child at Kitley Intermediate,,,,39.65078,-85.98692,317663,feedam-resource-id
+loc-317665,physical,,org-cefb8a5a,Adult and Child Health - Garfield Park,,,,39.74062,-86.16294,317665,feedam-resource-id
+loc-317717,physical,,org-e647d484,Meridian Health Services Corp,,,,39.67247,-86.0759,317717,feedam-resource-id
+loc-318025,physical,,org-968ea95a,Adult and Child -Siear Terrace,,,,39.67607,-86.13145,318025,feedam-resource-id
+loc-318131,physical,,org-e647d484,Meridian Health Services Corp,,,,39.82813,-86.13499,318131,feedam-resource-id
+loc-318305,physical,,org-4ebb4436,Adult and Child at South Creek Elementary,,,,39.65078,-85.98692,318305,feedam-resource-id
+loc-318562,physical,,org-29ae3b0c,IHC Mobile Unit,,,,39.90399,-86.06864,318562,feedam-resource-id
+loc-318930,physical,,org-8da3a970,FARRINGTON MIDDLE SCHOOL,,,,39.79088,-86.21477,318930,feedam-resource-id
+loc-318966,physical,,org-cd9a1512,William McKinley School 39,,,,39.7368,-86.09586,318966,feedam-resource-id
+loc-319148,physical,,org-a6043f2a,Sankofa at Arlington Woods#99,,,,39.80713,-86.09958,319148,feedam-resource-id
+loc-319164,physical,,org-32318692,Aspire Indiana Health - Progress House,,,,39.78363,-86.16187,319164,feedam-resource-id
+loc-319208,physical,,org-1ea81408,Windrose Health Network - Epler Parke,,,,39.67607,-86.13145,319208,feedam-resource-id
+loc-319281,physical,,org-bda189f2,Aspire Indiana Health - Willowbrook,,,,39.82813,-86.13499,319281,feedam-resource-id
+loc-319423,physical,,org-f49535be,Eskenazi Health Center Mobile Unit - Georgetown Road,,,,39.84796,-86.26936,319423,feedam-resource-id
+loc-319519,physical,,org-e2de37a8,SHALOM PRIMARY CARE CENTER,,,,39.79088,-86.21477,319519,feedam-resource-id
+loc-319646,physical,,org-6e7aa556,IPS School 79 - Carl Wilde,,,,39.79537,-86.25624,319646,feedam-resource-id
+loc-319937,physical,,org-93a858ce,Shalom Health Care Center PHC Mobile Clinic,,,,39.79088,-86.21477,319937,feedam-resource-id
+loc-320157,physical,,org-c236ef57,Eskenazi Health Center Blackburn,,,,39.82307,-86.17307,320157,feedam-resource-id
+loc-320282,physical,,org-64a8521e,Adult and Child at Thompson Crossing Elementary,,,,39.72311,-86.0004,320282,feedam-resource-id
+loc-320389,physical,,org-c0fd3796,IPS 54 School Based Clinic - Brookside Academy,,,,39.77369,-86.10949,320389,feedam-resource-id
+loc-320800,physical,,org-e4a5f64a,Jane Pauley Community Health Center at Washington Street,,,,39.78314,-86.04444,320800,feedam-resource-id
+loc-321315,physical,,org-a373b0f0,RAPHAEL HEALTH CENTER,,,,39.82813,-86.13499,321315,feedam-resource-id
+loc-321631,physical,,org-7abf9f2a,Peoples Health Center,,,,39.77369,-86.10949,321631,feedam-resource-id
+loc-322139,physical,,org-b53d95fa,Wheeler Shelter for Women and Children Clinic,,,,39.77369,-86.10949,322139,feedam-resource-id
+loc-322143,physical,,org-f82c5fb2,Jane Pauley Community Health Center Administraive Offices,,,,39.78852,-85.978,322143,feedam-resource-id
+loc-322150,physical,,org-32c34cca,Southeast Health Center,,,,39.7368,-86.09586,322150,feedam-resource-id
+loc-322187,physical,,org-29ab7328,Salvation Army Family Shelter Clinic (for women and children),,,,39.77134,-86.15703,322187,feedam-resource-id
+loc-322688,physical,,org-ad56d9c2,HealthNet Mobile Health Center,,,,39.83968,-86.05117,322688,feedam-resource-id
+loc-322733,physical,,org-5d048c06,Jane Pauley Community Health Center Administrative Site at Arlington,,,,39.78314,-86.04444,322733,feedam-resource-id
+loc-322806,physical,,org-1a8112da,Ralph Waldo Emerson IPS School 58,,,,39.77369,-86.10949,322806,feedam-resource-id
+loc-322979,physical,,org-10332da8,Aspire Indiana Health - New Acess Point - MACY,,,,39.78363,-86.16187,322979,feedam-resource-id
+loc-323217,physical,,org-431aa000,Jane Pauley Community Health Center at Castleton,,,,39.90399,-86.06864,323217,feedam-resource-id
+loc-323222,physical,,org-590d6db2,Eskenazi Health Center Primary Care,,,,39.78363,-86.16187,323222,feedam-resource-id
+loc-323248,physical,,org-88347dde,HealthNet Speedway Health & Dental Center,,,,39.79537,-86.25624,323248,feedam-resource-id
+loc-323313,physical,,org-2b1ff12a,Adult and Child at Adams Elementary,,,,39.65078,-85.98692,323313,feedam-resource-id
+loc-323635,physical,,org-a180cb52,Adult and Child at Circle City Prep,,,,39.83968,-86.05117,323635,feedam-resource-id
+loc-323758,physical,,org-29824b58,Enlace Academy,,,,39.79537,-86.25624,323758,feedam-resource-id
+loc-323902,physical,,org-ec4df040,Damien Center - Legacy,,,,39.77369,-86.10949,323902,feedam-resource-id
+loc-323943,physical,,org-f3124eca,Damien Center - Mosaic,,,,39.77369,-86.10949,323943,feedam-resource-id
+loc-324002,physical,,org-8569cd52,Eskenazi Health Center Grassy Creek,,,,39.83784,-85.97651,324002,feedam-resource-id
+loc-324094,physical,,org-7e502178,Crispus Attucks Clinic,,,,39.78363,-86.16187,324094,feedam-resource-id
+loc-324244,physical,,org-96a03d1c,Eskenazi Health Center Grande,,,,39.83968,-86.05117,324244,feedam-resource-id
+loc-324411,physical,,org-96d253f8,Adult and Child at KIPP Indy,,,,39.80713,-86.09958,324411,feedam-resource-id
+loc-324485,physical,,org-b290f2e0,Eskenazi Health Center Herron-Riverside High School,,,,39.82307,-86.17307,324485,feedam-resource-id
+loc-324796,physical,,org-43af0e56,Dayspring Center Clinic,,,,39.78363,-86.16187,324796,feedam-resource-id
+loc-324802,physical,,org-8dd4b758,IPS School 34 - Eleanor Skillen,,,,39.7368,-86.09586,324802,feedam-resource-id
+loc-325382,physical,,org-d9aaaa10,IPS Short Ridge High School,,,,39.82307,-86.17307,325382,feedam-resource-id
+loc-325405,physical,,org-792623f0,Charles W. Fairbanks IPS School 105,,,,39.83968,-86.05117,325405,feedam-resource-id
+loc-325603,physical,,org-48aba818,Shalom 56th Street - New Access Point,,,,39.84796,-86.26936,325603,feedam-resource-id
+loc-325715,physical,,org-120f65f6,Eskenazi Health Center West 38th Street,,,,39.84796,-86.26936,325715,feedam-resource-id
+loc-325837,physical,,org-ff6aa3f6,Eskenazi Health Center Mobile Unit - Rural St.,,,,39.82813,-86.13499,325837,feedam-resource-id
+loc-326049,physical,,org-0c9f1d9a,Jane Pauley Community Health Center at Arlington,,,,39.78314,-86.04444,326049,feedam-resource-id
+loc-326052,physical,,org-70a589f6,Eskenazi Health Center Westside,,,,39.79088,-86.21477,326052,feedam-resource-id
+loc-326458,physical,,org-72548f87,Indiana Math and Science Academy North,,,,39.90697,-86.12367,326458,feedam-resource-id
+loc-326572,physical,,org-84333b62,Adult and Child Health - Greenwood,,,,39.67607,-86.13145,326572,feedam-resource-id
+loc-326601,physical,,org-9e644570,Epler Parke BH Services,,,,39.67607,-86.13145,326601,feedam-resource-id
+loc-326805,physical,,org-121dc20e,George Washington High School - SBC,,,,39.79088,-86.21477,326805,feedam-resource-id
+loc-326832,physical,,org-fc8c9990,Path School (67),,,,39.79088,-86.21477,326832,feedam-resource-id
+loc-327081,physical,,org-2f821dec,IPS School 88 - Anna Brochhausen,,,,39.80713,-86.09958,327081,feedam-resource-id
+loc-327231,physical,,org-900778c4,IPS 31 School Base Clinic - James A. Garfield,,,,39.74062,-86.16294,327231,feedam-resource-id
+loc-327411,physical,,org-7d0b015e,HealthNet Homeless Initiative Program,,,,39.7368,-86.09586,327411,feedam-resource-id
+loc-327451,physical,,org-f2a6b0b8,Eskenazi Health Center Pecar,,,,39.89769,-86.23253,327451,feedam-resource-id
+loc-327982,physical,,org-3ba1bdd6,Jane Pauley Community Health Center at 16th Street,,,,39.80713,-86.09958,327982,feedam-resource-id
+loc-328001,physical,,org-509582e0,Jane Pauley Community Health Center at Post,,,,39.78314,-86.04444,328001,feedam-resource-id
+loc-328019,physical,,org-61fc063a,Martindale Brightwood Health Center,,,,39.80713,-86.09958,328019,feedam-resource-id
+loc-328055,physical,,org-b6b8ff34,Thomas D. Gregg School 15,,,,39.77369,-86.10949,328055,feedam-resource-id
+loc-328372,physical,,org-1fa1a4ce,Interfaith Hospitality Network,,,,39.80713,-86.09958,328372,feedam-resource-id
+loc-329004,physical,,org-015de44e,Eskenazi Health Center North Illinois Street,,,,39.78363,-86.16187,329004,feedam-resource-id
+loc-329321,physical,,org-f0c60838,Fisher Elementary School,,,,39.79537,-86.25624,329321,feedam-resource-id
+loc-329675,physical,,org-80166013,Adult and Child at Center for Inquiry School 70,,,,39.82813,-86.13499,329675,feedam-resource-id
+loc-329699,physical,,org-da2c635e,"INDIANA HEALTH CENTERS, INC.",,,,39.90399,-86.06864,329699,feedam-resource-id
+loc-329780,physical,,org-333d0e9e,HealthNet Downtown Health Center,,,,39.78363,-86.16187,329780,feedam-resource-id
+loc-329852,physical,,org-c837f848,Adult and Child at Meredith Nicholson School 96,,,,39.79537,-86.25624,329852,feedam-resource-id
+loc-330102,physical,,org-86f3d910,Allison Elementary School,,,,39.79537,-86.25624,330102,feedam-resource-id
+loc-330116,physical,,org-0020973a,Damar Health Services- Ameriplex,,,,39.72389,-86.26842,330116,feedam-resource-id
+loc-330899,physical,,org-5d029566,Tech Teen Clinic,,,,39.77369,-86.10949,330899,feedam-resource-id
+loc-330925,physical,,org-b2db40fa,IPS School 43 - James Whitcomb Riley,,,,39.82307,-86.17307,330925,feedam-resource-id
+loc-330954,physical,,org-e17751de,Southwest Health Center,,,,39.69288,-86.23664,330954,feedam-resource-id
+loc-331246,physical,,org-0b21e69c,HealthNet Administration Northeast,,,,39.82813,-86.13499,331246,feedam-resource-id
+loc-331254,physical,,org-225e8c08,"Damar Services, Inc- Administration",,,,39.72389,-86.26842,331254,feedam-resource-id
+loc-331442,physical,,org-c803c978,HealthNet Administration/HealthNet Specialty Care at Barrington,,,,39.7368,-86.09586,331442,feedam-resource-id
+loc-331663,physical,,org-5e14b4a7,Barrington Health Center,,,,39.7368,-86.09586,331663,feedam-resource-id
+loc-331844,physical,,org-c627bb28,HealthNet Healthy Families,,,,39.79537,-86.25624,331844,feedam-resource-id
+loc-331973,physical,,org-b3c444c6,Adult and Child at Franklin Central Junior High,,,,39.65078,-85.98692,331973,feedam-resource-id
+loc-332290,physical,,org-15c4d7de,SHALOM HEALTH CARE CENTER -MERIDIAN STREET,,,,39.89744,-86.17927,332290,feedam-resource-id
+loc-332652,physical,,org-9fd6eaf0,Salvation Army Harbor Light Center Clinic,,,,39.79088,-86.21477,332652,feedam-resource-id
+loc-332985,physical,,org-08700298,Raphael Health Center - Salvation Army,,,,39.78363,-86.16187,332985,feedam-resource-id
+loc-333121,physical,,org-41ed3130,Newby Elementary School,,,,39.79537,-86.25624,333121,feedam-resource-id
+loc-333127,physical,,org-b873f2d2,Northeast Health Center,,,,39.82813,-86.13499,333127,feedam-resource-id
+loc-333162,physical,,org-c941f1ea,IPS School 46 - Daniel Webster,,,,39.69288,-86.23664,333162,feedam-resource-id
+loc-333489,physical,,org-07d130de,Adult and Child Health Irvington Location,,,,39.78314,-86.04444,333489,feedam-resource-id
+loc-333593,physical,,org-b2b46db8,"Outreach, Inc. Clinic",,,,39.77369,-86.10949,333593,feedam-resource-id
+loc-333983,physical,,org-3f878252,Adult and Child at Center for Inquiry School 84,,,,39.8676,-86.10818,333983,feedam-resource-id
+loc-334003,physical,,org-195e77f8,IPS School 107 - Lew Wallace,,,,39.79537,-86.25624,334003,feedam-resource-id
+loc-334240,physical,,org-36b4ec86,Global Preparatory Academy - Charter School,,,,39.78363,-86.16187,334240,feedam-resource-id
+loc-334248,physical,,org-3fd619f0,Holy Family Shelter Clinic,,,,39.79088,-86.21477,334248,feedam-resource-id
+loc-334580,physical,,org-b3ab6748,"Damar Services, Inc- Damar Health Services",,,,39.72389,-86.26842,334580,feedam-resource-id
+loc-334940,physical,,org-2ae4da92,Jane Pauley Community Health Center at Shadeland,,,,39.78314,-86.04444,334940,feedam-resource-id
+loc-335245,physical,,org-238ade1e,Indiana Math and Science Academy West,,,,39.84796,-86.26936,335245,feedam-resource-id
+loc-335300,physical,,org-8a4b85c0,Adult and Child at Franklin Central High School,,,,39.65078,-85.98692,335300,feedam-resource-id
+loc-335446,physical,,org-1e90b7da,"SHALOM HEALTH CARE CENTER, INC.",,,,39.79088,-86.21477,335446,feedam-resource-id
+loc-335460,physical,,org-b158f07a,Northwest Middle School,,,,39.79537,-86.25624,335460,feedam-resource-id
+loc-335484,physical,,org-6ec09080,H.L. Harshman Middle School - SBC,,,,39.77369,-86.10949,335484,feedam-resource-id
+loc-335667,physical,,org-16a8df1a,Eskenazi Health Center Pedigo,,,,39.78363,-86.16187,335667,feedam-resource-id
+loc-367556,physical,,org-a812d6be,Irvington Preparatory Academy,,,,39.765788,-86.068636,367556,feedam-resource-id
+loc-367560,physical,,org-952c5416,Christel House Academy South,,,,39.727941,-86.148329,367560,feedam-resource-id
+loc-367561,physical,,org-17442a87,Christel House Watanabe Manual High School,,,,39.733596,-86.153364,367561,feedam-resource-id
+loc-367563,physical,,org-4532e958,IN Sch for the Blind & Vis Imprd,,,,39.895061,-86.143336,367563,feedam-resource-id
+loc-367564,physical,,org-c2a2a7ac,Indiana School For The Deaf,,,,39.8343,-86.1366,367564,feedam-resource-id
+loc-367567,physical,,org-51424a72,KIPP Indy College Prep Middle,,,,39.81148,-86.129141,367567,feedam-resource-id
+loc-367578,physical,,org-83bd0b82,SE Neighborhood Sch of Excellence,,,,39.746088,-86.140769,367578,feedam-resource-id
+loc-367583,physical,,org-b8ba4afa,Andrew J Brown Academy,,,,39.822417,-85.973939,367583,feedam-resource-id
+loc-367584,physical,,org-2837f43e,Charles A Tindley Accelerated Sch,,,,39.829805,-86.114481,367584,feedam-resource-id
+loc-367587,physical,,org-8fc86b02,Victory College Prep,,,,39.743394,-86.088571,367587,feedam-resource-id
+loc-367590,physical,,org-f1a40ba0,Avondale Meadows Academy,,,,39.829777,-86.112431,367590,feedam-resource-id
+loc-367591,physical,,org-0dba40f0,Herron High School,,,,39.789037,-86.155436,367591,feedam-resource-id
+loc-367596,physical,,org-e2bb7038,Indianapolis Metropolitan High Sch,,,,39.7738,-86.1918,367596,feedam-resource-id
+loc-367598,physical,,org-6a4d6d88,IN Math & Science Academy,,,,39.8225,-86.237,367598,feedam-resource-id
+loc-367604,physical,,org-1716c5d2,Paramount Brookside,,,,39.787,-86.1128,367604,feedam-resource-id
+loc-367606,physical,,org-55e8e478,Excel Center - Michigan Street,,,,39.7738,-86.1918,367606,feedam-resource-id
+loc-367607,physical,,org-83d18576,IN Math & Science Academy - North,,,,39.88988,-86.12095,367607,feedam-resource-id
+loc-367608,physical,,org-4fd0b916,Indiana Connections Academy,,,,39.875879,-86.275272,367608,feedam-resource-id
+loc-367612,physical,,org-1fe9dd60,RISE Learning Center,,,,39.6888,-86.137971,367612,feedam-resource-id
+loc-367616,physical,,org-099aee08,Damar Charter Academy,,,,39.68811,-86.286721,367616,feedam-resource-id
+loc-367626,physical,,org-bd7d1c00,Christel House DORS,,,,39.727941,-86.148329,367626,feedam-resource-id
+loc-367628,physical,,org-ac14f6fa,Phalen Leadership Academy - IN Inc,,,,39.828498,-86.001704,367628,feedam-resource-id
+loc-367632,physical,,org-6adc6060,Excel Center - Richmond,,,,39.815243,-84.885722,367632,feedam-resource-id
+loc-367634,physical,,org-29824b58,Enlace Academy,,,,39.82275,-86.262214,367634,feedam-resource-id
+loc-367635,physical,,org-9517a2a0,Excel Center - West,,,,39.817569,-86.264009,367635,feedam-resource-id
+loc-367637,physical,,org-ea178758,Tindley Genesis Academy,,,,39.830664,-86.115978,367637,feedam-resource-id
+loc-367638,physical,,org-f04880fc,Vision Academy,,,,39.790731,-86.190549,367638,feedam-resource-id
+loc-367639,physical,,org-9899e20c,KIPP Indy Unite Elementary,,,,39.81148,-86.129141,367639,feedam-resource-id
+loc-367640,physical,,org-a1d7ea6a,Tindley Summit Academy,,,,39.823679,-86.016019,367640,feedam-resource-id
+loc-367641,physical,,org-dc273c17,Christel House Academy West,,,,39.766453,-86.212096,367641,feedam-resource-id
+loc-367651,physical,,org-93ab0a27,Excel Center - University Heights,,,,39.703861,-86.152604,367651,feedam-resource-id
+loc-367658,physical,,org-2b6ddeb6,Global Preparatory Academy,,,,39.794792,-86.184135,367658,feedam-resource-id
+loc-367660,physical,,org-32865658,ACE Preparatory Academy,,,,39.85005,-86.126061,367660,feedam-resource-id
+loc-367664,physical,,org-785570ce,Hoosier College and Career Academy,,,,39.856955,-86.043148,367664,feedam-resource-id
+loc-367667,physical,,org-e993a4b3,Circle City Preparatory Elementary School,,,,39.830414,-86.028552,367667,feedam-resource-id
+loc-367668,physical,,org-5b1cbe4e,Circle City Preparatory Middle School,,,,39.830414,-86.028552,367668,feedam-resource-id
+loc-367670,physical,,org-479c8bce,Purdue Polytechnic High School Ind,,,,39.768087,-86.111924,367670,feedam-resource-id
+loc-367671,physical,,org-e9a16fce,Avondale Meadows Middle School,,,,39.829777,-86.112431,367671,feedam-resource-id
+loc-367673,physical,,org-ec93cc64,Herron-Riverside High School,,,,39.810015,-86.193143,367673,feedam-resource-id
+loc-367674,physical,,org-1b29539e,James & Rosemary Phalen Leadership Academy Middle School,,,,39.83625,-85.992503,367674,feedam-resource-id
+loc-367676,physical,,org-9d21ab38,Indiana Connections Career Academy,,,,39.875879,-86.275272,367676,feedam-resource-id
+loc-367677,physical,,org-b9e79128,Matchbook Learning,,,,39.784077,-86.195861,367677,feedam-resource-id
+loc-367678,physical,,org-90784037,Paramount Cottage Home,,,,39.7774,-86.136751,367678,feedam-resource-id
+loc-367679,physical,,org-a243e7d0,Excel Center - Muncie,,,,40.191771,-85.397876,367679,feedam-resource-id
+loc-367681,physical,,org-7e333228,Allegiant Preparatory Academy,,,,39.78384,-86.197763,367681,feedam-resource-id
+loc-367684,physical,,org-fd7bad60,PLA at George H Fisher School 93,,,,39.819633,-86.042171,367684,feedam-resource-id
+loc-367685,physical,,org-0010aa18,Dynamic Minds Academy,,,,39.908391,-86.054051,367685,feedam-resource-id
+loc-367686,physical,,org-1c9fd5da,KIPP Indy Legacy High,,,,39.798199,-86.13026,367686,feedam-resource-id
+loc-367687,physical,,org-92e8b7f2,Invent Learning Hub,,,,39.748294,-86.127906,367687,feedam-resource-id
+loc-367688,physical,,org-d54156f0,Paramount Englewood,,,,39.768087,-86.111924,367688,feedam-resource-id
+loc-367692,physical,,org-f23d3ef0,Purdue Polytechnic High Sch North,,,,39.868584,-86.137619,367692,feedam-resource-id
+loc-367702,physical,,org-3b143c90,James and Rosemary Phalen Leadership Academy High School,,,,39.83625,-85.992503,367702,feedam-resource-id
+loc-367703,physical,,org-9903c998,Emma Donnan Elementary and Middle,,,,39.72386,-86.135761,367703,feedam-resource-id
+loc-367704,physical,,org-429c53aa,The Hope Academy - Inc.,,,,39.708976,-86.140813,367704,feedam-resource-id
+loc-367705,physical,,org-9e0e2fa6,Phalen at Francis Scott Key 103,,,,39.828498,-86.001704,367705,feedam-resource-id
+loc-367706,physical,,org-fdeed084,GEO Next Generation Academy,,,,39.830671,-86.105901,367706,feedam-resource-id
+loc-367707,physical,,org-3580a9c6,The PATH School,,,,39.776271,-86.221265,367707,feedam-resource-id
+loc-367709,physical,,org-4b8d1ef2,BELIEVE Circle City High School,,,,39.80374,-86.161801,367709,feedam-resource-id
+loc-367710,physical,,org-25ae1548,Rooted School Indianapolis,,,,39.812435,-86.069918,367710,feedam-resource-id
+loc-367711,physical,,org-29a3c9d0,Louis B Russell Jr School 48,,,,39.819187,-86.149157,367711,feedam-resource-id
+loc-367713,physical,,org-b03a63cb,PLA@Promise Prep,,,,39.836416,-86.011032,367713,feedam-resource-id
+loc-367714,physical,,org-3d579d86,Indy Steam Academy,,,,39.831138,-86.103693,367714,feedam-resource-id
+loc-367716,physical,,org-6a216f86,The Nature School of Central Indiana,,,,39.864756,-86.038791,367716,feedam-resource-id
+loc-367717,physical,,org-67f3f1a0,Herron Preparatory Academy,,,,39.812174,-86.15723,367717,feedam-resource-id
+loc-367978,physical,,org-20ee0ac8,Decatur Central High School,,,,39.6874,-86.2739,367978,feedam-resource-id
+loc-367979,physical,,org-c761b6fe,Decatur Middle School,,,,39.6891,-86.2712,367979,feedam-resource-id
+loc-367980,physical,,org-10f5fc56,Stephen Decatur Elementary School,,,,39.7122,-86.2291,367980,feedam-resource-id
+loc-367982,physical,,org-691c3a2c,Lynwood Elementary,,,,39.71401,-86.24454,367982,feedam-resource-id
+loc-367983,physical,,org-f0b68d2a,Gold Academy,,,,39.6823,-86.2482,367983,feedam-resource-id
+loc-367984,physical,,org-76f2f3fe,Blue Academy,,,,39.6823,-86.2483,367984,feedam-resource-id
+loc-367985,physical,,org-1f6a8740,Valley Mills Elementary School,,,,39.689259,-86.268394,367985,feedam-resource-id
+loc-367986,physical,,org-04ae6d20,Decatur Twp School for Excellence,,,,39.689424,-86.270164,367986,feedam-resource-id
+loc-367987,physical,,org-4dc0c9ca,Decatur High Ability Academy,,,,39.689424,-86.270164,367987,feedam-resource-id
+loc-368232,physical,,org-08ad28c6,Acton Elementary School,,,,39.652405,-85.97344,368232,feedam-resource-id
+loc-368233,physical,,org-ea73b5ef,Bunker Hill Elementary School,,,,39.6682,-86.0515,368233,feedam-resource-id
+loc-368234,physical,,org-464859a6,Franklin Central High School,,,,39.677,-86.0155,368234,feedam-resource-id
+loc-368235,physical,,org-435192fb,Lillie Idella Kitley Intermediate,,,,39.672002,-86.012174,368235,feedam-resource-id
+loc-368236,physical,,org-692caf20,Thompson Crossing Elementary Sch,,,,39.6944,-86.0339,368236,feedam-resource-id
+loc-368237,physical,,org-0ee55740,Arlington Elementary School,,,,39.6836,-86.0654,368237,feedam-resource-id
+loc-368238,physical,,org-b84fdf84,Mary Adams Elementary School,,,,39.6509,-86.0371,368238,feedam-resource-id
+loc-368239,physical,,org-f7429178,South Creek Elementary,,,,39.6699,-86.0101,368239,feedam-resource-id
+loc-368240,physical,,org-ac2e3548,Franklin Central Junior High,,,,39.67653,-85.980721,368240,feedam-resource-id
+loc-368241,physical,,org-c5a7d1dc,Edgewood Intermediate School,,,,39.683308,-86.031927,368241,feedam-resource-id
+loc-368242,physical,,org-a38f4370,New Bethel Elementary School,,,,39.694037,-85.977018,368242,feedam-resource-id
+loc-368380,physical,,org-975900b8,Anna Brochhausen School 88 - a STEM School,,,,39.787866,-86.068466,368380,feedam-resource-id
+loc-368381,physical,,org-50734aa0,Arsenal Technical High School,,,,39.776182,-86.134901,368381,feedam-resource-id
+loc-368382,physical,,org-13be20c0,Brookside School 54 - an Exploratory School,,,,39.782272,-86.112123,368382,feedam-resource-id
+loc-368383,physical,,org-ec7c1cd0,Carl Wilde School 79 Center For Inquiry - an Inquiry School,,,,39.817156,-86.24507,368383,feedam-resource-id
+loc-368384,physical,,org-2622c4f0,Charles Warren Fairbanks School 105 - an Exploratory School,,,,39.831066,-86.016161,368384,feedam-resource-id
+loc-368385,physical,,org-f9c41572,Christian Park School 82 - an Exploratory School,,,,39.760742,-86.089445,368385,feedam-resource-id
+loc-368386,physical,,org-c324c5ee,Cold Spring School,,,,39.821893,-86.202206,368386,feedam-resource-id
+loc-368387,physical,,org-8bc576e4,Crispus Attucks High School,,,,39.782849,-86.169967,368387,feedam-resource-id
+loc-368388,physical,,org-52193e16,Daniel Webster School 46 - an Exploratory School,,,,39.746707,-86.190016,368388,feedam-resource-id
+loc-368389,physical,,org-d2fc32ba,Eleanor Skillen School 34 - a Montessori School,,,,39.73561,-86.135817,368389,feedam-resource-id
+loc-368390,physical,,org-beb68940,Eliza Baker School 55 - a Butler Lab Reggio Emilia School,,,,39.850881,-86.135472,368390,feedam-resource-id
+loc-368391,physical,,org-8d92b238,Ernie Pyle School 90 - a Paideia School,,,,39.789627,-86.214713,368391,feedam-resource-id
+loc-368392,physical,,org-38bc04ce,George W. Julian School 57 Center for Inquiry,,,,39.769906,-86.074522,368392,feedam-resource-id
+loc-368393,physical,,org-fa89f9d7,H. L. Harshman Middle School,,,,39.78054,-86.132359,368393,feedam-resource-id
+loc-368394,physical,,org-c6fff8f0,James Whitcomb Riley School 43,,,,39.82905,-86.16109,368394,feedam-resource-id
+loc-368395,physical,,org-ad6e930a,Jonathan Jennings School 109 - an Exploratory School,,,,39.829183,-86.268055,368395,feedam-resource-id
+loc-368396,physical,,org-edb5f028,Lew Wallace School 107 - an Exploratory School,,,,39.815264,-86.268174,368396,feedam-resource-id
+loc-368397,physical,,org-7cff064c,James A. Garfield School 31 - a STEM School,,,,39.74508,-86.152515,368397,feedam-resource-id
+loc-368398,physical,,org-17c8cf18,Edison School of the Arts 47,,,,39.757056,-86.175399,368398,feedam-resource-id
+loc-368399,physical,,org-285208e0,Meredith Nicholson School 96 - an Exploratory School,,,,39.82067,-86.262047,368399,feedam-resource-id
+loc-368400,physical,,org-f17e5fc0,Ralph Waldo Emerson School 58 - an Exploratory School,,,,39.772957,-86.092331,368400,feedam-resource-id
+loc-368401,physical,,org-bc76a9a8,Robert Lee Frost School 106 - a STEM School,,,,39.849375,-86.07148,368401,feedam-resource-id
+loc-368402,physical,,org-5c08eee0,Theodore Potter School 74 - a Dual Language School,,,,39.7807,-86.131435,368402,feedam-resource-id
+loc-368403,physical,,org-da92c626,Thomas Gregg Neighborhood School 15,,,,39.77551,-86.121909,368403,feedam-resource-id
+loc-368404,physical,,org-b0d2ef28,Washington Irving Neighborhood School 14,,,,39.768765,-86.136934,368404,feedam-resource-id
+loc-368405,physical,,org-52b62000,William Bell School 60 - a Butler Lab Reggio Emilia School,,,,39.816814,-86.154905,368405,feedam-resource-id
+loc-368406,physical,,org-4bbd6f4e,William McKinley School 39 - an Exploratory School,,,,39.758529,-86.129639,368406,feedam-resource-id
+loc-368407,physical,,org-46102b30,William Penn Middle School - a STEM School,,,,39.754462,-86.190966,368407,feedam-resource-id
+loc-368408,physical,,org-d8f4e56e,Sankofa School of Success at Arlington Woods School 99,,,,39.810059,-86.071166,368408,feedam-resource-id
+loc-368409,physical,,org-e2efe408,Benjamin Harrison School 2 Center for Inquiry,,,,39.777166,-86.15009,368409,feedam-resource-id
+loc-368410,physical,,org-daa47ef8,George Washington High School,,,,39.765186,-86.199276,368410,feedam-resource-id
+loc-368411,physical,,org-95c93f96,Shortridge High School,,,,39.818284,-86.15511,368411,feedam-resource-id
+loc-368412,physical,,org-be5cec91,Rousseau McClellan School 91 - a Montessori School,,,,39.845785,-86.126255,368412,feedam-resource-id
+loc-368413,physical,,org-e5ce36d0,Joseph J. Bingham School 84 Center for Inquiry,,,,39.857379,-86.151344,368413,feedam-resource-id
+loc-368414,physical,,org-f3253020,Clarence Farrington School 61 - an Exploratory School,,,,39.810751,-86.233839,368414,feedam-resource-id
+loc-368415,physical,,org-c35de040,Fredrick Douglas School 19 - an Exploratory School,,,,39.739671,-86.129162,368415,feedam-resource-id
+loc-368416,physical,,org-8ed50e70,James Russell Lowell School 51 - a Montessori School,,,,39.801157,-86.106596,368416,feedam-resource-id
+loc-368417,physical,,org-f5364fe0,Merle Sidener Academy 59 - a High Ability School,,,,39.862893,-86.1216,368417,feedam-resource-id
+loc-368418,physical,,org-9949bbe8,Charity Dye School 27 Center for Inquiry,,,,39.791531,-86.147739,368418,feedam-resource-id
+loc-368419,physical,,org-3d49cc86,Northwest Middle School - an IB World School,,,,39.814751,-86.258425,368419,feedam-resource-id
+loc-368420,physical,,org-62493f7f,George Washington Carver School 87 - a Montessori School,,,,39.801277,-86.167571,368420,feedam-resource-id
+loc-368421,physical,,org-5259ab90,Arlington Middle School - a STEM School,,,,39.844081,-86.064121,368421,feedam-resource-id
+loc-368422,physical,,org-5a5c2ad8,Mary Nicholson School 70 Center for Inquiry,,,,39.839843,-86.149148,368422,feedam-resource-id
+loc-368423,physical,,org-fab97e78,H.W. Longfellow Middle School - an IB World School,,,,39.75916,-86.136821,368423,feedam-resource-id
+loc-368424,physical,,org-812ef182,Impact Academy 1,,,,39.771876,-86.217115,368424,feedam-resource-id
+loc-368425,physical,,org-0bb59b6e,Thrival Academy,,,,39.844081,-86.064121,368425,feedam-resource-id
+loc-368426,physical,,org-390de1d0,Impact Academy 2,,,,39.771876,-86.217115,368426,feedam-resource-id
+loc-368427,physical,,org-1bee0000,Impact Academy 3,,,,39.771876,-86.217115,368427,feedam-resource-id
+loc-368428,physical,,org-d06986c4,Broad Ripple Middle School - an IB World School,,,,39.868584,-86.137619,368428,feedam-resource-id
+loc-368429,physical,,org-f6864ca4,Thomas Carr Howe Middle School - an IB World School,,,,39.768459,-86.0854,368429,feedam-resource-id
+loc-368512,physical,,org-ea80b41e,Fall Creek Valley Middle School,,,,39.8695,-85.9951,368512,feedam-resource-id
+loc-368513,physical,,org-e2ff1710,Forest Glen Elementary School,,,,39.8718,-85.9983,368513,feedam-resource-id
+loc-368514,physical,,org-90d4d1b3,McKenzie Career Center,,,,39.8921,-86.0409,368514,feedam-resource-id
+loc-368515,physical,,org-cdd1af10,Belzer Middle School,,,,39.8536,-86.0366,368515,feedam-resource-id
+loc-368516,physical,,org-356d3b70,Brook Park Elementary School,,,,39.8493,-86.0487,368516,feedam-resource-id
+loc-368517,physical,,org-de29e150,Crestview Elementary School,,,,39.8845,-86.0344,368517,feedam-resource-id
+loc-368518,physical,,org-1035ed1c,Harrison Hill Elementary School,,,,39.8507,-86.0358,368518,feedam-resource-id
+loc-368519,physical,,org-24c4d380,Lawrence Central High School,,,,39.8562,-86.0398,368519,feedam-resource-id
+loc-368520,physical,,org-859ad1d0,Lawrence North High School,,,,39.8961,-86.0343,368520,feedam-resource-id
+loc-368521,physical,,org-c1bc8863,Mary Evelyn Castle Elementary Sch,,,,39.9081,-86.018,368521,feedam-resource-id
+loc-368522,physical,,org-eb139923,Oaklandon Elementary School,,,,39.8789,-85.9582,368522,feedam-resource-id
+loc-368523,physical,,org-9fa85928,Skiles Test Elementary School,,,,39.8821,-86.0495,368523,feedam-resource-id
+loc-368524,physical,,org-3eef2c20,Sunnyside Elementary School,,,,39.8749,-85.9713,368524,feedam-resource-id
+loc-368525,physical,,org-c8d64b8e,Winding Ridge Elementary School,,,,39.840333,-85.956008,368525,feedam-resource-id
+loc-368526,physical,,org-209c7f9e,Early Learning Center,,,,39.877418,-85.97163,368526,feedam-resource-id
+loc-368527,physical,,org-caa80110,Indian Creek Elementary School,,,,39.8547,-85.9763,368527,feedam-resource-id
+loc-368528,physical,,org-9b5c3590,Amy Beverland Elementary,,,,39.9039,-85.96,368528,feedam-resource-id
+loc-368864,physical,,org-29b002e4,Abraham Lincoln Elementary School,,,,39.6888,-86.1656,368864,feedam-resource-id
+loc-368865,physical,,org-2ad429aa,Clinton Young Elementary School,,,,39.6833,-86.1152,368865,feedam-resource-id
+loc-368866,physical,,org-ee5a5a4c,Douglas MacArthur Elementary Sch,,,,39.652255,-86.149882,368866,feedam-resource-id
+loc-368867,physical,,org-69ccd7ca,Glenns Valley Elementary School,,,,39.6442,-86.1954,368867,feedam-resource-id
+loc-368868,physical,,org-43842a04,Homecroft Elementary School,,,,39.667335,-86.131821,368868,feedam-resource-id
+loc-368869,physical,,org-562f998a,Southport Middle School,,,,39.6835,-86.1192,368869,feedam-resource-id
+loc-368870,physical,,org-fa7dfa54,Perry Meridian Middle School,,,,39.6509,-86.1611,368870,feedam-resource-id
+loc-368871,physical,,org-d83b0a02,Perry Meridian High School,,,,39.6482,-86.1665,368871,feedam-resource-id
+loc-368872,physical,,org-722eca60,Southport Elementary School,,,,39.6588,-86.1163,368872,feedam-resource-id
+loc-368873,physical,,org-024d5236,Southport High School,,,,39.6713,-86.1413,368873,feedam-resource-id
+loc-368874,physical,,org-29435d1e,William Henry Burkhart Elementary,,,,39.6847,-86.1527,368874,feedam-resource-id
+loc-368875,physical,,org-f19ed45c,Winchester Village Elementary,,,,39.6439,-86.1265,368875,feedam-resource-id
+loc-368876,physical,,org-1ccdd3a0,Jeremiah Gray Elementary School,,,,39.690941,-86.094448,368876,feedam-resource-id
+loc-368877,physical,,org-7278b6be,Rosa Parks Elementary School,,,,39.654577,-86.205344,368877,feedam-resource-id
+loc-368878,physical,,org-d73b94be,Southport 6th Grade Academy,,,,39.6826,-86.1195,368878,feedam-resource-id
+loc-368879,physical,,org-2401ebae,Perry Meridian 6th Grade Academy,,,,39.6509,-86.1597,368879,feedam-resource-id
+loc-368880,physical,,org-a0619b50,Mary Bryan Elementary School,,,,39.6486,-86.0937,368880,feedam-resource-id
+loc-368881,physical,,org-935b7638,Homecroft Kindergarten,,,,39.667335,-86.131821,368881,feedam-resource-id
+loc-368882,physical,,org-3773a942,Jeremiah Gray Kindergarten,,,,39.690941,-86.094448,368882,feedam-resource-id
+loc-368883,physical,,org-f86c5652,Douglas MacArthur Kindergarten,,,,39.652255,-86.149882,368883,feedam-resource-id
+loc-368884,physical,,org-ae7caa4a,Rosa Parks Kindergarten,,,,39.654577,-86.205344,368884,feedam-resource-id
+loc-368892,physical,,org-edc78162,New Augusta Public Academy - North,,,,39.8739,-86.2237,368892,feedam-resource-id
+loc-368893,physical,,org-fcca90b8,Fishback Creek Public Academy,,,,39.909,-86.309,368893,feedam-resource-id
+loc-368894,physical,,org-c4fb53c0,New Augusta Public Academy - South,,,,39.8694,-86.2233,368894,feedam-resource-id
+loc-368895,physical,,org-d71b73a0,Central Elementary School,,,,39.8805,-86.2585,368895,feedam-resource-id
+loc-368896,physical,,org-50f5db54,Eastbrook Elementary School,,,,39.8918,-86.2335,368896,feedam-resource-id
+loc-368897,physical,,org-764d3ee8,Guion Creek Elementary School,,,,39.845,-86.2336,368897,feedam-resource-id
+loc-368898,physical,,org-b85efdd8,Guion Creek Middle School,,,,39.845,-86.2366,368898,feedam-resource-id
+loc-368899,physical,,org-0b6ed9fe,Lincoln Middle School,,,,39.8799,-86.2516,368899,feedam-resource-id
+loc-368900,physical,,org-6db9ddcb,Pike High School,,,,39.8757,-86.2553,368900,feedam-resource-id
+loc-368901,physical,,org-8f95ecfc,Snacks Crossing Elementary School,,,,39.852,-86.2561,368901,feedam-resource-id
+loc-368902,physical,,org-6600f0c7,Eagle Creek Elementary School,,,,39.8373,-86.2819,368902,feedam-resource-id
+loc-368903,physical,,org-0f0feda8,College Park Elementary School,,,,39.916189,-86.210544,368903,feedam-resource-id
+loc-368904,physical,,org-87a47fd6,Deer Run Elementary,,,,39.8507,-86.2695,368904,feedam-resource-id
+loc-369328,physical,,org-bb1253ce,Raymond Park Intermediate & Middle,,,,39.7383,-86.0156,369328,feedam-resource-id
+loc-369329,physical,,org-d8b770fc,Warren Early Childhood Center,,,,39.787,-85.9891,369329,feedam-resource-id
+loc-369330,physical,,org-ac3bcb3f,Liberty Park Elementary School,,,,39.7359,-86.0185,369330,feedam-resource-id
+loc-369331,physical,,org-5df8ca38,Brookview Elementary School,,,,39.7891,-85.9584,369331,feedam-resource-id
+loc-369332,physical,,org-b5f17ade,Creston Intermediate & Middle Schl,,,,39.7543,-85.9727,369332,feedam-resource-id
+loc-369333,physical,,org-d3861960,Eastridge Elementary School,,,,39.7831,-85.9728,369333,feedam-resource-id
+loc-369334,physical,,org-299d3cec,Grassy Creek Elementary School,,,,39.7561,-85.9838,369334,feedam-resource-id
+loc-369335,physical,,org-9b78410b,Hawthorne Elementary School,,,,39.7612,-86.0213,369335,feedam-resource-id
+loc-369336,physical,,org-9affebd2,Lakeside Elementary School,,,,39.796,-85.9974,369336,feedam-resource-id
+loc-369337,physical,,org-c7dfb1e8,Lowell Elementary School,,,,39.7404,-86.0506,369337,feedam-resource-id
+loc-369338,physical,,org-7f92f180,Pleasant Run Elementary School,,,,39.7926,-86.0263,369338,feedam-resource-id
+loc-369339,physical,,org-c9983c8e,Stonybrook Intermediate & Middle,,,,39.8072,-85.967,369339,feedam-resource-id
+loc-369340,physical,,org-d2b9951e,Sunny Heights Elementary School,,,,39.8062,-85.9699,369340,feedam-resource-id
+loc-369341,physical,,org-73ce1c10,Walker Career Center,,,,39.796,-85.9971,369341,feedam-resource-id
+loc-369342,physical,,org-eb4f7e02,Warren Central High School,,,,39.791,-85.9999,369342,feedam-resource-id
+loc-369380,physical,,org-d24e0660,Allisonville Elementary School,,,,39.898504,-86.087736,369380,feedam-resource-id
+loc-369381,physical,,org-840bede7,Eastwood Middle School,,,,39.867457,-86.092108,369381,feedam-resource-id
+loc-369382,physical,,org-bf580ad0,Greenbriar Elementary School,,,,39.904505,-86.182994,369382,feedam-resource-id
+loc-369383,physical,,org-3a1d2d03,J Everett Light Career Center,,,,39.909525,-86.12784,369383,feedam-resource-id
+loc-369384,physical,,org-2aa4a400,Nora Elementary School,,,,39.920897,-86.14337,369384,feedam-resource-id
+loc-369385,physical,,org-9b0ce0d0,North Central High School,,,,39.911151,-86.129287,369385,feedam-resource-id
+loc-369386,physical,,org-399b8128,Northview Middle School,,,,39.908848,-86.131893,369386,feedam-resource-id
+loc-369387,physical,,org-a9e2047a,Spring Mill Elementary School,,,,39.906035,-86.167107,369387,feedam-resource-id
+loc-369388,physical,,org-5f05d90c,Westlane Middle School,,,,39.885298,-86.181853,369388,feedam-resource-id
+loc-369389,physical,,org-acef0538,Crooked Creek Elementary School,,,,39.856642,-86.197793,369389,feedam-resource-id
+loc-369390,physical,,org-3f64d738,Fox Hill Elementary School,,,,39.865365,-86.172155,369390,feedam-resource-id
+loc-369391,physical,,org-9631b0bc,Hilltop School,,,,39.910486,-86.126246,369391,feedam-resource-id
+loc-369392,physical,,org-24e7531a,Willow Lake Elementary School,,,,39.89122,-86.191945,369392,feedam-resource-id
+loc-369393,physical,,org-b8a148c0,Clearwater Elementary School,,,,39.897161,-86.104339,369393,feedam-resource-id
+loc-369394,physical,,org-209c7f9e,Early Learning Center,,,,39.91134,-86.124365,369394,feedam-resource-id
+loc-369395,physical,,org-1eb7a2ea,North Wayne Elementary School,,,,39.8171,-86.2828,369395,feedam-resource-id
+loc-369396,physical,,org-5bb88fca,Ben Davis High School,,,,39.784547,-86.290871,369396,feedam-resource-id
+loc-369397,physical,,org-e655d272,Chapel Glen Elementary School,,,,39.7751,-86.3151,369397,feedam-resource-id
+loc-369398,physical,,org-ba01f3b0,Chapelwood Elementary School,,,,39.7818,-86.2868,369398,feedam-resource-id
+loc-369399,physical,,org-1059b688,Chapel Hill 7th & 8th Grade Center,,,,39.78,-86.291,369399,feedam-resource-id
+loc-369400,physical,,org-b2338808,Garden City Elementary School,,,,39.7635,-86.2429,369400,feedam-resource-id
+loc-369401,physical,,org-d2e70ac3,Maplewood Elementary School,,,,39.7442,-86.2438,369401,feedam-resource-id
+loc-369402,physical,,org-fb686a2e,McClelland Elementary School,,,,39.7506,-86.2775,369402,feedam-resource-id
+loc-369403,physical,,org-2eaa1512,Rhoades Elementary School,,,,39.7594,-86.245,369403,feedam-resource-id
+loc-369404,physical,,org-83026034,Robey Elementary School,,,,39.8094,-86.3169,369404,feedam-resource-id
+loc-369405,physical,,org-ecf3b27a,Lynhurst 7th & 8th Grade Center,,,,39.7249,-86.2442,369405,feedam-resource-id
+loc-369406,physical,,org-1b79ca9c,Stout Field Elementary School,,,,39.7324,-86.2266,369406,feedam-resource-id
+loc-369407,physical,,org-bf3bb968,Westlake Elementary School,,,,39.7706,-86.2762,369407,feedam-resource-id
+loc-369408,physical,,org-02a688cc,Ben Davis Ninth Grade Center,,,,39.783,-86.2917,369408,feedam-resource-id
+loc-369409,physical,,org-836a1f20,Bridgeport Elementary School,,,,39.7483,-86.322,369409,feedam-resource-id
+loc-369410,physical,,org-b2c2df78,Ben Davis University High School,,,,39.751547,-86.267357,369410,feedam-resource-id
+loc-369412,physical,,org-51464ed0,Area 31 Career & Tech Center,,,,39.784547,-86.290871,369412,feedam-resource-id
+loc-369454,physical,,org-7255af60,The Genius School,,,,39.830671,-86.105901,369454,feedam-resource-id
+loc-369456,physical,,org-537f0d80,Liberty Grove Schools,,,,39.80348,-86.179307,369456,feedam-resource-id
+loc-369457,physical,,org-767f9ece,Monarca Academy,,,,39.814751,-86.258425,369457,feedam-resource-id
+loc-369461,physical,,org-52223920,Excel Center - Southeast,,,,39.736323,-86.086767,369461,feedam-resource-id
+loc-369466,physical,,org-215e125e,Excel Center - Shadeland,,,,39.803501,-86.044456,369466,feedam-resource-id
+loc-369467,physical,,org-3ee681a2,Excel Center - Decatur,,,,39.689424,-86.270164,369467,feedam-resource-id
+loc-369468,physical,,org-a1ab40b8,Excel Center - Meadows,,,,39.827449,-86.113738,369468,feedam-resource-id
+loc-369469,physical,,org-7aaf498a,Irvington Community Elementary School,,,,39.7693,-86.052,369469,feedam-resource-id
+loc-369470,physical,,org-87df9700,Irvington Community Middle School,,,,39.775126,-86.063149,369470,feedam-resource-id
+loc-369471,physical,,org-bd45b177,Girls IN STEM Academy,,,,39.846111,-86.192838,369471,feedam-resource-id
+loc-369472,physical,,org-df36a8f8,The Match,,,,39.78673,-86.181857,369472,feedam-resource-id
+loc-452246,physical,,org-8f328cf2,Day Early Learning Center for Infants and Toddlers,,,,39.789048,-86.179795,452246,feedam-resource-id
+loc-452247,physical,,org-8f328cf2,East Tenth United Methodist Children and Youth Center,,,,39.780428,-86.121734,452247,feedam-resource-id
+loc-452248,physical,,org-8f328cf2,Children's Village,,,,39.682341,-86.29394,452248,feedam-resource-id
+loc-452249,physical,,org-8f328cf2,Day Early Learning at Howe,,,,39.768457,-86.085293,452249,feedam-resource-id
+loc-452250,physical,,org-8f328cf2,Day Early Learning at Park 100,,,,39.884272,-86.262514,452250,feedam-resource-id
+loc-454122,physical,,org-8f328cf2,Day Early Learning Manual,,,,39.733384,-86.152124,454122,feedam-resource-id
+loc-457470,physical,,org-59d9ebde,Windsor Village West,,,,39.8003,-86.065744,457470,feedam-resource-id
+loc-457471,physical,,org-59d9ebde,Southwest,,,,39.751345,-86.194525,457471,feedam-resource-id
+loc-457472,physical,,org-59d9ebde,Southeast,,,,39.707046,-86.14391,457472,feedam-resource-id
+loc-457474,physical,,org-59d9ebde,CAFE,,,,39.827259,-86.011545,457474,feedam-resource-id
+loc-457475,physical,,org-59d9ebde,St. Peters,,,,39.78184,-86.118452,457475,feedam-resource-id
+loc-457476,physical,,org-59d9ebde,Service Center 2,,,,39.821724,-86.156648,457476,feedam-resource-id
+loc-457477,physical,,org-59d9ebde,Windsor Village East,,,,39.8003,-86.065744,457477,feedam-resource-id
+loc-457478,physical,,org-59d9ebde,Eagledale,,,,39.81571,-86.254031,457478,feedam-resource-id
+loc-457479,physical,,org-59d9ebde,Pike Plaza,,,,39.824195,-86.258157,457479,feedam-resource-id
+loc-457483,physical,,org-59d9ebde,Goodwin,,,,39.712997,-86.227919,457483,feedam-resource-id
+loc-457484,physical,,org-59d9ebde,Southeast Early Head Start,,,,39.708043,-86.143565,457484,feedam-resource-id
+loc-466371,physical,,org-9fe3f600,Addiction Rehab Centers,,,,39.88801,-86.285018,466371,feedam-resource-id
+loc-466372,physical,,org-83c12bb0,Adult and Child Health - East Washington Office,,,,39.779073,-86.149574,466372,feedam-resource-id
+loc-466373,physical,,org-83c12bb0,Adult and Child Health - Garfield Park,,,,39.734886,-86.153866,466373,feedam-resource-id
+loc-466374,physical,,org-83c12bb0,Adult and Child Health - Irvington,,,,39.777197,-86.035181,466374,feedam-resource-id
+loc-466375,physical,,org-83c12bb0,Adult and Child Health - Madison,,,,39.677072,-86.132452,466375,feedam-resource-id
+loc-466376,physical,,org-61f874a8,Aspire Indiana Health - Deaf Services,,,,39.826426,-86.132705,466376,feedam-resource-id
+loc-466377,physical,,org-61f874a8,Aspire Indiana Health - Willowbrook,,,,39.826426,-86.132705,466377,feedam-resource-id
+loc-466378,physical,,org-c93abb02,Centerstone of Indiana Inc - Centerstone Marion County,,,,39.826426,-86.132705,466378,feedam-resource-id
+loc-466379,physical,,org-3319c17f,CHOICE Program - Treatment in Pregnancy,,,,39.777197,-86.035181,466379,feedam-resource-id
+loc-466380,physical,,org-5aeac2d8,Clarvida - Dockside Services,,,,39.826426,-86.132705,466380,feedam-resource-id
+loc-466381,physical,,org-092a9590,Comm Outreach Network Servs Inc,,,,39.785751,-86.159062,466381,feedam-resource-id
+loc-466382,physical,,org-c7a6f4b0,Community Fairbanks Behavioral Health - Community Support Services,,,,39.806883,-86.095826,466382,feedam-resource-id
+loc-466383,physical,,org-3f6084c4,Community Health Network - Community Fairbanks Behavioral Health,,,,39.777197,-86.035181,466383,feedam-resource-id
+loc-466384,physical,,org-966bd532,Community Hospitals of Indiana Inc - Gallahue Mental Health Center,,,,39.8962,-86.031411,466384,feedam-resource-id
+loc-466385,physical,,org-a8b45463,Cummins Behavioral Health Systems Inc - Marion,,,,39.732423,-86.25656,466385,feedam-resource-id
+loc-466386,physical,,org-5549688e,Damar Health Services,,,,39.732423,-86.25656,466386,feedam-resource-id
+loc-466387,physical,,org-33d3be98,Dove Recovery House for Women,,,,39.816053,-86.16801,466387,feedam-resource-id
+loc-466388,physical,,org-afff1f2e,Enriching Lives Organization,,,,39.816053,-86.16801,466388,feedam-resource-id
+loc-466389,physical,,org-960a7b58,Evolve Indy LLC,,,,39.883447,-86.232781,466389,feedam-resource-id
+loc-466390,physical,,org-1f998abe,Experience Strength and Hope LLC,,,,39.85694,-86.108228,466390,feedam-resource-id
+loc-466391,physical,,org-f372a512,Firefly Children and Family Alliance,,,,39.816053,-86.16801,466391,feedam-resource-id
+loc-466392,physical,,org-cc859c4f,Gallahue Mental Health Services,,,,39.903454,-86.06886,466392,feedam-resource-id
+loc-466393,physical,,org-7f346c3b,Hamilton Center Inc,,,,39.785751,-86.159062,466393,feedam-resource-id
+loc-466394,physical,,org-2bb0424e,Hickory Treatment Center - Indianapolis,,,,39.816053,-86.16801,466394,feedam-resource-id
+loc-466395,physical,,org-8875a60a,Indianapolis Vet Ctr for Readjustment - Indianapolis,,,,39.88801,-86.285018,466395,feedam-resource-id
+loc-466396,physical,,org-1b19b03c,Indy Teen Treatment Center LLC,,,,39.839329,-86.259886,466396,feedam-resource-id
+loc-466397,physical,,org-191d6418,Inspire Counseling and Support Center - An Outpt Ofc of The Transition House,,,,39.795648,-85.978349,466397,feedam-resource-id
+loc-466398,physical,,org-ff2a1d08,IU Health Methodist Hospital,,,,39.785751,-86.159062,466398,feedam-resource-id
+loc-466399,physical,,org-58343790,IU Health Riley Hospital - Child Psych Unit RI 4N,,,,39.785751,-86.159062,466399,feedam-resource-id
+loc-466400,physical,,org-cb2689f0,Journey Road Treatment Center - East,,,,39.777197,-86.035181,466400,feedam-resource-id
+loc-466401,physical,,org-cb2689f0,Journey Road Treatment Center - South,,,,39.677072,-86.132452,466401,feedam-resource-id
+loc-466402,physical,,org-cb2689f0,Journey Road Treatment Center - West,,,,39.800329,-86.255828,466402,feedam-resource-id
+loc-466403,physical,,org-ab5be810,Kaleidoscope Center - Choices Coordinated Care Solutions Inc,,,,39.903454,-86.06886,466403,feedam-resource-id
+loc-466404,physical,,org-a01eedfe,Kathi and Bob Postlethwait - Mental Health Recovery Center,,,,39.785751,-86.159062,466404,feedam-resource-id
+loc-466405,physical,,org-f541ccf2,Life Recovery Center,,,,39.785751,-86.159062,466405,feedam-resource-id
+loc-466406,physical,,org-f541ccf2,Life Recovery Center,,,,39.85694,-86.108228,466406,feedam-resource-id
+loc-466407,physical,,org-0de7d7c0,NewDay Center,,,,39.888293,-86.188255,466407,feedam-resource-id
+loc-466408,physical,,org-649f8f1b,Reach for Youth Inc,,,,39.826426,-86.132705,466408,feedam-resource-id
+loc-466409,physical,,org-489f2504,Recovery Centers of America - Indianapolis,,,,39.888293,-86.188255,466409,feedam-resource-id
+loc-466410,physical,,org-b587eb68,Resource Treatment Center,,,,39.739966,-86.112319,466410,feedam-resource-id
+loc-466411,physical,,org-58f4523a,Rose Project Counseling and Consulting,,,,39.859337,-86.006418,466411,feedam-resource-id
+loc-466412,physical,,org-32af8960,Roudebush VA Medical Center - Substance Use Disorders Recovery Prog,,,,39.785751,-86.159062,466412,feedam-resource-id
+loc-466413,physical,,org-ddb94260,Salvation Army Harbor Light Center,,,,39.786409,-86.20824,466413,feedam-resource-id
+loc-466414,physical,,org-78819f26,Sandra Eskenazi Mental Health Center - James Wright Building,,,,39.785751,-86.159062,466414,feedam-resource-id
+loc-466415,physical,,org-78819f26,Sandra Eskenazi Mental Health Center - Mood Team,,,,39.800329,-86.255828,466415,feedam-resource-id
+loc-466416,physical,,org-7b44a3aa,Sandra Eskenazi MH Center - Adult Addictions,,,,39.816053,-86.16801,466416,feedam-resource-id
+loc-466417,physical,,org-4f88f4a0,Shalom Healthcare Center - 34th Street Clinic,,,,39.786409,-86.20824,466417,feedam-resource-id
+loc-466418,physical,,org-4f88f4a0,Shalom Healthcare Center - 56th Street PCC,,,,39.839329,-86.259886,466418,feedam-resource-id
+loc-466419,physical,,org-aaef0712,Vision Wealth Group LLC,,,,39.743985,-86.139254,466419,feedam-resource-id
+loc-475706,physical,,org-10ec59c0,ESKENAZI HEALTH SERVICES,,,,39.777688,-86.182872,475706,feedam-resource-id
+loc-475707,physical,,org-10ec59c0,IU HEALTH METHODIST LIFECARE PROGRAM,,,,39.789399,-86.161405,475707,feedam-resource-id
+loc-475849,physical,,org-10ec59c0,ALMOST4MINDS LOGISTICS AND TRANSPORTATION,,,,39.732194,-86.250303,475849,feedam-resource-id
+loc-475850,physical,,org-10ec59c0,MINORITY HEALTH COALITION OF MARION COUNTY,,,,39.823467,-86.15678,475850,feedam-resource-id
+loc-475890,physical,,org-63f42bd0,Indiana State Department Of Health,,,,39.773858,-86.144862,475890,feedam-resource-id
+loc-476010,physical,,org-10ec59c0,THE HEALTH & HOSPITAL CORP OF MARION COUNTY,,,,39.826545,-86.116782,476010,feedam-resource-id
+loc-476317,physical,,org-10ec59c0,MARION COUNTY PUBLIC HEALTH DEPARTMENT SUBSTANCE USE OUTREACH SERVICES,,,,39.825303,-86.11371,476317,feedam-resource-id
+loc-476370,physical,,org-10ec59c0,COMMUNITY HEALTH NETWORK FOUNDATION,,,,39.88567,-86.042467,476370,feedam-resource-id
+loc-476375,physical,,org-63f42bd0,Indiana State Department Of Health,,,,39.779474,-86.154022,476375,feedam-resource-id
+loc-476475,physical,,org-cbf7ef72,TRANS SOLUTIONS RESEARCH AND RESOURCE CENTER,,,,39.825026,-86.154145,476475,feedam-resource-id
+loc-476954,physical,,org-d7dfe700,WOMEN IN MOTION,,,,39.826545,-86.116782,476954,feedam-resource-id
+loc-477017,physical,,org-10ec59c0,MARION COUNTY PUBLIC HEALTH DEPARTMENT BELL FLOWER CLINIC,,,,39.777746,-86.182866,477017,feedam-resource-id
+loc-477046,physical,,org-5ead3950,IU FAIRBANKS SCHOOL OF PUBLIC HEALTH,,,,39.777324,-86.16316,477046,feedam-resource-id
+loc-477083,physical,,org-63f42bd0,INDIANA STATE DEPARTMENT OF HEALTH,,,,39.767432,-86.158118,477083,feedam-resource-id
+loc-477364,physical,,org-10ec59c0,BROTHERS UNITED D/B/A BU WELLNESS NETWORK,,,,39.789814,-86.157319,477364,feedam-resource-id
+loc-477365,physical,,org-10ec59c0,THE DAMIEN CENTER INC,,,,39.767903,-86.133447,477365,feedam-resource-id
+loc-477366,physical,,org-10ec59c0,RAPHAEL HEALTH CENTER,,,,39.817566,-86.150506,477366,feedam-resource-id
+loc-477372,physical,,org-10ec59c0,INDIANA UNIVERSITY SCHOOL OF DENTISTRY,,,,39.774624,-86.180002,477372,feedam-resource-id
+loc-477402,physical,,org-10ec59c0,INDIANA UNIVERSITY SCHOOL OF MEDICINE,,,,39.7811,-86.139163,477402,feedam-resource-id
+loc-477403,physical,,org-10ec59c0,MARION COUNTY HEALTH DEPARTMENT (MCHD),,,,39.826545,-86.116782,477403,feedam-resource-id
+loc-477404,physical,,org-10ec59c0,"STEP UP, INCORPORATED",,,,39.844318,-86.120536,477404,feedam-resource-id
+loc-477405,physical,,org-10ec59c0,CONCORD CENTER ASSOCIATION,,,,39.750079,-86.15916,477405,feedam-resource-id
+loc-477522,physical,,org-63f42bd0,INDIANA LEGAL SERVICES,,,,39.75147,-86.154347,477522,feedam-resource-id
+loc-477564,physical,,org-2546c530,CONTINUUD,,,,39.756683,-86.13981,477564,feedam-resource-id
+loc-494068,physical,,org-8163c7a4,Indianapolis Vet Center,,,,39.881557,-86.272677,494068,feedam-resource-id
+loc-494281,physical,,org-8163c7a4,Indianapolis Mobile Vet Center,,,,39.898737,-86.240974,494281,feedam-resource-id
+loc-494923,physical,,org-8163c7a4,Richard L. Roudebush Veterans' Administration Medical Center,,,,39.777426,-86.187474,494923,feedam-resource-id
+loc-494924,physical,,org-8163c7a4,Indianapolis VA Domiciliary,,,,39.861891,-86.008734,494924,feedam-resource-id
+loc-494933,physical,,org-8163c7a4,Indianapolis VA Clinic,,,,39.777318,-86.157342,494933,feedam-resource-id
+loc-494934,physical,,org-8163c7a4,Indianapolis YMCA VA Clinic,,,,39.847712,-86.258144,494934,feedam-resource-id
+loc-494935,physical,,org-8163c7a4,Cold Spring Road VA Clinic,,,,39.804714,-86.203111,494935,feedam-resource-id
+loc-555229,physical,,org-642f6b5c,DaVita Avon Dialysis,,,,39.802415,-86.322356,555229,feedam-resource-id
+loc-555263,physical,,org-642f6b5c,DaVita Home Dialysis of Indianapolis,,,,39.888293,-86.188255,555263,feedam-resource-id
+loc-555264,physical,,org-642f6b5c,DaVita Metro Point Dialysis,,,,39.784856,-86.16001,555264,feedam-resource-id
+loc-555272,physical,,org-642f6b5c,FMC-Indianapolis Northeast,,,,39.859848,-86.006881,555272,feedam-resource-id
+loc-555276,physical,,org-642f6b5c,DaVita Speedway Dialysis,,,,39.786775,-86.208137,555276,feedam-resource-id
+loc-555283,physical,,org-642f6b5c,TRILOGY DIALYSIS - ARLINGTON,,,,39.807284,-86.096215,555283,feedam-resource-id
+loc-555284,physical,,org-642f6b5c,Optimal Dialysis,,,,39.859848,-86.006881,555284,feedam-resource-id
+loc-555289,physical,,org-642f6b5c,RenViva Dialysis Center of Indianapolis,,,,39.677072,-86.132452,555289,feedam-resource-id
+loc-565620,physical,,org-a1f9d8e0,CAMBRIDGE SQUARE NORTH,,,,39.882845,-86.204138,565620,feedam-resource-id
+loc-567126,physical,,org-a1f9d8e0,FALL CREEK VILLAGE I,,,,39.819756,-86.154238,567126,feedam-resource-id
+loc-567356,physical,,org-a1f9d8e0,EMMA O. JOHNSON HOMES,,,,39.801735,-86.174164,567356,feedam-resource-id
+loc-567391,physical,,org-a1f9d8e0,SPRUCE MANOR,,,,39.74266,-86.111653,567391,feedam-resource-id
+loc-567398,physical,,org-a1f9d8e0,CEDAR COMMONS,,,,39.898608,-86.193659,567398,feedam-resource-id
+loc-567524,physical,,org-a1f9d8e0,"MOUNT ZION APARTMENTS, INC.",,,,39.822078,-86.163715,567524,feedam-resource-id
+loc-567538,physical,,org-a1f9d8e0,MOUNT PARAN SQUARE APARTMENTS,,,,39.819108,-86.163697,567538,feedam-resource-id
+loc-567549,physical,,org-a1f9d8e0,BETHANY VILLAGE APARTMENTS INDIANAPOLIS,,,,39.714183,-86.139667,567549,feedam-resource-id
+loc-567585,physical,,org-a1f9d8e0,KENWOOD PLACE I,,,,39.79893,-86.159146,567585,feedam-resource-id
+loc-567591,physical,,org-a1f9d8e0,CARRIAGE HOUSE GLENDALE,,,,39.873077,-86.119472,567591,feedam-resource-id
+loc-567600,physical,,org-a1f9d8e0,ANDREWS GARDENS APARTMENTS,,,,39.822078,-86.163715,567600,feedam-resource-id
+loc-567602,physical,,org-a1f9d8e0,CAPITOL STATION,,,,39.652747,-86.123088,567602,feedam-resource-id
+loc-567645,physical,,org-a1f9d8e0,AHEPA 232 APARTMENTS I,,,,39.887646,-86.04188,567645,feedam-resource-id
+loc-567646,physical,,org-a1f9d8e0,"MOUNT ZION SUBURBAN APARTMENTS, INC.",,,,39.847099,-86.191788,567646,feedam-resource-id
+loc-567651,physical,,org-a1f9d8e0,BOOTH MANOR INDIANAPOLIS,,,,39.833566,-86.270737,567651,feedam-resource-id
+loc-567652,physical,,org-a1f9d8e0,OPPORTUNITIES PARK APARTMENTS,,,,39.807247,-86.120963,567652,feedam-resource-id
+loc-567653,physical,,org-a1f9d8e0,AHEPA 232 APARTMENTS II,,,,39.887646,-86.04188,567653,feedam-resource-id
+loc-567678,physical,,org-a1f9d8e0,BYRNE COURT APARTMENTS,,,,39.767943,-86.134981,567678,feedam-resource-id
+loc-567680,physical,,org-a1f9d8e0,CRAWFORD MANOR,,,,39.93074,-86.252337,567680,feedam-resource-id
+loc-567681,physical,,org-a1f9d8e0,GREEN PARK TERRACE,,,,39.649717,-86.156573,567681,feedam-resource-id
+loc-567731,physical,,org-a1f9d8e0,NEW LIFE MANOR,,,,39.781758,-86.122727,567731,feedam-resource-id
+loc-567756,physical,,org-a1f9d8e0,UNIVERSITY CENTER,,,,39.791438,-86.145718,567756,feedam-resource-id
+loc-567767,physical,,org-a1f9d8e0,LAKEVIEW VILLAGE,,,,39.781748,-86.254245,567767,feedam-resource-id
+loc-567775,physical,,org-a1f9d8e0,GARDENS OF GREENBRIAR APARTMENTS,,,,39.90929,-86.182782,567775,feedam-resource-id
+loc-567801,physical,,org-a1f9d8e0,KENWOOD PLACE II,,,,39.800353,-86.159245,567801,feedam-resource-id
+loc-567937,physical,,org-a1f9d8e0,VILLA AT SACRED HEART,,,,39.747403,-86.158902,567937,feedam-resource-id
+loc-567950,physical,,org-a1f9d8e0,GOODWIN PLAZA APARTMENTS,,,,39.778138,-86.168813,567950,feedam-resource-id
+loc-568129,physical,,org-a1f9d8e0,PARK REGENCY APARTMENTS,,,,39.914712,-86.2134,568129,feedam-resource-id
+loc-573039,physical,,org-a1f9d8e0,ABBEY APARTMENTS,,,,39.705789,-86.239795,573039,feedam-resource-id
+loc-573197,physical,,org-a1f9d8e0,HICKORY GROVE,,,,39.804331,-85.99542,573197,feedam-resource-id
+loc-573380,physical,,org-a1f9d8e0,JACKSON-PEOPLES SENIOR LIVING CENTER,,,,39.827241,-86.072088,573380,feedam-resource-id
+loc-573687,physical,,org-a1f9d8e0,GEORGETOWN STATION,,,,39.877256,-86.244662,573687,feedam-resource-id
+loc-574191,physical,,org-a1f9d8e0,BISHOP T GARROTT BENJAMIN JR LIVING CENTER,,,,39.841833,-86.189233,574191,feedam-resource-id
+loc-574295,physical,,org-a1f9d8e0,LAKEVIEW VILLAGE II,,,,39.781748,-86.254245,574295,feedam-resource-id
+loc-574839,physical,,org-a1f9d8e0,FLETCHER POINT PROPERTIES,,,,39.757262,-86.145475,574839,feedam-resource-id
+loc-575326,physical,,org-a1f9d8e0,WOODS AT SENIOR LIVING,,,,39.886759,-86.210976,575326,feedam-resource-id
+loc-575365,physical,,org-a1f9d8e0,AHEPA 232 APARTMENTS III,,,,39.855541,-86.243991,575365,feedam-resource-id
+loc-575459,physical,,org-a1f9d8e0,FARRELL BELL SENIOR HOUSING APARTMENTS,,,,39.828574,-86.026764,575459,feedam-resource-id
+loc-575686,physical,,org-a1f9d8e0,BISHOP JOSEPH D FARRIS LIVING CENTER,,,,39.830417,-86.102534,575686,feedam-resource-id
+loc-575816,physical,,org-a1f9d8e0,Meridian Apartments,,,,39.821008,-86.156766,575816,feedam-resource-id
