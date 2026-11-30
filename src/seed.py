@@ -124,6 +124,10 @@ def build(data):
         else:
             prov = {}
         out.append(edge_cypher(e, prov))
+    # Full-text index over document names and aliases: blocker matching in route.py
+    # searches this, so it must exist in every rebuild.
+    out.append("CREATE FULLTEXT INDEX docSearch IF NOT EXISTS FOR (d:Document) "
+               "ON EACH [d.name, d.aliases]")
     return out, skipped
 
 

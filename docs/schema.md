@@ -290,7 +290,38 @@ present the combined figure as "the CCDF waitlist".
 
 ---
 
-## 8. Frontier query (the one that proves the graph)
+## 8. The four operations, as built
+
+All four reach the store **only** through Relate's own MCP server (`relate serve --mcp stdio`),
+using its three real tools — `get_schema`, `read_cypher`, `write_cypher`. No direct database handle
+and no CLI in the query path, so the claim in the README is the thing the code actually does.
+
+| Operation | Input | What it returns |
+|---|---|---|
+| `build_route` | household facts | the ordered steps, the document packet, the ordering with `REQUIRED`/`SHORTCUT` labels, and what each conferral saves |
+| `complete_step` | step id | the new state, the document gathered, and the **frontier** recomputed from the graph |
+| `handle_blocker` | step id + plain words | a proposed match that must be confirmed, then a cited alternative or an honest refusal |
+| `inspect_journey` | journey id | the route subgraph, every step's state and the documents gathered — the judges' view |
+
+**Documents are proof, not arithmetic.** Passing the income test on the household's own answers does
+not mean the agency will take her word for it, so every test of a live programme is a document
+candidate and set cover picks the smallest set that covers them all. What a conferral *removes* from
+that set is exactly what the `SHORTCUT` label measures: applying for SNAP first saves gathering proof
+of income twice, because SNAP's `ADJUNCT_INCOME` satisfies WIC's income test. School meals are the
+opposite case — a cited rule forces the order, so that ordering is `REQUIRED` and the step belongs to
+the school system, not the parent.
+
+**Blocker matching uses Relate's full-text index** (`docSearch`, over document names and aliases,
+created by the seed). A whole sentence is a poor query, so the matcher tries the sentence, then its
+meaningful words, then a plain contains match — and when nothing matches it changes nothing and
+returns the question to ask the agency. Nothing is re-planned until the user confirms the match.
+
+**Runnable check:** `python src/route.py` walks all four operations for the demo persona, including
+the blocked-document recovery and a report that matches nothing.
+
+---
+
+## 9. Frontier query (the one that proves the graph)
 
 Plain Cypher, stays in Relate:
 

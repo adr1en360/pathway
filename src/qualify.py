@@ -12,17 +12,15 @@ server (`relate serve --mcp stdio`), using only its three real tools,
 """
 
 import json
-import os
-import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-STORE = ROOT / "data" / "pathway.rl"
-RELATE = os.environ.get("RELATE_BIN", "relate")
+from relate_mcp import Mcp, STORE
 
-# The demo persona: mother in Indianapolis, three children (2, 4, 7),
-# part-time 24 hours a week, household of four, no benefit currently received.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+# The demo persona: mother in Indianapolis, three children (2, 4, 7), part-time
+# 24 hours a week, household of four, no benefit currently received.
 PERSONA = {
     "id": "demo-persona",
     "label": "Mother in Indianapolis, three children aged 2, 4 and 7",
@@ -40,62 +38,6 @@ PERSONA = {
 }
 
 SATISFIED, OPEN, FAILED, UNKNOWN, ACTION = "satisfied", "open", "failed", "undetermined", "action"
-
-
-class Mcp:
-    """A minimal MCP stdio client: the only path to the store, as the spec requires."""
-
-    def __init__(self, store):
-        self.p = subprocess.Popen(
-            [RELATE, "serve", "--mcp", "stdio", "--database", str(store)],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            text=True, encoding="utf-8", bufsize=1)
-        self.n = 0
-        self.call("initialize", {"protocolVersion": "2024-11-05", "capabilities": {},
-                                 "clientInfo": {"name": "pathway-qualify", "version": "0.1"}})
-        self.notify("notifications/initialized")
-
-    def _send(self, msg):
-        self.p.stdin.write(json.dumps(msg) + "\n")
-        self.p.stdin.flush()
-
-    def call(self, method, params):
-        self.n += 1
-        self._send({"jsonrpc": "2.0", "id": self.n, "method": method, "params": params})
-        while True:
-            line = self.p.stdout.readline()
-            if not line:
-                raise RuntimeError("MCP server closed the stream")
-            try:
-                msg = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if msg.get("id") == self.n:
-                return msg
-
-    def notify(self, method):
-        self._send({"jsonrpc": "2.0", "method": method})
-
-    def tool(self, name, **arguments):
-        r = self.call("tools/call", {"name": name, "arguments": arguments})
-        if r.get("error"):
-            raise RuntimeError(f"{name}: {r['error']}")
-        res = r["result"]
-        payload = json.loads(res["content"][0]["text"])
-        if res.get("isError"):
-            raise RuntimeError(f"{name} failed: {payload}")
-        return payload
-
-    def rows(self, statement):
-        return self.tool("read_cypher", statement=statement)["rows"]
-
-    def write(self, statement, parameters=None):
-        """write_cypher returns no rows - only stats (gate 0.1 finding). Fire and check."""
-        return self.tool("write_cypher", statement=statement, parameters=parameters or {})["stats"]
-
-    def close(self):
-        self.p.stdin.close()
-        self.p.wait(timeout=15)
 
 
 class Claim:
@@ -181,8 +123,9 @@ def evaluate(test, kind, limits, hh):
     return OPEN, f"no rule evaluator for a {kind} test", False
 
 
-def qualifies(hh):
-    mcp = Mcp(STORE)
+def qualifies(hh, mcp=None):
+    own = mcp is None
+    mcp = mcp or Mcp(STORE)
     try:
         stats = mcp.write(
             "MERGE (h:Household {id: $id}) SET h.size=$size, h.county=$county, h.state=$state, "
@@ -213,7 +156,8 @@ def qualifies(hh):
             "r.source_url AS source_url, r.rule_text AS rule_text, r.reference AS reference, "
             "r.source_key AS source_key, r.retrieved_date AS retrieved_date, r.scope_note AS scope_note")
     finally:
-        mcp.close()
+        if own:
+            mcp.close()
 
     def edge_id(r):
         return r.get("source_key") or r.get("source_url") or "uncited"

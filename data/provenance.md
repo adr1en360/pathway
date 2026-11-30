@@ -11,13 +11,13 @@ quoted rule. See `docs/schema.md` s4 for that decision in writing.
 ## Store
 
 - nodes: 60
-- relationships: 49
+- relationships: 50
 - programmes: 6
 - tests: 15
 - documents: 11
 - organisations: 12
 - sources: 16
-- rule_edges: 49
+- rule_edges: 50
 - confer_edges: 7
 
 ## Citation audit — edges missing each field (all must be 0)
@@ -74,8 +74,9 @@ the page read; `open` means no expiry was found. Both are explicit values, not a
 | SATISFIED_BY | Test:CCDF_INCOME | Document:TANF_BENEFIT_LETTER | ccdf_worksheet | 2026-11-25 |
 | SATISFIED_BY | Test:CCDF_WORK | Document:WORK_HOURS_PROOF | ccdf_checklist | 2026-11-25 |
 | SATISFIED_BY | Test:CCDF_RESIDENCY | Document:PROOF_RESIDENCY | ccdf_checklist | 2026-11-25 |
-| ACCEPTABLE_ALTERNATIVE | Document:THIRD_PARTY_RESIDENCY_LETTER | Document:PROOF_RESIDENCY | in_ompp_2406_35 | 2026-11-25 |
+| ACCEPTABLE_ALTERNATIVE | Document:PROOF_RESIDENCY | Document:THIRD_PARTY_RESIDENCY_LETTER | in_ompp_2406_35 | 2026-11-25 |
 | ALTERNATIVE_ROUTE | Programme:SNAP | Test:SNAP_CATEGORY | cfr273_2j | 2026-11-25 |
+| SATISFIED_BY | Test:CCDF_INCOME | Document:PROOF_INCOME | in_ccdf_manual | 2026-11-30 |
 
 ## NOT in the store: rule edges that could not be cited
 

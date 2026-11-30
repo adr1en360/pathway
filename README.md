@@ -8,9 +8,10 @@ hands — re-planning with a cited alternative when a step fails.
 
 Built for the **Relate by Neo4j Hackathon**. MIT.
 
-> **Status: Phase 2 of 5.** The cited rules layer, the graph schema, the seeded store and `qualify()` are
-> built and tested; the route, tracker and surface are next. This README says what exists and what does
-> not; it does not claim the app runs end to end yet.
+> **Status: the engine is built; the interface is not.** The cited rules layer, the graph schema, the
+> seeded store and all four operations — `qualify`, `build_route`, `complete_step`,
+> `handle_blocker`, `inspect_journey` — are built and tested from the command line. Screens are next.
+> This README says what exists and what does not.
 
 ## API keys: none are required
 

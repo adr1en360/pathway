@@ -776,12 +776,13 @@
     },
     {
       "type": "ACCEPTABLE_ALTERNATIVE",
-      "from": "Document:THIRD_PARTY_RESIDENCY_LETTER",
-      "to": "Document:PROOF_RESIDENCY",
+      "from": "Document:PROOF_RESIDENCY",
+      "to": "Document:THIRD_PARTY_RESIDENCY_LETTER",
       "source": "in_ompp_2406_35",
       "rule_text": "If no written documentation is available, a collateral contact (landlord, neighbour, utility company, school, shelter manager, employer) may be used.",
       "is_demo_climax": true,
-      "display_wording": "written statement from a third party"
+      "display_wording": "written statement from a third party",
+      "scope_note": "Read from the Medicaid (OMPP) residency manual. Labelled to the programme it was read from and not claimed for SNAP's own manual."
     },
     {
       "type": "ALTERNATIVE_ROUTE",
@@ -791,6 +792,14 @@
       "source": "cfr273_2j",
       "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
       "scope_note": "A shortcut, not a requirement: a household where every member receives TANF cash assistance or SSI skips the income and resource tests. A household that is not in that position still qualifies through the ordinary income test, so this must never be modelled as a gate."
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:CCDF_INCOME",
+      "to": "Document:PROOF_INCOME",
+      "source": "in_ccdf_manual",
+      "rule_text": "Earned income is verified by financial documentation dated within sixty (60) days before or after the Applicant signature on the Applicant Worksheet.",
+      "scope_note": "The TANF benefit letter route applies to families already on TANF; it is not the only acceptable income proof."
     }
   ],
   "income_limits": {
