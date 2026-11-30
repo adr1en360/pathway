@@ -125,6 +125,15 @@ def evaluate(test, kind, limits, hh):
             if hh["gross_monthly_income"] <= limit:
                 return SATISFIED, f"gross income ${hh['gross_monthly_income']:,}/month is at or below the ${limit:,.0f} limit for {size}", False
             return FAILED, f"gross income ${hh['gross_monthly_income']:,}/month is above the ${limit:,.0f} limit for {size}", False
+        if "ceiling_monthly" in limits:            # CCDF: 135% band ceiling, monthly gross
+            table = limits["ceiling_monthly"]
+            limit = float(table.get(key, 0))
+            if not limit:
+                return UNKNOWN, f"the cited schedule has no line for a family of {size}", True
+            band = limits.get("band", "the 135% band")
+            if hh["gross_monthly_income"] <= limit:
+                return SATISFIED, f"gross income ${hh['gross_monthly_income']:,}/month is within {band} (ceiling ${limit:,.0f} for {size})", False
+            return FAILED, f"gross income ${hh['gross_monthly_income']:,}/month is above {band} (ceiling ${limit:,.0f} for {size})", False
         if "annual" in limits:                      # WIC: annual, household size counts pregnancy as two
             n = size + (1 if hh["pregnant"] else 0)
             table = limits["annual"]

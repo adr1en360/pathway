@@ -26,8 +26,8 @@
     {
       "programme": "CCDF",
       "name": "CCDF childcare assistance",
-      "verdict": "undetermined",
-      "verdict_reason": "a cited rule could not be evaluated on these facts",
+      "verdict": "likely eligible",
+      "verdict_reason": "every required test is satisfied",
       "missing_tests": [],
       "tests": [
         {
@@ -64,25 +64,27 @@
           "test": "CCDF_INCOME",
           "test_name": "Income test",
           "kind": "INCOME",
-          "status": "undetermined",
-          "reason": "no income table is cited for this programme",
+          "status": "satisfied",
+          "reason": "gross income $2,400/month is within 119% thru 135% of the federal poverty level (ceiling $3,713 for 4)",
           "via_conferral": false,
           "rule": {
-            "id": "in_ccdf_manual",
-            "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+            "id": "in_ccdf_sfs",
+            "source_url": "https://secure.in.gov/fssa/carefinder/files/CCDFSlidingFeeSchedule_withCopays_2026.pdf",
             "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider.",
-            "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+            "reference": "FSSA OECOSL, Child Care Income Eligibility Determination & Fee Schedule 2026, effective 4/5/26",
             "retrieved_date": "2026-11-30"
           }
         }
       ],
       "actions": [],
       "why": [
-        "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf"
+        "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+        "https://secure.in.gov/fssa/carefinder/files/CCDFSlidingFeeSchedule_withCopays_2026.pdf"
       ],
       "basis": [
         "CCDF_RESIDENCY: resident in MARION County, Indiana",
-        "CCDF_WORK: a service need is present (24 hours a week); the manual sets no minimum"
+        "CCDF_WORK: a service need is present (24 hours a week); the manual sets no minimum",
+        "CCDF_INCOME: gross income $2,400/month is within 119% thru 135% of the federal poverty level (ceiling $3,713 for 4)"
       ]
     },
     {
@@ -339,6 +341,16 @@
         "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
         "rule_text": "A person receiving wages or salary, including cash, for performing services for another person or organization or receiving compensation for a service or product. There is no minim",
         "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+        "retrieved_date": "2026-11-30"
+      }
+    },
+    {
+      "sentence": "CCDF childcare assistance: Income test - gross income $2,400/month is within 119% thru 135% of the federal poverty level (ceiling $3,713 for 4).",
+      "rule": {
+        "id": "in_ccdf_sfs",
+        "source_url": "https://secure.in.gov/fssa/carefinder/files/CCDFSlidingFeeSchedule_withCopays_2026.pdf",
+        "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider.",
+        "reference": "FSSA OECOSL, Child Care Income Eligibility Determination & Fee Schedule 2026, effective 4/5/26",
         "retrieved_date": "2026-11-30"
       }
     },

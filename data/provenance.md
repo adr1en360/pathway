@@ -10,13 +10,13 @@ quoted rule. See `docs/schema.md` s4 for that decision in writing.
 
 ## Store
 
-- nodes: 59
+- nodes: 60
 - relationships: 49
 - programmes: 6
 - tests: 15
 - documents: 11
 - organisations: 12
-- sources: 15
+- sources: 16
 - rule_edges: 49
 - confer_edges: 7
 
@@ -49,7 +49,7 @@ the page read; `open` means no expiry was found. Both are explicit values, not a
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_INCOME | **none** | - |
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_RESIDENCY | in_ompp_2406_35 | 2026-11-25 |
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_CATEGORY | **none** | - |
-| REQUIRES_TEST | Programme:CCDF | Test:CCDF_INCOME | in_ccdf_manual | 2026-11-30 |
+| REQUIRES_TEST | Programme:CCDF | Test:CCDF_INCOME | in_ccdf_sfs | 2026-11-30 |
 | REQUIRES_TEST | Programme:CCDF | Test:CCDF_WORK | in_ccdf_manual | 2026-11-30 |
 | REQUIRES_TEST | Programme:CCDF | Test:CCDF_RESIDENCY | in_ccdf_manual | 2026-11-30 |
 | REQUIRES_TEST | Programme:SCHOOL_MEALS | Test:SCHOOL_MEALS_ELIGIBILITY | cfr245 | 2026-11-25 |
