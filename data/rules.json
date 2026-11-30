@@ -82,8 +82,15 @@
       "valid_from": "2026-10-04",
       "valid_to": null
     },
-    "in_ccdf_carefinder": {
-      "source_url": "https://in.gov/fssa/carefinder/child-care-assistance",
+    "in_dfr_manual": {
+      "source_url": "https://in.gov/fssa/dfr/files/2400.pdf",
+      "reference": "Indiana FSSA Division of Family Resources Policy Manual, chapter 2400 (SNAP/TANF eligibility)",
+      "retrieved_date": "2026-11-30",
+      "valid_from": null,
+      "valid_to": null,
+      "published": "2026-09-22"
+    },
+    "in_ccdf_carefinder": {      "source_url": "https://in.gov/fssa/carefinder/child-care-assistance",
       "reference": "Indiana FSSA Office of Early Childhood and Out-of-School Learning, Child Care Assistance \u2014 waitlist notice",
       "retrieved_date": "2026-11-30",
       "valid_from": null,
@@ -156,17 +163,16 @@
 
   "edges": [
     {
-      "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_INCOME", "source": "cfr246_7",
-      "rule_text": "Household income must be at or below the programme's income limit.",
-      "verification": "Indiana's current income limit table for the household size must be read from the current year's official table and stored on this edge before Phase 2.1.",
-      "verification_pending": true
+      "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_INCOME", "source": "in_dfr_snap_income",
+      "rule_text": "Most households have to meet both gross and net income limits to qualify for SNAP. Household of four: gross limit $3,575 a month, net limit $2,750 a month. If everyone in your household receives Supplemental Security Income or TANF (cash assistance), income limits do not apply.",
+      "values": { "household_4": { "gross": 3575, "net": 2750 } }
     },
     { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_RESIDENCY", "source": "in_ompp_2406_35",
       "rule_text": "Residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a written statement from a third party.",
       "verification": "Read from the OMPP (Medicaid) manual. Indiana SNAP guidance is stated to say the same in substance; not read directly. Label to the programme it was read from." },
     { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_CATEGORY", "source": "cfr273_2j" },
-    { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_CITIZENSHIP", "source": null, "verification_pending": true,
-      "verification": "Citation not yet read. Must not be presented to a user until it is." },
+    { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_CITIZENSHIP", "source": "in_dfr_manual",
+      "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless the information is questionable." },
 
     { "type": "REQUIRES_TEST", "from": "Programme:WIC", "to": "Test:WIC_INCOME", "source": "cfr246_7" },
     { "type": "REQUIRES_TEST", "from": "Programme:WIC", "to": "Test:WIC_RESIDENCY", "source": "cfr246_7" },
