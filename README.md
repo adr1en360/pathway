@@ -91,8 +91,10 @@ Honesty is scored here, so the limits are written down rather than hidden.
   last changed" — never as "verified". No `required_documents` field exists, so the app can never tell
   a family what to bring to a pantry; it must say to call.
 - **CCDF is waitlisted, and the waitlist is shrinking.** Indiana re-implemented a waitlist in September
-  2026 (17,732 on it), and a 78% cut was announced in November 2026. The agent says that, and never
-  invents a decision date or claims enrolment is impossible.
+  2026: **17,732 across CCDF and On My Way Pre-K combined, of which CCDF alone is 17,512** (FSSA QFR,
+  Sept 2026). A 78% cut was announced in November 2026. The agent says that, and never invents a
+  decision date or claims enrolment is impossible. The combined figure is never presented as "the CCDF
+  waitlist".
 - **School meals are not a parent action.** Direct certification is performed by the state or the
   school district; the graph shows it as automatic propagation, or as "confirm with the school".
 - **"Likely eligible" only.** Never "you qualify"; never a promise of enrolment or timing.

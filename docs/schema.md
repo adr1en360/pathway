@@ -34,6 +34,15 @@ Shapes 1 and 3 are pure Cypher. Shape 2 (set cover) is app code — Relate has n
 | `Organisation` | `id` | `name`, `phone`, `source_url`, `retrieved_date` |
 | `Location` | `id` | `address`, `hours`, `source_url`, `retrieved_date`, `assured_date`, `last_modified` |
 | `Area` | `id` | `name`, `kind` (`METRO`, `COUNTY`, `ZIP`) |
+
+**Phase 1 status of `Location`, `Area` and `SERVES_AREA`: not built, deliberately deferred.** The store
+contains no `Location` or `Area` node and no `SERVES_AREA` edge. Organisation addresses and hours are
+held as properties on `Organisation` for now. The reason is evidential, not laziness: a `SERVES_AREA`
+edge asserts that a location covers an area, and no source we have read states the service area of these
+offices — the Indiana 211 extract that would carry it has no per-record verified date (s5.1). Building
+the edge without that source would put an uncited claim in the graph, which s4 forbids. **Owner: Phase 3**
+(the route surface and the "nearest pantry" feature need it). Until then the schema and the store agree:
+neither has them.
 | `Household` | `id` | persona facts only: `size`, `income_band`, `children_ages`, `work_hours`, `pregnant`, `county` |
 | `Journey` | `id` | `household_id`, `started_at`, `route_objective` |
 | `Step` | `id` | `journey_id`, `label`, `state`, `deadline_note`, `class` |
@@ -64,7 +73,25 @@ programme** — that is what keeps partial eligibility honest.
 
 ## 4. Provenance (non-negotiable)
 
-Every rule edge — the six above marked "yes" — stores:
+### Two provenance sets, on purpose
+
+A **rule edge** quotes a rule, so it carries all six fields. A **mapping edge** asserts a relationship
+between two things we looked up; it quotes no rule text, because there is none to quote.
+
+| Edge class | Edges | Required fields |
+|---|---|---|
+| Rule edges | `REQUIRES_TEST`, `SATISFIES_TEST`, `SATISFIED_BY`, `ISSUES_DOCUMENT`, `ACCEPTABLE_ALTERNATIVE` | all six |
+| Mapping edges | `OFFERS`, `SERVES_AREA` | `source_url`, `reference`, `retrieved_date`, `valid_from`, `valid_to` — **no `rule_text`** |
+
+For a mapping edge, `reference` names what the page actually states ("Find My Local DFR Office, Marion
+County: office page and the online application link"), not a repeat of the URL. This is a written
+reduction, not an oversight: the seed enforces it per edge class, and the citation audit in
+`data/provenance.md` reports a missing-field count for every one of the six fields, all of which must be
+zero for the build to pass.
+
+### The six fields
+
+A rule edge — the five above — stores:
 
 ```
 source_url       the address the rule was read from
@@ -72,8 +99,12 @@ rule_text        the quoted wording of the rule
 reference        the regulation / manual section
 retrieved_date   the date it was read
 valid_from       when the rule takes effect
-valid_to         when it expires (null = open)
+valid_to         when it expires
 ```
+
+`valid_from` and `valid_to` are never absent. `unknown` means the page read did not establish the
+effective date; `open` means no expiry was found. Both are explicit values with a decided meaning, so a
+reader can tell "we looked and it does not expire" apart from "we never looked".
 
 `schema_audit` fails the build if any rule edge is missing a field (dev-spec Phase 4.4).
 
@@ -86,7 +117,7 @@ harmless; branch on `isError`, never on `notifications` being empty.
 
 ## 5. Data limits — what the data does NOT let us claim
 
-Measured in gate 0.3, 2026-11-25. These are **hard limits**, written in rather than softened. The
+Measured in gate 0.3, **2026-11-30**. These are **hard limits**, written in rather than softened. The
 README, the write-up and the UI must not claim more than this.
 
 ### 5.1 Directory layer (Indiana 211 via the HoosierHelp extract)
@@ -129,12 +160,20 @@ The spec-sheet's stale-listing re-route is dropped, which the dev-spec had alrea
 climax is unaffected by these limits, because it runs on the hand-authored rules layer, not on the
 directory or food feeds.
 
-### 5.4 Raw artefacts
+### 5.4 Raw artefacts — **still an open action**
 
-The verified raw files live outside this repo, in the gate 0.3 data-check folder on the machine that
-ran the check (`hidden_files/data-check/`). They were **not reachable from the machine that wrote this
-document**, so the numbers above are recorded from the check's stated results. Before the README makes
-any of these claims, the files must be copied into `data/` or the source cited from its origin.
+The verified raw files live outside this repo, in the gate 0.3 data-check folder
+(`hidden_files/data-check/`) on the machine that ran the check. They were **not reachable from the
+machine that wrote this document**: a recursive search of `Documents`, `Desktop`, `Downloads`,
+`~/.dsh` and `%LOCALAPPDATA%\dsh` on 2026-11-30 found no file matching `hoosier`, `feed-america`,
+`assured`, `services.csv`, `locations.csv` or `data-check`, and no `hidden_files` directory exists
+within three levels of the user profile.
+
+**So the numbers in s5.1 and s5.2 are recorded from the check's stated results, not re-derived from the
+artefacts.** Until the files land in `data/data-check/`, the README must not present those figures as
+independently reproducible — it currently states only the *shape* of the limit (no per-record date, a
+null `assured_date`), which is the part that changes how the app behaves. Copying the files in is an
+open action, tracked as such in the workspace `TRACKER.md`.
 
 ---
 
@@ -157,9 +196,9 @@ duplicate proof).
 
 `SNAP`, `WIC`, `MEDICAID_CHIP`, `CCDF`, `SCHOOL_MEALS` (dev-spec s7).
 
-- **CCDF is apply-then-waitlisted.** Indiana projects no new childcare voucher enrolments through
-  calendar 2026. The graph models it as `apply → waiting`, and the agent says so. A navigator that
-  lies about a waitlist is worthless.
+- **CCDF is apply-then-waitlisted.** FSSA re-implemented a waitlist for new CCDF and On My Way Pre-K
+  applicants on 18 Sep 2026. The graph models it as `apply → waiting`, and the agent says so, with no
+  invented decision date. A navigator that lies about a waitlist is worthless.
 - **School meals are never a parent action.** Direct certification is performed by the state or local
   education agency (7 CFR 245.6). The graph shows it as automatic propagation, or as a "confirm with
   the school" step.
@@ -206,13 +245,13 @@ roughly 31,000 children waiting as of September 2025**. That is no longer the po
 |---|---|---|
 | 2025-10-29 | Indiana reported as issuing no new vouchers until 2027 | wfyi.org |
 | 2026-09-18 | FSSA **re-implemented** a waitlist for new CCDF and OMWPK applicants | in.gov/fssa/carefinder |
-| 2026-09-30 | Total CCDF+OMW wait list **17,732**; vouchers issued 46,579 | iga.in.gov exhibit |
+| 2026-09-30 | Wait list **17,732** — CCDF *and* On My Way Pre-K combined; **CCDF alone is 17,512**; 46,579 vouchers issued | iga.in.gov exhibit; FSSA QFR Sept 2026 |
 | 2026-11-02 | Gov. Braun announces a **78% cut** to the child care waitlist | events.in.gov |
 
-A waitlist is real and current, but it is being **reduced**, not frozen. The demo must not say "no new
-enrolments through 2026" and must not cite 31,000. The graph behaviour is unchanged —
-apply-then-waitlisted, no invented decision date — but the spoken line changes, and the number must be
-re-checked at write-up time.
+A waitlist is real and current, but it is being **reduced**, not frozen: the September 2026 wait list was
+**17,732 across CCDF and On My Way Pre-K combined** (CCDF alone: **17,512**), and a 78% cut was announced
+in November 2026. The demo must not say "no new enrolments through 2026" and must not cite 31,000. Never
+present the combined figure as "the CCDF waitlist".
 
 ---
 
