@@ -6,267 +6,678 @@
       "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
       "retrieved_date": "2026-11-25",
       "valid_from": "2024-01-01",
-      "valid_to": null
+      "valid_to": "open",
+      "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or presumptively eligible, for Medical Assistance under Title XIX is likewise accepted. Adjunctively eligible applicants must document eligibility for the programme that makes them income eligible.",
+      "provenance": "full"
     },
     "cfr245": {
       "source_url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2024-07-30/title-7?subtitle=B&chapter=II&subchapter=A&part=245",
       "reference": "7 CFR 245.2 and 245.6; 42 U.S.C. 1758 s9",
       "retrieved_date": "2026-11-25",
       "valid_from": "2024-07-30",
-      "valid_to": null
+      "valid_to": "open",
+      "rule_text": "Direct certification means a child is eligible for free meals based on documentation that the child is in a household receiving SNAP. Categorical eligibility covers SNAP, FDPIR and TANF households. Direct certification is performed by the state or local education agency.",
+      "provenance": "full"
     },
     "usda_medicaid_demo": {
       "source_url": "https://www.fns.usda.gov/cn/direct-certification-medicaid-demonstration-project",
       "reference": "USDA FNS Direct Certification with Medicaid demonstration, SY2017-18 cohort",
       "retrieved_date": "2026-11-25",
       "valid_from": "2017-07-01",
-      "valid_to": null
+      "valid_to": "open",
+      "rule_text": "Indiana is in the USDA Direct Certification with Medicaid demonstration, school year 2017-18 cohort (free and reduced-price meals). Only income-based Medicaid counts.",
+      "provenance": "full"
     },
     "mccsc": {
       "source_url": "https://mccsc.edu/251348_3",
       "reference": "Monroe County Community School Corporation, automatic eligibility list (SNAP, TANF, income-based Medicaid)",
       "retrieved_date": "2026-11-25",
-      "valid_from": null,
-      "valid_to": null
+      "valid_from": "unknown",
+      "valid_to": "open",
+      "rule_text": "The district's automatic eligibility list names SNAP, TANF and income-based Medicaid case numbers as sufficient for direct certification.",
+      "provenance": "full"
     },
     "cfr273_2j": {
       "source_url": "https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP304-1Oct012017.pdf",
       "reference": "7 CFR 273.2(j)(2), via state manual restating it",
       "retrieved_date": "2026-11-25",
-      "valid_from": null,
-      "valid_to": null
+      "valid_from": "unknown",
+      "valid_to": "open",
+      "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
+      "provenance": "full"
     },
     "in_ompp_2406_35": {
       "source_url": "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf",
       "reference": "Indiana FSSA, OMPP manual 2406.35.00 Residency Verification",
       "retrieved_date": "2026-11-25",
-      "valid_from": null,
-      "valid_to": null
+      "valid_from": "unknown",
+      "valid_to": "open",
+      "rule_text": "Indiana residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a written statement from a third party. If no written documentation is available, a collateral contact (landlord, neighbour, utility company, school, shelter manager, employer) may be used.",
+      "provenance": "full"
     },
     "va_wic_crt051": {
       "source_url": "https://vdh.hi.virginia.gov/content/uploads/sites/42/2019/03/CRT-05.1-C.pdf",
       "reference": "Virginia WIC policy CRT 05.1, referencing 7 CFR 246.7",
       "retrieved_date": "2026-11-25",
-      "valid_from": null,
-      "valid_to": null,
-      "verification_pending": "SUPERSEDED 2026-11-30 by in_wic_apply and in_wic_eligibility. Kept only as the historical federal-adjunctive reference."
+      "valid_from": "unknown",
+      "valid_to": "superseded 2026-11-30",
+      "verification_pending": "SUPERSEDED 2026-11-30 by in_wic_apply and in_wic_eligibility. Kept only as the historical federal-adjunctive reference.",
+      "rule_text": "Adjunctively eligible WIC applicants must document eligibility for the programme that makes them income eligible.",
+      "provenance": "full"
     },
     "in_wic_eligibility": {
       "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
       "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
       "retrieved_date": "2026-11-30",
-      "valid_from": null,
-      "valid_to": null,
-      "published": "2026-04-30"
+      "valid_from": "2026-04-30",
+      "valid_to": "open",
+      "published": "2026-04-30",
+      "rule_text": "An applicant must be income eligible. Families receiving Medicaid, SNAP, or TANF are income-eligible for the Indiana WIC Program.",
+      "provenance": "full"
     },
     "in_wic_apply": {
       "source_url": "https://www.in.gov/health/wic/how-do-i-apply-for-wic",
-      "reference": "Indiana WIC: How to Apply \u2014 what to bring to the certification appointment",
+      "reference": "Indiana WIC: How to Apply — what to bring to the certification appointment",
       "retrieved_date": "2026-11-30",
-      "valid_from": null,
-      "valid_to": null,
-      "published": "2026-05-07"
+      "valid_from": "2026-05-07",
+      "valid_to": "open",
+      "published": "2026-05-07",
+      "rule_text": "You may automatically be income eligible if you or certain family members participate in Medicaid, TANF or SNAP. Proof of eligibility is needed: Medicaid card; Award letter for TANF or SNAP.",
+      "provenance": "full"
     },
     "in_dfr_snap_income": {
       "source_url": "https://www.in.gov/fssa/dfr/snap-food-assistance/income",
       "reference": "Indiana FSSA Division of Family Resources, SNAP monthly income limits and maximum allotment",
       "retrieved_date": "2026-11-30",
       "valid_from": "2026-10-01",
-      "valid_to": null,
-      "published": "2026-10-02"
+      "valid_to": "open",
+      "published": "2026-10-02",
+      "rule_text": "Most households have to meet both gross and net income limits to qualify for SNAP. Household of four: gross limit $3,575 a month, net limit $2,750 a month, maximum allotment $1,023. If everyone in your household receives Supplemental Security Income or TANF (cash assistance), income limits do not apply.",
+      "provenance": "full"
     },
     "in_ccdf_manual": {
       "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
       "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
       "retrieved_date": "2026-11-30",
       "valid_from": "2026-10-04",
-      "valid_to": null
+      "valid_to": "open",
+      "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider. For employment and new employment there is no minimum number of working hours required. There is no minimum length of time an Applicant or Co-Applicant must reside in Indiana.",
+      "provenance": "full"
     },
     "in_dfr_manual": {
       "source_url": "https://in.gov/fssa/dfr/files/2400.pdf",
       "reference": "Indiana FSSA Division of Family Resources Policy Manual, chapter 2400 (SNAP/TANF eligibility)",
       "retrieved_date": "2026-11-30",
-      "valid_from": null,
-      "valid_to": null,
-      "published": "2026-09-22"
+      "valid_from": "2026-09-22",
+      "valid_to": "open",
+      "published": "2026-09-22",
+      "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless the information is questionable.",
+      "provenance": "full"
     },
-    "in_ccdf_carefinder": {      "source_url": "https://in.gov/fssa/carefinder/child-care-assistance",
-      "reference": "Indiana FSSA Office of Early Childhood and Out-of-School Learning, Child Care Assistance \u2014 waitlist notice",
+    "in_ccdf_carefinder": {
+      "source_url": "https://in.gov/fssa/carefinder/child-care-assistance",
+      "reference": "Indiana FSSA Office of Early Childhood and Out-of-School Learning, Child Care Assistance — waitlist notice",
       "retrieved_date": "2026-11-30",
-      "valid_from": null,
-      "valid_to": null,
-      "published": "2026-09-18"
+      "valid_from": "2026-09-18",
+      "valid_to": "open",
+      "published": "2026-09-18",
+      "rule_text": "The Family and Social Services Administration (FSSA) has re-implemented a waitlist for new applicants to the CCDF and On My Way Pre-K (OMWPK) voucher programs.",
+      "provenance": "full"
     },
     "ccdf_worksheet": {
       "source_url": "https://forms.in.gov/Download.aspx?id=15851",
       "reference": "FSSA State Form 56907, CCDF applicant worksheet",
       "retrieved_date": "2026-11-25",
-      "valid_from": null,
-      "valid_to": null
+      "valid_from": "unknown",
+      "valid_to": "open",
+      "rule_text": "A TANF benefit letter is required as income documentation for CCDF. SNAP verification is listed as None because SNAP benefits are excluded from countable CCDF income.",
+      "provenance": "full"
     },
     "ccdf_checklist": {
       "source_url": "https://www.in.gov/fssa/carefinder/child-care-assistance/ccdfomw-appointment-checklist-what-do-i-need-to-bring",
       "reference": "Indiana FSSA CCDF on-my-way appointment checklist",
       "retrieved_date": "2026-11-25",
-      "valid_from": null,
-      "valid_to": null
+      "valid_from": "unknown",
+      "valid_to": "open",
+      "rule_text": "The CCDF appointment checklist lists the documents an applicant must bring to the appointment, including identity, residency and service-need verification.",
+      "provenance": "full"
     }
   },
-
   "programmes": [
-    { "id": "SNAP", "name": "SNAP (food assistance)", "agency": "Indiana FSSA, Division of Family Resources", "in_scope": true },
-    { "id": "WIC", "name": "WIC (women, infants and children)", "agency": "Indiana State Department of Health", "in_scope": true },
-    { "id": "MEDICAID_CHIP", "name": "Medicaid / CHIP", "agency": "Indiana FSSA, OMPP", "in_scope": true },
-    { "id": "CCDF", "name": "CCDF childcare assistance", "agency": "Indiana FSSA, Office of Early Childhood and Out-of-School Learning", "in_scope": true },
-    { "id": "SCHOOL_MEALS", "name": "Free school meals", "agency": "Local education agency, via state direct certification", "in_scope": true },
-    { "id": "TANF", "name": "TANF cash assistance", "agency": "Indiana FSSA, Division of Family Resources", "in_scope": false,
-      "note": "Not one of the five in-scope programmes. Seeded only as the source node of the verified two-level chain. Carries no tests of its own in this build." }
+    {
+      "id": "SNAP",
+      "name": "SNAP (food assistance)",
+      "agency": "Indiana FSSA, Division of Family Resources",
+      "in_scope": true
+    },
+    {
+      "id": "WIC",
+      "name": "WIC (women, infants and children)",
+      "agency": "Indiana State Department of Health",
+      "in_scope": true
+    },
+    {
+      "id": "MEDICAID_CHIP",
+      "name": "Medicaid / CHIP",
+      "agency": "Indiana FSSA, OMPP",
+      "in_scope": true
+    },
+    {
+      "id": "CCDF",
+      "name": "CCDF childcare assistance",
+      "agency": "Indiana FSSA, Office of Early Childhood and Out-of-School Learning",
+      "in_scope": true
+    },
+    {
+      "id": "SCHOOL_MEALS",
+      "name": "Free school meals",
+      "agency": "Local education agency, via state direct certification",
+      "in_scope": true
+    },
+    {
+      "id": "TANF",
+      "name": "TANF cash assistance",
+      "agency": "Indiana FSSA, Division of Family Resources",
+      "in_scope": false,
+      "note": "Not one of the five in-scope programmes. Seeded only as the source node of the verified two-level chain. Carries no tests of its own in this build."
+    }
   ],
-
   "tests": [
-    { "id": "SNAP_INCOME", "programme": "SNAP", "name": "Income test", "kind": "INCOME" },
-    { "id": "SNAP_RESIDENCY", "programme": "SNAP", "name": "Indiana residency", "kind": "RESIDENCY" },
-    { "id": "SNAP_CATEGORY", "programme": "SNAP", "name": "Household composition and categorical eligibility", "kind": "CATEGORY" },
-    { "id": "SNAP_CITIZENSHIP", "programme": "SNAP", "name": "Citizenship or eligible non-citizen status", "kind": "CITIZENSHIP" },
-
-    { "id": "WIC_INCOME", "programme": "WIC", "name": "Income test (adjunctive route available)", "kind": "INCOME" },
-    { "id": "WIC_RESIDENCY", "programme": "WIC", "name": "Indiana residency", "kind": "RESIDENCY" },
-    { "id": "WIC_CATEGORY", "programme": "WIC", "name": "Nutritional risk category (pregnant, postpartum, infant, child under 5)", "kind": "CATEGORY" },
-    { "id": "WIC_CLINIC", "programme": "WIC", "name": "WIC clinic screening appointment", "kind": "CLINIC" },
-
-    { "id": "MEDICAID_INCOME", "programme": "MEDICAID_CHIP", "name": "Income test (MAGI)", "kind": "INCOME" },
-    { "id": "MEDICAID_RESIDENCY", "programme": "MEDICAID_CHIP", "name": "Indiana residency", "kind": "RESIDENCY" },
-    { "id": "MEDICAID_CATEGORY", "programme": "MEDICAID_CHIP", "name": "Eligibility group (child, parent/caretaker, pregnant)", "kind": "CATEGORY" },
-
-    { "id": "CCDF_INCOME", "programme": "CCDF", "name": "Income test", "kind": "INCOME" },
-    { "id": "CCDF_WORK", "programme": "CCDF", "name": "Service need: employment, education or training", "kind": "WORK_HOURS",
-      "scope_note": "VERIFIED 2026-11-30 against the Indiana CCDF Policy Manual (rev. 9/6/26): there is NO minimum number of working hours for the employment or new-employment service need. A 24-hour week is a valid service need with no threshold to clear. The earlier draft's 'work hours requirement' framing was wrong." },
-    { "id": "CCDF_RESIDENCY", "programme": "CCDF", "name": "Indiana residency", "kind": "RESIDENCY" },
-
-    { "id": "SCHOOL_MEALS_ELIGIBILITY", "programme": "SCHOOL_MEALS", "name": "Free meal eligibility, via direct certification", "kind": "CATEGORY",
-      "scope_note": "Performed by the state or local education agency, never by the parent (7 CFR 245.6)." }
+    {
+      "id": "SNAP_INCOME",
+      "programme": "SNAP",
+      "name": "Income test",
+      "kind": "INCOME"
+    },
+    {
+      "id": "SNAP_RESIDENCY",
+      "programme": "SNAP",
+      "name": "Indiana residency",
+      "kind": "RESIDENCY"
+    },
+    {
+      "id": "SNAP_CATEGORY",
+      "programme": "SNAP",
+      "name": "Household composition and categorical eligibility",
+      "kind": "CATEGORY"
+    },
+    {
+      "id": "SNAP_CITIZENSHIP",
+      "programme": "SNAP",
+      "name": "Citizenship or eligible non-citizen status",
+      "kind": "CITIZENSHIP"
+    },
+    {
+      "id": "WIC_INCOME",
+      "programme": "WIC",
+      "name": "Income test (adjunctive route available)",
+      "kind": "INCOME"
+    },
+    {
+      "id": "WIC_RESIDENCY",
+      "programme": "WIC",
+      "name": "Indiana residency",
+      "kind": "RESIDENCY"
+    },
+    {
+      "id": "WIC_CATEGORY",
+      "programme": "WIC",
+      "name": "Nutritional risk category (pregnant, postpartum, infant, child under 5)",
+      "kind": "CATEGORY"
+    },
+    {
+      "id": "WIC_CLINIC",
+      "programme": "WIC",
+      "name": "WIC clinic screening appointment",
+      "kind": "CLINIC"
+    },
+    {
+      "id": "MEDICAID_INCOME",
+      "programme": "MEDICAID_CHIP",
+      "name": "Income test (MAGI)",
+      "kind": "INCOME"
+    },
+    {
+      "id": "MEDICAID_RESIDENCY",
+      "programme": "MEDICAID_CHIP",
+      "name": "Indiana residency",
+      "kind": "RESIDENCY"
+    },
+    {
+      "id": "MEDICAID_CATEGORY",
+      "programme": "MEDICAID_CHIP",
+      "name": "Eligibility group (child, parent/caretaker, pregnant)",
+      "kind": "CATEGORY"
+    },
+    {
+      "id": "CCDF_INCOME",
+      "programme": "CCDF",
+      "name": "Income test",
+      "kind": "INCOME"
+    },
+    {
+      "id": "CCDF_WORK",
+      "programme": "CCDF",
+      "name": "Service need: employment, education or training",
+      "kind": "WORK_HOURS",
+      "scope_note": "VERIFIED 2026-11-30 against the Indiana CCDF Policy Manual (rev. 9/6/26): there is NO minimum number of working hours for the employment or new-employment service need. A 24-hour week is a valid service need with no threshold to clear. The earlier draft's 'work hours requirement' framing was wrong."
+    },
+    {
+      "id": "CCDF_RESIDENCY",
+      "programme": "CCDF",
+      "name": "Indiana residency",
+      "kind": "RESIDENCY"
+    },
+    {
+      "id": "SCHOOL_MEALS_ELIGIBILITY",
+      "programme": "SCHOOL_MEALS",
+      "name": "Free meal eligibility, via direct certification",
+      "kind": "CATEGORY",
+      "scope_note": "Performed by the state or local education agency, never by the parent (7 CFR 245.6)."
+    }
   ],
-
   "documents": [
-    { "id": "PROOF_INCOME", "name": "Proof of income (pay stubs, 30 days)", "aliases": ["pay stub", "paystub", "paycheck", "proof of earnings", "income verification"], "issuer": "household" },
-    { "id": "PROOF_RESIDENCY", "name": "Proof of Indiana residency", "aliases": ["proof of address", "utility bill", "lease", "rent receipt", "residency"], "issuer": "household" },
-    { "id": "PHOTO_ID", "name": "Photo identification", "aliases": ["ID", "driver licence", "driver license", "state ID"], "issuer": "household" },
-    { "id": "BIRTH_CERTIFICATE", "name": "Birth certificate (per child)", "aliases": ["birth cert", "child birth certificate"], "issuer": "state vital records" },
-    { "id": "THIRD_PARTY_RESIDENCY_LETTER", "name": "Written statement from a third party (residency)", "aliases": ["landlord letter", "host letter", "third party statement", "collateral contact"], "issuer": "landlord, neighbour, employer, school, shelter manager" },
-    { "id": "SNAP_NOTICE", "name": "SNAP Notice of Eligibility", "aliases": ["SNAP award letter", "approval letter", "notice of eligibility"], "issuer": "SNAP" },
-    { "id": "SNAP_PARTICIPATION_LETTER", "name": "SNAP participation letter", "aliases": ["benefit letter", "SNAP letter"], "issuer": "SNAP" },
-    { "id": "TANF_BENEFIT_LETTER", "name": "TANF benefit letter", "aliases": ["TANF letter", "cash assistance letter"], "issuer": "TANF" },
-    { "id": "CCDF_APPLICATION", "name": "CCDF application (State Form 56907 family worksheet)", "aliases": ["childcare application", "CCDF worksheet"], "issuer": "household" },
-    { "id": "IMMUNISATION_RECORD", "name": "Immunisation record", "aliases": ["shot record", "vaccination record"], "issuer": "provider" },
-    { "id": "WORK_HOURS_PROOF", "name": "Proof of work hours or school enrolment", "aliases": ["employer letter", "timesheet", "school schedule"], "issuer": "employer or school" }
+    {
+      "id": "PROOF_INCOME",
+      "name": "Proof of income (pay stubs, 30 days)",
+      "aliases": [
+        "pay stub",
+        "paystub",
+        "paycheck",
+        "proof of earnings",
+        "income verification"
+      ],
+      "issuer": "household"
+    },
+    {
+      "id": "PROOF_RESIDENCY",
+      "name": "Proof of Indiana residency",
+      "aliases": [
+        "proof of address",
+        "utility bill",
+        "lease",
+        "rent receipt",
+        "residency"
+      ],
+      "issuer": "household"
+    },
+    {
+      "id": "PHOTO_ID",
+      "name": "Photo identification",
+      "aliases": [
+        "ID",
+        "driver licence",
+        "driver license",
+        "state ID"
+      ],
+      "issuer": "household"
+    },
+    {
+      "id": "BIRTH_CERTIFICATE",
+      "name": "Birth certificate (per child)",
+      "aliases": [
+        "birth cert",
+        "child birth certificate"
+      ],
+      "issuer": "state vital records"
+    },
+    {
+      "id": "THIRD_PARTY_RESIDENCY_LETTER",
+      "name": "Written statement from a third party (residency)",
+      "aliases": [
+        "landlord letter",
+        "host letter",
+        "third party statement",
+        "collateral contact"
+      ],
+      "issuer": "landlord, neighbour, employer, school, shelter manager"
+    },
+    {
+      "id": "SNAP_NOTICE",
+      "name": "SNAP Notice of Eligibility",
+      "aliases": [
+        "SNAP award letter",
+        "approval letter",
+        "notice of eligibility"
+      ],
+      "issuer": "SNAP"
+    },
+    {
+      "id": "SNAP_PARTICIPATION_LETTER",
+      "name": "SNAP participation letter",
+      "aliases": [
+        "benefit letter",
+        "SNAP letter"
+      ],
+      "issuer": "SNAP"
+    },
+    {
+      "id": "TANF_BENEFIT_LETTER",
+      "name": "TANF benefit letter",
+      "aliases": [
+        "TANF letter",
+        "cash assistance letter"
+      ],
+      "issuer": "TANF"
+    },
+    {
+      "id": "CCDF_APPLICATION",
+      "name": "CCDF application (State Form 56907 family worksheet)",
+      "aliases": [
+        "childcare application",
+        "CCDF worksheet"
+      ],
+      "issuer": "household"
+    },
+    {
+      "id": "IMMUNISATION_RECORD",
+      "name": "Immunisation record",
+      "aliases": [
+        "shot record",
+        "vaccination record"
+      ],
+      "issuer": "provider"
+    },
+    {
+      "id": "WORK_HOURS_PROOF",
+      "name": "Proof of work hours or school enrolment",
+      "aliases": [
+        "employer letter",
+        "timesheet",
+        "school schedule"
+      ],
+      "issuer": "employer or school"
+    }
   ],
-
   "edges": [
     {
-      "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_INCOME", "source": "in_dfr_snap_income",
+      "type": "REQUIRES_TEST",
+      "from": "Programme:SNAP",
+      "to": "Test:SNAP_INCOME",
+      "source": "in_dfr_snap_income",
       "rule_text": "Most households have to meet both gross and net income limits to qualify for SNAP. Household of four: gross limit $3,575 a month, net limit $2,750 a month. If everyone in your household receives Supplemental Security Income or TANF (cash assistance), income limits do not apply.",
-      "values": { "household_4": { "gross": 3575, "net": 2750 } }
+      "values": {
+        "household_4": {
+          "gross": 3575,
+          "net": 2750
+        }
+      }
     },
-    { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_RESIDENCY", "source": "in_ompp_2406_35",
-      "rule_text": "Residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a written statement from a third party.",
-      "verification": "Read from the OMPP (Medicaid) manual. Indiana SNAP guidance is stated to say the same in substance; not read directly. Label to the programme it was read from." },
-    { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_CATEGORY", "source": "cfr273_2j" },
-    { "type": "REQUIRES_TEST", "from": "Programme:SNAP", "to": "Test:SNAP_CITIZENSHIP", "source": "in_dfr_manual",
-      "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless the information is questionable." },
-
-    { "type": "REQUIRES_TEST", "from": "Programme:WIC", "to": "Test:WIC_INCOME", "source": "cfr246_7" },
-    { "type": "REQUIRES_TEST", "from": "Programme:WIC", "to": "Test:WIC_RESIDENCY", "source": "cfr246_7" },
-    { "type": "REQUIRES_TEST", "from": "Programme:WIC", "to": "Test:WIC_CATEGORY", "source": "cfr246_7" },
-    { "type": "REQUIRES_TEST", "from": "Programme:WIC", "to": "Test:WIC_CLINIC", "source": "cfr246_7" },
-
-    { "type": "REQUIRES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:MEDICAID_INCOME", "source": "usda_medicaid_demo",
-      "verification": "Indiana MAGI limits must be read from the current OMPP table. The citation here covers the direct-certification demonstration, not the MAGI table." },
-    { "type": "REQUIRES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:MEDICAID_RESIDENCY", "source": "in_ompp_2406_35" },
-    { "type": "REQUIRES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:MEDICAID_CATEGORY", "source": null, "verification_pending": true },
-
-    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_INCOME", "source": "in_ccdf_manual",
-      "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider." },
-    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_WORK", "source": "in_ccdf_manual",
-      "rule_text": "A person receiving wages or salary, including cash, for performing services for another person or organization or receiving compensation for a service or product. There is no minimum number of working hours required." },
-    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_RESIDENCY", "source": "in_ccdf_manual",
-      "rule_text": "There is no minimum length of time an Applicant or Co-Applicant must reside in Indiana to obtain assistance. This can include a person who is homeless or temporarily residing in a domestic violence shelter." },
-
-    { "type": "REQUIRES_TEST", "from": "Programme:SCHOOL_MEALS", "to": "Test:SCHOOL_MEALS_ELIGIBILITY", "source": "cfr245" },
-
     {
-      "type": "SATISFIES_TEST", "from": "Programme:SNAP", "to": "Test:WIC_INCOME", "kind": "ADJUNCT_INCOME", "source": "cfr246_7",
+      "type": "REQUIRES_TEST",
+      "from": "Programme:SNAP",
+      "to": "Test:SNAP_RESIDENCY",
+      "source": "in_ompp_2406_35",
+      "rule_text": "Residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a written statement from a third party.",
+      "verification": "Read from the OMPP (Medicaid) manual. Indiana SNAP guidance is stated to say the same in substance; not read directly. Label to the programme it was read from."
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:SNAP",
+      "to": "Test:SNAP_CATEGORY",
+      "source": "cfr273_2j"
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:SNAP",
+      "to": "Test:SNAP_CITIZENSHIP",
+      "source": "in_dfr_manual",
+      "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless the information is questionable."
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:WIC",
+      "to": "Test:WIC_INCOME",
+      "source": "cfr246_7"
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:WIC",
+      "to": "Test:WIC_RESIDENCY",
+      "source": "cfr246_7"
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:WIC",
+      "to": "Test:WIC_CATEGORY",
+      "source": "cfr246_7"
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:WIC",
+      "to": "Test:WIC_CLINIC",
+      "source": "cfr246_7"
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:MEDICAID_CHIP",
+      "to": "Test:MEDICAID_INCOME",
+      "verification": "EXCLUDED from the store: the Indiana MAGI table has not been read, and usda_medicaid_demo is a school-meals direct-certification source, not an income source."
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:MEDICAID_CHIP",
+      "to": "Test:MEDICAID_RESIDENCY",
+      "source": "in_ompp_2406_35"
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:MEDICAID_CHIP",
+      "to": "Test:MEDICAID_CATEGORY",
+      "source": null,
+      "verification_pending": true
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:CCDF",
+      "to": "Test:CCDF_INCOME",
+      "source": "in_ccdf_manual",
+      "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider."
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:CCDF",
+      "to": "Test:CCDF_WORK",
+      "source": "in_ccdf_manual",
+      "rule_text": "A person receiving wages or salary, including cash, for performing services for another person or organization or receiving compensation for a service or product. There is no minimum number of working hours required."
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:CCDF",
+      "to": "Test:CCDF_RESIDENCY",
+      "source": "in_ccdf_manual",
+      "rule_text": "There is no minimum length of time an Applicant or Co-Applicant must reside in Indiana to obtain assistance. This can include a person who is homeless or temporarily residing in a domestic violence shelter."
+    },
+    {
+      "type": "REQUIRES_TEST",
+      "from": "Programme:SCHOOL_MEALS",
+      "to": "Test:SCHOOL_MEALS_ELIGIBILITY",
+      "source": "cfr245"
+    },
+    {
+      "type": "SATISFIES_TEST",
+      "from": "Programme:SNAP",
+      "to": "Test:WIC_INCOME",
+      "kind": "ADJUNCT_INCOME",
+      "source": "cfr246_7",
       "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP.",
       "scope_note": "WIC's residency, category and clinic tests stay open. Only the income test is satisfied."
     },
     {
-      "type": "SATISFIES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:WIC_INCOME", "kind": "ADJUNCT_INCOME", "source": "cfr246_7",
+      "type": "SATISFIES_TEST",
+      "from": "Programme:MEDICAID_CHIP",
+      "to": "Test:WIC_INCOME",
+      "kind": "ADJUNCT_INCOME",
+      "source": "cfr246_7",
       "rule_text": "An applicant certified as fully eligible, or presumptively eligible, for Medical Assistance under Title XIX is accepted as income-eligible for WIC. A family member who is a pregnant woman or an infant certified eligible for Medicaid also confers it.",
       "scope_note": "If only a child in the household is on Medicaid, only that child is adjunctively eligible for WIC."
     },
     {
-      "type": "SATISFIES_TEST", "from": "Programme:TANF", "to": "Test:WIC_INCOME", "kind": "ADJUNCT_INCOME", "source": "cfr246_7",
+      "type": "SATISFIES_TEST",
+      "from": "Programme:TANF",
+      "to": "Test:WIC_INCOME",
+      "kind": "ADJUNCT_INCOME",
+      "source": "cfr246_7",
       "rule_text": "Same paragraph as the SNAP and Medicaid routes: certification for the listed programmes makes an applicant income-eligible for WIC."
     },
     {
-      "type": "SATISFIES_TEST", "from": "Programme:SNAP", "to": "Test:SCHOOL_MEALS_ELIGIBILITY", "kind": "FULL", "source": "cfr245",
+      "type": "SATISFIES_TEST",
+      "from": "Programme:SNAP",
+      "to": "Test:SCHOOL_MEALS_ELIGIBILITY",
+      "kind": "FULL",
+      "source": "cfr245",
       "rule_text": "Direct certification means a child is eligible for free meals based on documentation that the child is in a household receiving SNAP. Categorical eligibility covers SNAP, FDPIR and TANF households.",
       "scope_note": "Free meals only through this route. The school still needs the match from the state agency; no application from the family is needed."
     },
     {
-      "type": "SATISFIES_TEST", "from": "Programme:TANF", "to": "Test:SCHOOL_MEALS_ELIGIBILITY", "kind": "FULL", "source": "cfr245"
+      "type": "SATISFIES_TEST",
+      "from": "Programme:TANF",
+      "to": "Test:SCHOOL_MEALS_ELIGIBILITY",
+      "kind": "FULL",
+      "source": "cfr245"
     },
     {
-      "type": "SATISFIES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:SCHOOL_MEALS_ELIGIBILITY", "kind": "FULL", "source": "usda_medicaid_demo",
+      "type": "SATISFIES_TEST",
+      "from": "Programme:MEDICAID_CHIP",
+      "to": "Test:SCHOOL_MEALS_ELIGIBILITY",
+      "kind": "FULL",
+      "source": "usda_medicaid_demo",
       "rule_text": "Indiana is in the USDA Direct Certification with Medicaid demonstration, school year 2017-18 cohort (free and reduced-price meals).",
       "scope_note": "Only income-based Medicaid counts. Medicaid for disability or post-adoption foster care does not directly certify, because that benefit is not tied to household income.",
       "supporting_source": "mccsc"
     },
     {
-      "type": "SATISFIES_TEST", "from": "Programme:TANF", "to": "Test:SNAP_INCOME", "kind": "FULL", "source": "cfr273_2j",
+      "type": "SATISFIES_TEST",
+      "from": "Programme:TANF",
+      "to": "Test:SNAP_INCOME",
+      "kind": "FULL",
+      "source": "cfr273_2j",
       "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
       "scope_note": "TANF is out of scope as a programme; this edge exists so the two-level chain is representable."
     },
-
     {
-      "type": "ISSUES_DOCUMENT", "from": "Programme:SNAP", "to": "Document:SNAP_NOTICE", "source": "in_wic_apply",
+      "type": "ISSUES_DOCUMENT",
+      "from": "Programme:SNAP",
+      "to": "Document:SNAP_NOTICE",
+      "source": "in_wic_apply",
       "rule_text": "You may automatically be income eligible if you or certain family members participate in Medicaid, TANF or SNAP. Proof of eligibility is needed: Medicaid card; Award letter for TANF or SNAP.",
       "verification": "CONFIRMED for Indiana, 30 Nov 2026, from the state's own WIC application page. This replaces the earlier Virginia-derived citation."
     },
-    { "type": "ISSUES_DOCUMENT", "from": "Programme:SNAP", "to": "Document:SNAP_PARTICIPATION_LETTER", "source": "in_ompp_2406_35",
-      "verification": "The demo's blocker resolution uses the residency alternative below, not this edge. Kept for completeness; verify before display." },
-    { "type": "ISSUES_DOCUMENT", "from": "Programme:TANF", "to": "Document:TANF_BENEFIT_LETTER", "source": "ccdf_worksheet" },
-
-    { "type": "SATISFIED_BY", "from": "Test:SNAP_INCOME", "to": "Document:PROOF_INCOME", "source": "cfr273_2j" },
-    { "type": "SATISFIED_BY", "from": "Test:SNAP_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "in_ompp_2406_35" },
-    { "type": "SATISFIED_BY", "from": "Test:SNAP_RESIDENCY", "to": "Document:THIRD_PARTY_RESIDENCY_LETTER", "source": "in_ompp_2406_35" },
-    { "type": "SATISFIED_BY", "from": "Test:WIC_INCOME", "to": "Document:PROOF_INCOME", "source": "cfr246_7" },
-    { "type": "SATISFIED_BY", "from": "Test:WIC_INCOME", "to": "Document:SNAP_NOTICE", "source": "in_wic_apply",
+    {
+      "type": "ISSUES_DOCUMENT",
+      "from": "Programme:SNAP",
+      "to": "Document:SNAP_PARTICIPATION_LETTER",
+      "source": "in_ompp_2406_35",
+      "verification": "The demo's blocker resolution uses the residency alternative below, not this edge. Kept for completeness; verify before display."
+    },
+    {
+      "type": "ISSUES_DOCUMENT",
+      "from": "Programme:TANF",
+      "to": "Document:TANF_BENEFIT_LETTER",
+      "source": "ccdf_worksheet"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:SNAP_INCOME",
+      "to": "Document:PROOF_INCOME",
+      "source": "cfr273_2j"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:SNAP_RESIDENCY",
+      "to": "Document:PROOF_RESIDENCY",
+      "source": "in_ompp_2406_35"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:SNAP_RESIDENCY",
+      "to": "Document:THIRD_PARTY_RESIDENCY_LETTER",
+      "source": "in_ompp_2406_35"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:WIC_INCOME",
+      "to": "Document:PROOF_INCOME",
+      "source": "cfr246_7"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:WIC_INCOME",
+      "to": "Document:SNAP_NOTICE",
+      "source": "in_wic_apply",
       "rule_text": "Families receiving Medicaid, SNAP, or TANF are income-eligible for the Indiana WIC Program; the SNAP award letter is the proof of that eligibility.",
-      "verification": "Indiana WIC official pages, read 30 Nov 2026." },
-    { "type": "SATISFIED_BY", "from": "Test:WIC_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "cfr246_7" },
-    { "type": "SATISFIED_BY", "from": "Test:MEDICAID_INCOME", "to": "Document:PROOF_INCOME", "source": "in_ompp_2406_35" },
-    { "type": "SATISFIED_BY", "from": "Test:MEDICAID_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "in_ompp_2406_35" },
-    { "type": "SATISFIED_BY", "from": "Test:MEDICAID_RESIDENCY", "to": "Document:THIRD_PARTY_RESIDENCY_LETTER", "source": "in_ompp_2406_35" },
-    { "type": "SATISFIED_BY", "from": "Test:CCDF_INCOME", "to": "Document:TANF_BENEFIT_LETTER", "source": "ccdf_worksheet",
-      "rule_text": "A TANF benefit letter is required as income documentation for CCDF. This is a document requirement, not eligibility conferred by TANF." },
-    { "type": "SATISFIED_BY", "from": "Test:CCDF_WORK", "to": "Document:WORK_HOURS_PROOF", "source": "ccdf_checklist" },
-    { "type": "SATISFIED_BY", "from": "Test:CCDF_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "ccdf_checklist" },
-
-    { "type": "ACCEPTABLE_ALTERNATIVE", "from": "Document:THIRD_PARTY_RESIDENCY_LETTER", "to": "Document:PROOF_RESIDENCY", "source": "in_ompp_2406_35",
+      "verification": "Indiana WIC official pages, read 30 Nov 2026."
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:WIC_RESIDENCY",
+      "to": "Document:PROOF_RESIDENCY",
+      "source": "cfr246_7"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:MEDICAID_INCOME",
+      "to": "Document:PROOF_INCOME",
+      "source": "in_ompp_2406_35"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:MEDICAID_RESIDENCY",
+      "to": "Document:PROOF_RESIDENCY",
+      "source": "in_ompp_2406_35"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:MEDICAID_RESIDENCY",
+      "to": "Document:THIRD_PARTY_RESIDENCY_LETTER",
+      "source": "in_ompp_2406_35"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:CCDF_INCOME",
+      "to": "Document:TANF_BENEFIT_LETTER",
+      "source": "ccdf_worksheet",
+      "rule_text": "A TANF benefit letter is required as income documentation for CCDF. This is a document requirement, not eligibility conferred by TANF."
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:CCDF_WORK",
+      "to": "Document:WORK_HOURS_PROOF",
+      "source": "ccdf_checklist"
+    },
+    {
+      "type": "SATISFIED_BY",
+      "from": "Test:CCDF_RESIDENCY",
+      "to": "Document:PROOF_RESIDENCY",
+      "source": "ccdf_checklist"
+    },
+    {
+      "type": "ACCEPTABLE_ALTERNATIVE",
+      "from": "Document:THIRD_PARTY_RESIDENCY_LETTER",
+      "to": "Document:PROOF_RESIDENCY",
+      "source": "in_ompp_2406_35",
       "rule_text": "If no written documentation is available, a collateral contact (landlord, neighbour, utility company, school, shelter manager, employer) may be used.",
       "is_demo_climax": true,
-      "display_wording": "written statement from a third party" }
+      "display_wording": "written statement from a third party"
+    }
   ],
-
   "income_limits": {
     "_note": "Read from official Indiana sources, 2026-11-30. These are the numbers the demo persona is tested against. Every figure carries its own source and date.",
     "SNAP_gross_net_monthly": {
-      "household_4": { "gross": 3575, "net": 2750, "max_allotment": 1023 },
+      "household_4": {
+        "gross": 3575,
+        "net": 2750,
+        "max_allotment": 1023
+      },
       "source": "in_dfr_snap_income",
       "notes": "If every member of the household receives SSI or TANF cash assistance, income limits do not apply."
     },
     "WIC": {
-      "household_4": { "annual": 61050, "monthly": 5088, "weekly": 1175 },
+      "household_4": {
+        "annual": 61050,
+        "monthly": 5088,
+        "weekly": 1175
+      },
       "source": "in_wic_eligibility",
       "notes": "2026 WIC Income Guidelines. If pregnant, count yourself as two."
     },
@@ -280,65 +691,236 @@
       "notes": "NOT YET READ. The Indiana MAGI table for the parent/caretaker group must be cited before the Medicaid income test can be evaluated."
     }
   },
-
   "not_claimed": [
-    { "edge": "SNAP -> CCDF", "reason": "SNAP benefits are excluded from countable CCDF income, which is an exclusion, not an unlock. Do not encode as CONFERS. Source: FSSA State Form 56907." },
-    { "edge": "TANF -> CCDF", "reason": "A TANF benefit letter is an income-document requirement, not eligibility conferred. Source: FSSA State Form 56907." },
-    { "edge": "WIC -> any third programme", "reason": "No outgoing confer edge found in the rules read. The graph is a fan out of SNAP and Medicaid, not a chain through WIC." },
-    { "edge": "SCHOOL_MEALS -> WIC", "reason": "7 CFR 246.7(d)(2)(vi)(B) is a state option; Indiana adoption was not verified. Not counted." },
-    { "edge": "SNAP -> LIHEAP", "reason": "LIHEAP is out of scope (dev-spec s7, decision 2026-11-30). The census flagged that edge itself as second-hand." }
+    {
+      "edge": "SNAP -> CCDF",
+      "reason": "SNAP benefits are excluded from countable CCDF income, which is an exclusion, not an unlock. Do not encode as CONFERS. Source: FSSA State Form 56907."
+    },
+    {
+      "edge": "TANF -> CCDF",
+      "reason": "A TANF benefit letter is an income-document requirement, not eligibility conferred. Source: FSSA State Form 56907."
+    },
+    {
+      "edge": "WIC -> any third programme",
+      "reason": "No outgoing confer edge found in the rules read. The graph is a fan out of SNAP and Medicaid, not a chain through WIC."
+    },
+    {
+      "edge": "SCHOOL_MEALS -> WIC",
+      "reason": "7 CFR 246.7(d)(2)(vi)(B) is a state option; Indiana adoption was not verified. Not counted."
+    },
+    {
+      "edge": "SNAP -> LIHEAP",
+      "reason": "LIHEAP is out of scope (dev-spec s7, decision 2026-11-30). The census flagged that edge itself as second-hand."
+    }
   ],
-
   "ccdf_waitlist": {
     "status": "CORRECTED 2026-11-30. The dev-spec s9 wording is stale and must not ship as written.",
     "spec_claimed": "Indiana projects no new CCDF childcare voucher enrolments through calendar year 2026; roughly 31,000 children waiting as of September 2025.",
     "verified_now": [
       "FSSA re-implemented a waitlist for new CCDF and OMWPK applicants (in.gov/fssa/carefinder/child-care-assistance, published 2026-09-18).",
-      "Indiana legislative exhibit, Sept 2026: total CCDF+OMW wait list 17,732; total vouchers issued 46,579 (iga.in.gov, published 2026-10-13).",
+      "Indiana legislative exhibit, Sept 2026: wait list 17,732 across CCDF and On My Way Pre-K combined, of which CCDF alone is 17,512 (FSSA QFR, Sept 2026); 46,579 vouchers issued (iga.in.gov, published 2026-10-13).",
       "Gov. Braun announced a 78% cut to the child care waitlist through a historic investment (events.in.gov, 2 Nov 2026).",
-      "Oct 2025 report: Indiana was issuing no new vouchers until 2027 (wfyi.org, 2025-10-29) \u2014 this is what the dev-spec recorded."
+      "Oct 2025 report: Indiana was issuing no new vouchers until 2027 (wfyi.org, 2025-10-29) — this is what the dev-spec recorded."
     ],
-    "correct_read": "A waitlist for new applicants is real and current, but it is being reduced, not frozen: the September 2026 wait list was 17,732, and a 78% cut was announced in November 2026. The demo must NOT say 'no new enrolments through 2026' and must NOT cite 31,000.",
+    "correct_read": "A waitlist for new applicants is real and current, but it is being reduced, not frozen: the September 2026 wait list was 17,732 across CCDF and On My Way Pre-K combined (CCDF alone 17,512), and a 78% cut was announced in November 2026. The demo must NOT say 'no new enrolments through 2026' and must NOT cite 31,000.",
     "graph_behaviour": "CCDF is modelled as apply-then-waitlisted. The agent states that a waitlist exists, gives no invented decision date, and never claims enrolment is impossible.",
     "verification": "Re-check the current wait list number and the 78% claim at write-up time; cite whichever is current, with its date and its universe."
   },
-
   "organisations": {
-    "_method": "Hand-mapped from published sources, 30 Nov 2026. Indiana 211 has no official bulk download and the HoosierHelp extract has no per-record verified date (docs/schema.md s5.1), so each row carries its own source and the date it was read. 'evidence' says how strong the record is: 'page_read' = the page was fetched and read; 'snippet' = the detail came from a search result excerpt and must be confirmed before display.",
-    "_count": 10,
+    "_method": "Hand-mapped, 30 Nov 2026. Every row was checked by fetching its page; 'page_read' means the page loaded and the stated detail was found in its text. 'unverified' means the check failed (403, dead link, or a JavaScript shell) and the row is kept only where a second source names it. Indiana 211 has no official bulk download and the HoosierHelp extract has no per-record verified date (docs/schema.md s5.1), so no freshness claim is made anywhere in this layer.",
+    "_count": 12,
     "items": [
-      { "id": "WIC_DOWNTOWN", "name": "Marion County WIC \u2014 Downtown", "kind": "clinic", "offers": ["WIC"],
-        "address": "2732 W. Michigan St., Indianapolis", "phone": "317-554-4608",
-        "source_url": "https://marionhealth.org/contact/program-directory", "retrieved_date": "2026-11-30", "evidence": "snippet" },
-      { "id": "WIC_AVONDALE", "name": "WIC Avondale Meadows", "kind": "clinic", "offers": ["WIC"],
-        "address": "3908 N. Meadows Dr., 2nd FL, Indianapolis IN 46205", "phone": "317-221-5890",
-        "source_url": "https://marionhealth.org/contact/program-directory", "retrieved_date": "2026-11-30", "evidence": "snippet" },
-      { "id": "WIC_BLACKBURN", "name": "WIC Blackburn Clinic", "kind": "clinic", "offers": ["WIC"],
-        "address": "2700 N. Martin Luther King Jr. St., Indianapolis IN 46208", "phone": "317-931-4309",
-        "source_url": "https://in.gov/health/reports/WIC_Clinics/clinics.htm", "retrieved_date": "2026-11-30", "evidence": "snippet",
-        "note": "The clinic list page carries an old acquisition date; confirm the clinic is still open before display." },
-      { "id": "DFR_MARION", "name": "Division of Family Resources \u2014 Marion County", "kind": "agency office", "offers": ["SNAP", "MEDICAID_CHIP", "TANF"],
-        "source_url": "https://in.gov/fssa/dfr/ebt-hoosier-works-card/find-my-local-dfr-office/marion-county", "retrieved_date": "2026-11-30", "evidence": "snippet",
-        "note": "SNAP, TANF and health coverage all apply through the one FSSA Benefits Portal, so the route does not optimise office trips." },
-      { "id": "FSSA_PORTAL", "name": "FSSA Benefits Portal", "kind": "online channel", "offers": ["SNAP", "MEDICAID_CHIP", "TANF"],
-        "source_url": "https://fssabenefits.in.gov/bp/", "retrieved_date": "2026-11-30", "evidence": "snippet",
-        "note": "The single submission channel for SNAP, TANF, Medicaid and Hoosier Healthwise." },
-      { "id": "EARLY_ED_CONNECT", "name": "Early Ed Connect", "kind": "online channel", "offers": ["CCDF"],
-        "source_url": "https://in.gov/fssa/carefinder/child-care-assistance", "retrieved_date": "2026-11-30", "evidence": "snippet",
-        "note": "The application route for CCDF and On My Way Pre-K." },
-      { "id": "CHILD_CARE_FINDER", "name": "Child Care Finder", "kind": "provider lookup", "offers": ["CCDF"],
-        "source_url": "https://secure.in.gov/apps/fssa/providersearch/home/category/ch", "retrieved_date": "2026-11-30", "evidence": "snippet" },
-      { "id": "GLEANERS", "name": "Gleaners Food Bank of Indiana", "kind": "food bank", "offers": [],
+      {
+        "id": "WIC_DOWNTOWN",
+        "name": "Marion County WIC — Downtown",
+        "kind": "clinic",
+        "offers": [
+          "WIC"
+        ],
+        "source_url": "https://marionhealth.org/contact/program-directory",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Program directory: WIC clinic listing with address and phone",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "2732 W. Michigan St., Indianapolis",
+        "phone": "317-554-4608"
+      },
+      {
+        "id": "WIC_AVONDALE",
+        "name": "WIC Avondale Meadows",
+        "kind": "clinic",
+        "offers": [
+          "WIC"
+        ],
+        "source_url": "https://marionhealth.org/contact/program-directory",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Program directory: WIC clinic listing with address and phone",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "3908 N. Meadows Dr., 2nd FL, Indianapolis IN 46205",
+        "phone": "317-221-5890"
+      },
+      {
+        "id": "WIC_BLACKBURN",
+        "name": "WIC Blackburn",
+        "kind": "clinic",
+        "offers": [
+          "WIC"
+        ],
+        "source_url": "https://marionhealth.org/contact/program-directory",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Program directory: WIC clinic listing with address and phone",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "2700 Dr. Martin Luther King Jr. St., Indianapolis IN 46208",
+        "phone": "317-931-4309",
+        "note": "Source moved here: the in.gov WIC clinics list (in.gov/health/reports/WIC_Clinics/clinics.htm) returns a 404 page and was removed."
+      },
+      {
+        "id": "WIC_ESKENAZI",
+        "name": "WIC Eskenazi Hospital",
+        "kind": "clinic",
+        "offers": [
+          "WIC"
+        ],
+        "source_url": "https://marionhealth.org/contact/program-directory",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Program directory: WIC clinic listing with address and phone",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "720 Eskenazi Ave., Indianapolis",
+        "phone": "317-880-5701"
+      },
+      {
+        "id": "WIC_COMMUNITY_EAST",
+        "name": "WIC Community East Hospital",
+        "kind": "clinic",
+        "offers": [
+          "WIC"
+        ],
+        "source_url": "https://marionhealth.org/contact/program-directory",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Program directory: WIC clinic listing with address and phone",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "1500 N. Ritter Ave., Indianapolis",
+        "phone": "317-355-3167"
+      },
+      {
+        "id": "DFR_MARION",
+        "name": "Division of Family Resources — Marion County",
+        "kind": "agency office",
+        "offers": [
+          "SNAP",
+          "MEDICAID_CHIP",
+          "TANF"
+        ],
+        "source_url": "https://in.gov/fssa/dfr/ebt-hoosier-works-card/find-my-local-dfr-office/marion-county",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Find My Local DFR Office, Marion County: local offices, phone, hours and the online application and screening links",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "Five Marion County offices; central office at 3400 Lafayette Road, Suite 100, Indianapolis IN 46222",
+        "phone": "800-403-0864",
+        "hours_note": "Monday-Friday, 8 a.m. - 4:30 p.m.",
+        "note": "Offices are assigned by ZIP code, not chosen. All five share one phone number."
+      },
+      {
+        "id": "FSSA_PORTAL",
+        "name": "FSSA Benefits Portal",
+        "kind": "online channel",
+        "offers": [
+          "SNAP",
+          "MEDICAID_CHIP",
+          "TANF"
+        ],
+        "source_url": "https://in.gov/fssa/dfr/ebt-hoosier-works-card/find-my-local-dfr-office/marion-county",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "DFR Marion County page: apply for benefits online (SNAP, TANF, Medicaid, Hoosier Healthwise, HIP)",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "portal_url": "https://fssabenefits.in.gov/bp/",
+        "note": "The portal's own URL returned HTTP 403 to an automated check on 2026-11-30; its existence and purpose are verified from the DFR page that links it."
+      },
+      {
+        "id": "EARLY_ED_CONNECT",
+        "name": "Early Ed Connect",
+        "kind": "online channel",
+        "offers": [
+          "CCDF"
+        ],
+        "source_url": "https://in.gov/fssa/carefinder/child-care-assistance",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Child Care Assistance page: families apply for CCDF and On My Way Pre-K through Early Ed Connect",
+        "valid_from": "unknown",
+        "valid_to": "open"
+      },
+      {
+        "id": "CHILD_CARE_FINDER",
+        "name": "Child Care Finder",
+        "kind": "provider lookup",
+        "offers": [
+          "CCDF"
+        ],
+        "source_url": "https://secure.in.gov/apps/fssa/providersearch/home/category/ch",
+        "retrieved_date": "2026-11-30",
+        "evidence": "unverified",
+        "reference": "FSSA Resource Guide: Child Care Finder provider search",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "note": "Returned only a 97-character application shell to an automated check; it is a JavaScript app. Not verified by reading."
+      },
+      {
+        "id": "GLEANERS",
+        "name": "Gleaners Food Bank of Indiana",
+        "kind": "food bank",
+        "offers": [],
+        "source_url": "https://gleaners.org/how-to-get-free-food-in-indianapolis",
+        "retrieved_date": "2026-11-30",
+        "evidence": "unverified",
+        "reference": "How to get free food in Indianapolis: Find Food tool and the 211 referral",
+        "valid_from": "unknown",
+        "valid_to": "open",
         "service": "food pantry and mobile distribution network across 21 central Indiana counties",
-        "source_url": "https://gleaners.org/how-to-get-free-food-in-indianapolis", "retrieved_date": "2026-11-30", "evidence": "snippet",
-        "note": "Find Food tool is the authoritative locator; we do not re-publish its listings." },
-      { "id": "WAYNE_TWP_PANTRY", "name": "Wayne Township food pantry (drive-through)", "kind": "pantry", "offers": [],
-        "address": "3737 Waldemere Ave, Indianapolis 46241", "phone": "317-925-0191",
-        "hours_note": "Tue/Wed 10am-3pm; Thu 2pm-7pm; Sat 9am-Noon",
-        "source_url": "https://waynetwp.org/food-pantries", "retrieved_date": "2026-11-30", "evidence": "snippet" },
-      { "id": "INDIANA_211", "name": "Indiana 211", "kind": "referral line", "offers": [],
-        "phone": "211", "service": "referral to local resources",
-        "source_url": "https://gleaners.org/how-to-get-free-food-in-indianapolis", "retrieved_date": "2026-11-30", "evidence": "snippet" }
+        "note": "gleaners.org returned HTTP 403 to an automated check on 2026-11-30. Not verified by reading; the Wayne Township page independently names the Gleaners drive-through, which is why it stays."
+      },
+      {
+        "id": "WAYNE_TWP_PANTRY",
+        "name": "Wayne Township food pantry (drive-through)",
+        "kind": "pantry",
+        "offers": [],
+        "source_url": "https://waynetwp.org/food-pantries",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Food pantries page: drive-through distribution address, phone and hours",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "address": "3737 Waldemere Ave, Indianapolis 46241",
+        "phone": "317-925-0191",
+        "hours_note": "Tue/Wed 10am-3pm; Thu 2pm-7pm; Sat 9am-Noon"
+      },
+      {
+        "id": "INDIANA_211",
+        "name": "Indiana 211",
+        "kind": "referral line",
+        "offers": [],
+        "source_url": "https://www.in.gov/fssa/indiana-211/",
+        "retrieved_date": "2026-11-30",
+        "evidence": "page_read",
+        "reference": "Indiana 211 official FSSA site; Indiana 211 is a division of FSSA and the statewide access point for health and human service information",
+        "valid_from": "unknown",
+        "valid_to": "open",
+        "phone": "211",
+        "note": "Source corrected twice: it previously pointed at a Gleaners page, then at in.gov/211/, which does not exist."
+      }
     ]
   }
 }
