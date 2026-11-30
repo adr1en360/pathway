@@ -84,12 +84,14 @@ Sources are read from official Indiana and federal pages, for example:
 
 Honesty is scored here, so the limits are written down rather than hidden.
 
-- **The directory layer makes no freshness claim.** The available Indiana 211 extract carries no
-  per-record verified date — only a May 2026 snapshot date. So we ship 10–15 **hand-mapped**
-  organisations, each with its own source and read date, and no "hours are live" promise.
+- **The directory layer makes no freshness claim.** The Indiana 211 extract carries no per-record
+  verified date — only a May 2026 snapshot date. So we ship 12 **hand-mapped** organisations, each
+  with its own source and read date, and no "hours are live" promise. The extract's
+  `documents_required` and `counties_served` fields are real (see `docs/schema.md` s5.4) but the bulk
+  rows are not ingested in Phase 1.
 - **The food layer's `assured_date` is null on every record.** We may show `last_modified` as "record
-  last changed" — never as "verified". No `required_documents` field exists, so the app can never tell
-  a family what to bring to a pantry; it must say to call.
+  last changed" — never as "verified". This feed has no `required_documents` field
+  at all, so the food layer must say to call rather than guess.
 - **CCDF is waitlisted, and the waitlist is shrinking.** Indiana re-implemented a waitlist in September
   2026: **17,732 across CCDF and On My Way Pre-K combined, of which CCDF alone is 17,512** (FSSA QFR,
   Sept 2026). A 78% cut was announced in November 2026. The agent says that, and never invents a

@@ -37,10 +37,10 @@ Shapes 1 and 3 are pure Cypher. Shape 2 (set cover) is app code — Relate has n
 
 **Phase 1 status of `Location`, `Area` and `SERVES_AREA`: not built, deliberately deferred.** The store
 contains no `Location` or `Area` node and no `SERVES_AREA` edge. Organisation addresses and hours are
-held as properties on `Organisation` for now. The reason is evidential, not laziness: a `SERVES_AREA`
-edge asserts that a location covers an area, and no source we have read states the service area of these
-offices — the Indiana 211 extract that would carry it has no per-record verified date (s5.1). Building
-the edge without that source would put an uncited claim in the graph, which s4 forbids. **Owner: Phase 3**
+held as properties on `Organisation` for now. The reason is scope, not evidence: a `SERVES_AREA` edge asserts that a location covers an area, and
+Phase 1's organisation layer is 12 hand-mapped rows rather than the Indiana 211 extract that carries
+the `counties_served` field (s5.4). Ingesting those rows would make the edge buildable, but the extract
+has no per-record freshness date, so those rows would carry weaker provenance than the hand-mapped set. **Owner: Phase 3**
 (the route surface and the "nearest pantry" feature need it). Until then the schema and the store agree:
 neither has them.
 | `Household` | `id` | persona facts only: `size`, `income_band`, `children_ages`, `work_hours`, `pregnant`, `county` |
@@ -128,6 +128,7 @@ README, the write-up and the UI must not claim more than this.
 | Indianapolis subset | 1,463 |
 | Per-record verified date | **absent** |
 | Snapshot date | 2026-05-05 only |
+| Source | HoosierHelp scrape of Indiana 211 public search, `github.com/yiyang-ian-li/hoosierhelp` |
 
 **Consequence: the directory layer makes NO freshness claim at all.** Not "recent", not "verified
 this month". It is a May 2026 snapshot of a statewide listing, and every organisation row we ship
@@ -149,9 +150,8 @@ per-record dates one would want do not exist upstream.
 
 **Consequence:** the Open Referral "90 days stale" rule from the earlier spec sheet is
 **unusable as written** — it keys off `assured_date`, and every record's is null. The pantry-while-waiting
-feature may show `last_modified` as "record last changed", explicitly **not** as "verified". And because
-`required_documents` is absent, the app can never tell a family what to bring to a pantry; it must say
-to call.
+feature may show `last_modified` as "record last changed", explicitly **not** as "verified". `required_documents` is absent from this feed entirely, so the food layer must tell a family to call
+rather than guess. (The Indiana 211 extract does carry the field — see s5.4.)
 
 ### 5.3 What this costs the demo
 
@@ -160,20 +160,41 @@ The spec-sheet's stale-listing re-route is dropped, which the dev-spec had alrea
 climax is unaffected by these limits, because it runs on the hand-authored rules layer, not on the
 directory or food feeds.
 
-### 5.4 Raw artefacts — **still an open action**
+### 5.4 Raw artefacts — present, and the numbers are now checkable
 
-The verified raw files live outside this repo, in the gate 0.3 data-check folder
-(`hidden_files/data-check/`) on the machine that ran the check. They were **not reachable from the
-machine that wrote this document**: a recursive search of `Documents`, `Desktop`, `Downloads`,
-`~/.dsh` and `%LOCALAPPDATA%\dsh` on 2026-11-30 found no file matching `hoosier`, `feed-america`,
-`assured`, `services.csv`, `locations.csv` or `data-check`, and no `hidden_files` directory exists
-within three levels of the user profile.
+The gate 0.3 files are committed at **`data/data-check/`** (extracted from `pathway-data-check.zip`,
+30 Nov 2026). The figures in s5.1 and s5.2 are no longer taken on trust; each was re-derived from these
+files:
 
-**So the numbers in s5.1 and s5.2 are recorded from the check's stated results, not re-derived from the
-artefacts.** Until the files land in `data/data-check/`, the README must not present those figures as
-independently reproducible — it currently states only the *shape* of the limit (no per-record date, a
-null `assured_date`), which is the part that changes how the app behaves. Copying the files in is an
-open action, tracked as such in the workspace `TRACKER.md`.
+| Claim | Verified from the file |
+|---|---|
+| 9,987 statewide rows | `hoosierhelp_indiana211_resources_deduped_full.csv` — 9,987 data rows |
+| 1,463 Indianapolis rows | `indianapolis211_resources.csv` — 1,463 rows |
+| no per-record date | no column among the 25 fields holds a date, verified, assured, updated or retrieved value |
+| 720 Indianapolis services | `feedamerica_indianapolis_services.csv` — 720 rows (locations 720, addresses 720) |
+| `assured_date` null on all | 720 / 720 empty |
+| `last_modified` present | 720 / 720, range 2026-01-18 to 2026-10-19 |
+| no `required_documents` | absent from all 23 service fields |
+
+Provenance: the HoosierHelp extract is a scrape of Indiana 211's public search
+(`github.com/yiyang-ian-li/hoosierhelp`, snapshot retrieved 2026-05-05). The Feed America data is
+HSDS 3.0 from `feedam.org/hsds/v3`, CC BY 4.0, pulled with no city filter and then filtered to
+`city=Indianapolis, state_province=IN`. The feed's own total at pull time was **275,305** services,
+locations and addresses — so dev-spec s9's figure was correct, and the earlier note questioning it was
+wrong; it is withdrawn in the spec.
+
+**Two of this document's own claims were wrong, and are corrected here:**
+
+1. s5.2 said the app "can never tell a family what to bring to a pantry". That is true only of the Feed
+   America services feed. The Indiana 211 extract **does** carry `documents_required`, populated on
+   **1,238 of 1,463 rows (84%)** — though the most common value is the unhelpful "Nothing needed" (469).
+   The accurate statement is: we have no required-documents data for the food layer, and the directory
+   layer's own values are too coarse to hand a family without saying so.
+2. The s2 deferral of `Location` / `Area` / `SERVES_AREA` gave "no source states the service area" as its
+   reason. That is false: the extract has a `counties_served` field (e.g. `MARION`). The deferral stands
+   on the real reason — Phase 1's organisation layer is 12 hand-mapped rows, not the extract, and the
+   extract carries no per-record freshness date. `SERVES_AREA` becomes buildable in Phase 3 from
+   `counties_served` if we ingest those rows.
 
 ---
 
