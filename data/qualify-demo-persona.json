@@ -15,6 +15,7 @@
     "work_hours_weekly": 24,
     "in_school_or_training": false,
     "receives": [],
+    "all_members_on_tanf_or_ssi": false,
     "citizenship_declared": true
   },
   "stored": [
@@ -77,6 +78,7 @@
         }
       ],
       "actions": [],
+      "shortcuts": [],
       "why": [
         "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
         "https://secure.in.gov/fssa/carefinder/files/CCDFSlidingFeeSchedule_withCopays_2026.pdf"
@@ -114,6 +116,7 @@
         }
       ],
       "actions": [],
+      "shortcuts": [],
       "why": [
         "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf"
       ],
@@ -145,14 +148,15 @@
         }
       ],
       "actions": [],
+      "shortcuts": [],
       "why": [],
       "basis": []
     },
     {
       "programme": "SNAP",
       "name": "SNAP (food assistance)",
-      "verdict": "possibly eligible",
-      "verdict_reason": "some tests are satisfied, others are still open",
+      "verdict": "likely eligible",
+      "verdict_reason": "every required test is satisfied",
       "missing_tests": [],
       "tests": [
         {
@@ -168,21 +172,6 @@
             "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless t",
             "reference": "Indiana FSSA Division of Family Resources Policy Manual, chapter 2400 (SNAP/TANF eligibility)",
             "retrieved_date": "2026-11-30"
-          }
-        },
-        {
-          "test": "SNAP_CATEGORY",
-          "test_name": "Household composition and categorical eligibility",
-          "kind": "CATEGORY",
-          "status": "open",
-          "reason": "eligibility group not determined from the facts given",
-          "via_conferral": false,
-          "rule": {
-            "id": "cfr273_2j",
-            "source_url": "https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP304-1Oct012017.pdf",
-            "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
-            "reference": "7 CFR 273.2(j)(2), via state manual restating it",
-            "retrieved_date": "2026-11-25"
           }
         },
         {
@@ -217,6 +206,23 @@
         }
       ],
       "actions": [],
+      "shortcuts": [
+        {
+          "test": "SNAP_CATEGORY",
+          "name": "Household composition and categorical eligibility",
+          "kind": "CATEGORICAL",
+          "condition": "every household member receives TANF cash assistance or SSI",
+          "applies": false,
+          "scope_note": "A shortcut, not a requirement: a household where every member receives TANF cash assistance or SSI skips the income and resource tests. A household that is not in that position still qualifies through the ordinary income test, so this must never be modelled as a gate.",
+          "rule": {
+            "id": "cfr273_2j",
+            "source_url": "https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP304-1Oct012017.pdf",
+            "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
+            "reference": "7 CFR 273.2(j)(2), via state manual restating it",
+            "retrieved_date": "2026-11-25"
+          }
+        }
+      ],
       "why": [
         "https://in.gov/fssa/dfr/files/2400.pdf",
         "https://www.in.gov/fssa/dfr/snap-food-assistance/income",
@@ -237,17 +243,17 @@
       "tests": [
         {
           "test": "WIC_CLINIC",
-          "test_name": "WIC clinic screening appointment",
+          "test_name": "Nutritional risk assessment at a certification appointment",
           "kind": "CLINIC",
           "status": "action",
           "reason": "a WIC clinic appointment is required and cannot be established from paperwork",
           "via_conferral": false,
           "rule": {
-            "id": "cfr246_7",
-            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-            "retrieved_date": "2026-11-25"
+            "id": "in_wic_eligibility",
+            "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+            "rule_text": "An applicant must be at nutritional risk. The specific criteria and parameters that indicate risk are determined by a health and dietary assessment performed by a health profession",
+            "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+            "retrieved_date": "2026-11-30"
           }
         },
         {
@@ -258,11 +264,11 @@
           "reason": "child aged 2 is under 5, which is a WIC category",
           "via_conferral": false,
           "rule": {
-            "id": "cfr246_7",
-            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-            "retrieved_date": "2026-11-25"
+            "id": "in_wic_eligibility",
+            "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+            "rule_text": "An applicant must be categorically eligible. The Indiana WIC Program serves: Pregnant Women; Breastfeeding Women (up to baby's 1st birthday); Non-Breastfeeding Postpartum Women (up",
+            "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+            "retrieved_date": "2026-11-30"
           }
         },
         {
@@ -273,11 +279,11 @@
           "reason": "resident in MARION County, Indiana",
           "via_conferral": false,
           "rule": {
-            "id": "cfr246_7",
-            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-            "retrieved_date": "2026-11-25"
+            "id": "in_wic_eligibility",
+            "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+            "rule_text": "An applicant must be an Indiana resident. The Indiana WIC Program currently works with 34 non-profit agencies to host WIC services in all 92 counties.",
+            "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+            "retrieved_date": "2026-11-30"
           }
         },
         {
@@ -288,33 +294,34 @@
           "reason": "annual income $28,800 is at or below the $61,050 guideline for 4",
           "via_conferral": false,
           "rule": {
-            "id": "cfr246_7",
-            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-            "retrieved_date": "2026-11-25"
+            "id": "in_wic_eligibility",
+            "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+            "rule_text": "An applicant must be income eligible. Families receiving Medicaid, SNAP, or TANF are income-eligible for the Indiana WIC Program. If you are not a member of these other programs, c",
+            "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+            "retrieved_date": "2026-11-30"
           }
         }
       ],
       "actions": [
         {
           "test": "WIC_CLINIC",
-          "test_name": "WIC clinic screening appointment",
+          "test_name": "Nutritional risk assessment at a certification appointment",
           "kind": "CLINIC",
           "status": "action",
           "reason": "a WIC clinic appointment is required and cannot be established from paperwork",
           "via_conferral": false,
           "rule": {
-            "id": "cfr246_7",
-            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-            "retrieved_date": "2026-11-25"
+            "id": "in_wic_eligibility",
+            "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+            "rule_text": "An applicant must be at nutritional risk. The specific criteria and parameters that indicate risk are determined by a health and dietary assessment performed by a health profession",
+            "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+            "retrieved_date": "2026-11-30"
           }
         }
       ],
+      "shortcuts": [],
       "why": [
-        "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/"
+        "https://www.in.gov/health/wic/eligibility-requirements/"
       ],
       "basis": [
         "WIC_CATEGORY: child aged 2 is under 5, which is a WIC category",
@@ -397,31 +404,31 @@
     {
       "sentence": "WIC (women, infants and children): Nutritional risk category (pregnant, postpartum, infant, child under 5) - child aged 2 is under 5, which is a WIC category.",
       "rule": {
-        "id": "cfr246_7",
-        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-        "retrieved_date": "2026-11-25"
+        "id": "in_wic_eligibility",
+        "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+        "rule_text": "An applicant must be categorically eligible. The Indiana WIC Program serves: Pregnant Women; Breastfeeding Women (up to baby's 1st birthday); Non-Breastfeeding Postpartum Women (up",
+        "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+        "retrieved_date": "2026-11-30"
       }
     },
     {
       "sentence": "WIC (women, infants and children): Indiana residency - resident in MARION County, Indiana.",
       "rule": {
-        "id": "cfr246_7",
-        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-        "retrieved_date": "2026-11-25"
+        "id": "in_wic_eligibility",
+        "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+        "rule_text": "An applicant must be an Indiana resident. The Indiana WIC Program currently works with 34 non-profit agencies to host WIC services in all 92 counties.",
+        "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+        "retrieved_date": "2026-11-30"
       }
     },
     {
       "sentence": "WIC (women, infants and children): Income test (adjunctive route available) - annual income $28,800 is at or below the $61,050 guideline for 4.",
       "rule": {
-        "id": "cfr246_7",
-        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
-        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
-        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
-        "retrieved_date": "2026-11-25"
+        "id": "in_wic_eligibility",
+        "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+        "rule_text": "An applicant must be income eligible. Families receiving Medicaid, SNAP, or TANF are income-eligible for the Indiana WIC Program. If you are not a member of these other programs, c",
+        "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+        "retrieved_date": "2026-11-30"
       }
     }
   ],

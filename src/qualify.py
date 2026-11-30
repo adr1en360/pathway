@@ -36,6 +36,7 @@ PERSONA = {
     "work_hours_weekly": 24,
     "in_school_or_training": False,
     "receives": [],           # programmes already received
+    "all_members_on_tanf_or_ssi": False,   # drives the categorical-eligibility shortcut
     "citizenship_declared": True,
 }
 
@@ -207,6 +208,11 @@ def qualifies(hh):
             "RETURN p.id AS from_programme, t.id AS test, r.kind AS confer_kind, "
             "r.source_url AS source_url, r.rule_text AS rule_text, r.reference AS reference, "
             "r.source_key AS source_key, r.scope_note AS scope_note")
+        shortcuts = mcp.rows(
+            "MATCH (p:Programme)-[r:ALTERNATIVE_ROUTE]->(t:Test) "
+            "RETURN p.id AS programme, t.id AS test, t.name AS test_name, r.kind AS kind, "
+            "r.source_url AS source_url, r.rule_text AS rule_text, r.reference AS reference, "
+            "r.source_key AS source_key, r.retrieved_date AS retrieved_date, r.scope_note AS scope_note")
     finally:
         mcp.close()
 
@@ -271,10 +277,25 @@ def qualifies(hh):
 
         satisfied = [t for t in rows if t["status"] == SATISFIED]
         actions = [t for t in rows if t["status"] == ACTION]
+
+        # Shortcuts are reported, never required: their absence must not downgrade anyone.
+        prog_shortcuts = []
+        for s in shortcuts:
+            if s["programme"] != pid:
+                continue
+            if s["kind"] == "CATEGORICAL":
+                applies = bool(hh.get("all_members_on_tanf_or_ssi"))
+                condition = "every household member receives TANF cash assistance or SSI"
+            else:
+                applies, condition = False, "condition not modelled"
+            prog_shortcuts.append({"test": s["test"], "name": s["test_name"], "kind": s["kind"],
+                                   "condition": condition, "applies": applies,
+                                   "scope_note": s.get("scope_note"), "rule": edge_ref(s)})
+
         result["programmes"].append({"programme": pid, "name": p["name"], "verdict": verdict,
                                      "verdict_reason": why,
                                      "missing_tests": missing,
-                                     "tests": rows, "actions": actions,
+                                     "tests": rows, "actions": actions, "shortcuts": prog_shortcuts,
                                      "why": sorted({edge_id(t["rule"]) for t in satisfied}),
                                      "basis": [f"{t['test']}: {t['reason']}" for t in satisfied]})
 
@@ -342,6 +363,10 @@ def main():
             via = " (by conferral)" if t["via_conferral"] else ""
             print(f"   {mark} {t['test_name']}{via}")
             print(f"       {t['reason']}   [{t['rule']['id']}]")
+        for s in p.get("shortcuts", []):
+            state = "APPLIES" if s["applies"] else "not applicable here"
+            print(f"   = shortcut: {s['name']} ({state})")
+            print(f"       skips work when {s['condition']}   [{s['rule']['id']}]")
         print()
     if r["chain"]:
         print("WHAT UNLOCKS WHAT  (the answer a checklist cannot give)")

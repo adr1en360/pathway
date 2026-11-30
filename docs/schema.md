@@ -58,6 +58,7 @@ A benefit is never `done` on submission — it becomes `received` only on user c
 | Edge | Direction | Provenance required |
 |---|---|---|
 | `REQUIRES_TEST` | `Programme → Test` | yes |
+| `ALTERNATIVE_ROUTE` | `Programme → Test` | yes |
 | `SATISFIED_BY` | `Test → Document` | yes |
 | `SATISFIES_TEST` | `Programme → Test` | yes |
 | `ISSUES_DOCUMENT` | `Programme → Document` | yes |
@@ -68,6 +69,17 @@ A benefit is never `done` on submission — it becomes `received` only on user c
 
 `SATISFIES_TEST.kind` is `ADJUNCT_INCOME` or `FULL`. **The edge always targets a `Test`, never a whole
 programme** — that is what keeps partial eligibility honest.
+
+### A gate and a shortcut are different edges
+
+`REQUIRES_TEST` is a **gate**: fail it and the applicant is refused. `ALTERNATIVE_ROUTE` is a
+**shortcut**: a second way in that *skips* work, and its absence must never count against anyone.
+
+This distinction was learned the hard way. SNAP's categorical eligibility — a household where every
+member receives TANF cash assistance or SSI skips the income and resource tests — was first modelled as
+a `REQUIRES_TEST`, which marked an ordinary working mother "possibly eligible" forever because a test
+that does not apply to her was "open". A shortcut is reported next to the verdict, with whether it
+applies, and it never blocks one.
 
 ---
 
@@ -80,7 +92,7 @@ between two things we looked up; it quotes no rule text, because there is none t
 
 | Edge class | Edges | Required fields |
 |---|---|---|
-| Rule edges | `REQUIRES_TEST`, `SATISFIES_TEST`, `SATISFIED_BY`, `ISSUES_DOCUMENT`, `ACCEPTABLE_ALTERNATIVE` | all six |
+| Rule edges | `REQUIRES_TEST`, `SATISFIES_TEST`, `SATISFIED_BY`, `ISSUES_DOCUMENT`, `ACCEPTABLE_ALTERNATIVE`, `ALTERNATIVE_ROUTE` | all six |
 | Mapping edges | `OFFERS`, `SERVES_AREA` | `source_url`, `reference`, `retrieved_date`, `valid_from`, `valid_to` — **no `rule_text`** |
 
 For a mapping edge, `reference` names what the page actually states ("Find My Local DFR Office, Marion

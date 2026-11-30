@@ -40,12 +40,11 @@ the page read; `open` means no expiry was found. Both are explicit values, not a
 |---|---|---|---|---|
 | REQUIRES_TEST | Programme:SNAP | Test:SNAP_INCOME | in_dfr_snap_income | 2026-11-30 |
 | REQUIRES_TEST | Programme:SNAP | Test:SNAP_RESIDENCY | in_ompp_2406_35 | 2026-11-25 |
-| REQUIRES_TEST | Programme:SNAP | Test:SNAP_CATEGORY | cfr273_2j | 2026-11-25 |
 | REQUIRES_TEST | Programme:SNAP | Test:SNAP_CITIZENSHIP | in_dfr_manual | 2026-11-30 |
-| REQUIRES_TEST | Programme:WIC | Test:WIC_INCOME | cfr246_7 | 2026-11-25 |
-| REQUIRES_TEST | Programme:WIC | Test:WIC_RESIDENCY | cfr246_7 | 2026-11-25 |
-| REQUIRES_TEST | Programme:WIC | Test:WIC_CATEGORY | cfr246_7 | 2026-11-25 |
-| REQUIRES_TEST | Programme:WIC | Test:WIC_CLINIC | cfr246_7 | 2026-11-25 |
+| REQUIRES_TEST | Programme:WIC | Test:WIC_INCOME | in_wic_eligibility | 2026-11-30 |
+| REQUIRES_TEST | Programme:WIC | Test:WIC_RESIDENCY | in_wic_eligibility | 2026-11-30 |
+| REQUIRES_TEST | Programme:WIC | Test:WIC_CATEGORY | in_wic_eligibility | 2026-11-30 |
+| REQUIRES_TEST | Programme:WIC | Test:WIC_CLINIC | in_wic_eligibility | 2026-11-30 |
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_INCOME | **none** | - |
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_RESIDENCY | in_ompp_2406_35 | 2026-11-25 |
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_CATEGORY | **none** | - |
@@ -76,6 +75,7 @@ the page read; `open` means no expiry was found. Both are explicit values, not a
 | SATISFIED_BY | Test:CCDF_WORK | Document:WORK_HOURS_PROOF | ccdf_checklist | 2026-11-25 |
 | SATISFIED_BY | Test:CCDF_RESIDENCY | Document:PROOF_RESIDENCY | ccdf_checklist | 2026-11-25 |
 | ACCEPTABLE_ALTERNATIVE | Document:THIRD_PARTY_RESIDENCY_LETTER | Document:PROOF_RESIDENCY | in_ompp_2406_35 | 2026-11-25 |
+| ALTERNATIVE_ROUTE | Programme:SNAP | Test:SNAP_CATEGORY | cfr273_2j | 2026-11-25 |
 
 ## NOT in the store: rule edges that could not be cited
 

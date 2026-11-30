@@ -161,7 +161,6 @@
       "expected_tests": [
         "SNAP_INCOME",
         "SNAP_RESIDENCY",
-        "SNAP_CATEGORY",
         "SNAP_CITIZENSHIP"
       ]
     },
@@ -332,8 +331,9 @@
     {
       "id": "WIC_CLINIC",
       "programme": "WIC",
-      "name": "WIC clinic screening appointment",
-      "kind": "CLINIC"
+      "name": "Nutritional risk assessment at a certification appointment",
+      "kind": "CLINIC",
+      "scope_note": "The risk assessment is performed by a health professional at certification; it cannot be established from paperwork, so it is a step on the route, not a determination."
     },
     {
       "id": "MEDICAID_INCOME",
@@ -535,12 +535,6 @@
     {
       "type": "REQUIRES_TEST",
       "from": "Programme:SNAP",
-      "to": "Test:SNAP_CATEGORY",
-      "source": "cfr273_2j"
-    },
-    {
-      "type": "REQUIRES_TEST",
-      "from": "Programme:SNAP",
       "to": "Test:SNAP_CITIZENSHIP",
       "source": "in_dfr_manual",
       "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless the information is questionable."
@@ -549,25 +543,33 @@
       "type": "REQUIRES_TEST",
       "from": "Programme:WIC",
       "to": "Test:WIC_INCOME",
-      "source": "cfr246_7"
+      "source": "in_wic_eligibility",
+      "rule_text": "An applicant must be income eligible. Families receiving Medicaid, SNAP, or TANF are income-eligible for the Indiana WIC Program. If you are not a member of these other programs, check the income chart below to see if your family might qualify.",
+      "verification": "Quoted from Indiana's own WIC eligibility page (in.gov/health/wic/eligibility-requirements), 30 Nov 2026. Replaces the earlier federal adjunctive-income quote, which described a different test."
     },
     {
       "type": "REQUIRES_TEST",
       "from": "Programme:WIC",
       "to": "Test:WIC_RESIDENCY",
-      "source": "cfr246_7"
+      "source": "in_wic_eligibility",
+      "rule_text": "An applicant must be an Indiana resident. The Indiana WIC Program currently works with 34 non-profit agencies to host WIC services in all 92 counties.",
+      "verification": "Quoted from Indiana's own WIC eligibility page (in.gov/health/wic/eligibility-requirements), 30 Nov 2026. Replaces the earlier federal adjunctive-income quote, which described a different test."
     },
     {
       "type": "REQUIRES_TEST",
       "from": "Programme:WIC",
       "to": "Test:WIC_CATEGORY",
-      "source": "cfr246_7"
+      "source": "in_wic_eligibility",
+      "rule_text": "An applicant must be categorically eligible. The Indiana WIC Program serves: Pregnant Women; Breastfeeding Women (up to baby's 1st birthday); Non-Breastfeeding Postpartum Women (up to 6 months); Infants (up to their 1st birthday); Children (up to their 5th birthday).",
+      "verification": "Quoted from Indiana's own WIC eligibility page (in.gov/health/wic/eligibility-requirements), 30 Nov 2026. Replaces the earlier federal adjunctive-income quote, which described a different test."
     },
     {
       "type": "REQUIRES_TEST",
       "from": "Programme:WIC",
       "to": "Test:WIC_CLINIC",
-      "source": "cfr246_7"
+      "source": "in_wic_eligibility",
+      "rule_text": "An applicant must be at nutritional risk. The specific criteria and parameters that indicate risk are determined by a health and dietary assessment performed by a health professional at the time of certification.",
+      "verification": "Quoted from Indiana's own WIC eligibility page (in.gov/health/wic/eligibility-requirements), 30 Nov 2026. Replaces the earlier federal adjunctive-income quote, which described a different test."
     },
     {
       "type": "REQUIRES_TEST",
@@ -780,6 +782,15 @@
       "rule_text": "If no written documentation is available, a collateral contact (landlord, neighbour, utility company, school, shelter manager, employer) may be used.",
       "is_demo_climax": true,
       "display_wording": "written statement from a third party"
+    },
+    {
+      "type": "ALTERNATIVE_ROUTE",
+      "from": "Programme:SNAP",
+      "to": "Test:SNAP_CATEGORY",
+      "kind": "CATEGORICAL",
+      "source": "cfr273_2j",
+      "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
+      "scope_note": "A shortcut, not a requirement: a household where every member receives TANF cash assistance or SSI skips the income and resource tests. A household that is not in that position still qualifies through the ordinary income test, so this must never be modelled as a gate."
     }
   ],
   "income_limits": {
@@ -1024,14 +1035,13 @@
           "MEDICAID_CHIP",
           "TANF"
         ],
-        "source_url": "https://in.gov/fssa/dfr/ebt-hoosier-works-card/find-my-local-dfr-office/marion-county",
+        "source_url": "https://fssabenefits.in.gov/bp/",
         "retrieved_date": "2026-11-30",
-        "evidence": "page_read",
+        "evidence": "unverified",
         "reference": "DFR Marion County page: apply for benefits online (SNAP, TANF, Medicaid, Hoosier Healthwise, HIP)",
         "valid_from": "unknown",
         "valid_to": "open",
-        "portal_url": "https://fssabenefits.in.gov/bp/",
-        "note": "The portal's own URL returned HTTP 403 to an automated check on 2026-11-30; its existence and purpose are verified from the DFR page that links it."
+        "note": "This URL returned HTTP 403 to an automated check on 2026-11-30 and is a JavaScript application, so its content was not read. Its existence and purpose are corroborated by the DFR Marion County page, which links it as the online application for SNAP, TANF, Medicaid, Hoosier Healthwise and HIP."
       },
       {
         "id": "EARLY_ED_CONNECT",

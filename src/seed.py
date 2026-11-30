@@ -28,7 +28,7 @@ RELATE = os.environ.get("RELATE_BIN", "relate")
 
 # A rule edge quotes a rule, so it carries the full six-field provenance set.
 FULL_EDGES = ["REQUIRES_TEST", "SATISFIES_TEST", "SATISFIED_BY", "ISSUES_DOCUMENT",
-              "ACCEPTABLE_ALTERNATIVE"]
+              "ACCEPTABLE_ALTERNATIVE", "ALTERNATIVE_ROUTE"]
 # A mapping edge is not a quoted rule: OFFERS records that an organisation serves a
 # programme, SERVES_AREA that a location covers an area. They carry the reduced set
 # {source_url, reference, retrieved_date, valid_from, valid_to} and no rule_text.
