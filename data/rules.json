@@ -905,24 +905,24 @@
     },
     {
       "edge": "SNAP -> LIHEAP",
-      "reason": "LIHEAP is out of scope (dev-spec s7, decision 2026-11-30). The census flagged that edge itself as second-hand."
+      "reason": "LIHEAP is out of scope for this build (decision recorded 2026-11-30). The edge census flagged that edge itself as second-hand."
     }
   ],
   "ccdf_waitlist": {
-    "status": "CORRECTED 2026-11-30. The dev-spec s9 wording is stale and must not ship as written.",
-    "spec_claimed": "Indiana projects no new CCDF childcare voucher enrolments through calendar year 2026; roughly 31,000 children waiting as of September 2025.",
+    "status": "CORRECTED 2026-11-30. The earlier draft's wording is stale and must not ship as written.",
+    "spec_claimed": "The earlier draft claimed no new CCDF voucher enrolments through calendar year 2026, with roughly 31,000 children waiting as of September 2025.",
     "verified_now": [
       "FSSA re-implemented a waitlist for new CCDF and OMWPK applicants (in.gov/fssa/carefinder/child-care-assistance, published 2026-09-18).",
       "Indiana legislative exhibit, Sept 2026: wait list 17,732 across CCDF and On My Way Pre-K combined, of which CCDF alone is 17,512 (FSSA QFR, Sept 2026); 46,579 vouchers issued (iga.in.gov, published 2026-10-13).",
       "Gov. Braun announced a 78% cut to the child care waitlist through a historic investment (events.in.gov, 2 Nov 2026).",
-      "Oct 2025 report: Indiana was issuing no new vouchers until 2027 (wfyi.org, 2025-10-29) — this is what the dev-spec recorded."
+      "Oct 2025 report: Indiana was issuing no new vouchers until 2027 (wfyi.org, 2025-10-29) — this is what the earlier draft recorded."
     ],
     "correct_read": "A waitlist for new applicants is real and current, but it is being reduced, not frozen: the September 2026 wait list was 17,732 across CCDF and On My Way Pre-K combined (CCDF alone 17,512), and a 78% cut was announced in November 2026. The demo must NOT say 'no new enrolments through 2026' and must NOT cite 31,000.",
     "graph_behaviour": "CCDF is modelled as apply-then-waitlisted. The agent states that a waitlist exists, gives no invented decision date, and never claims enrolment is impossible.",
     "verification": "Re-check the current wait list number and the 78% claim at write-up time; cite whichever is current, with its date and its universe."
   },
   "organisations": {
-    "_method": "Hand-mapped, 30 Nov 2026. Every row was checked by fetching its page; 'page_read' means the page loaded and the stated detail was found in its text. 'unverified' means the check failed (403, dead link, or a JavaScript shell) and the row is kept only where a second source names it. Indiana 211 has no official bulk download and the HoosierHelp extract has no per-record verified date (docs/schema.md s5.1), so no freshness claim is made anywhere in this layer.",
+    "_method": "Hand-mapped, 30 Nov 2026. Every row was checked by fetching its page; 'page_read' means the page loaded and the stated detail was found in its text. 'unverified' means the check failed (403, dead link, or a JavaScript shell) and the row is kept only where a second source names it. Indiana 211 has no official bulk download and the third-party extract carries no per-record verified date, so no freshness claim is made, so no freshness claim is made anywhere in this layer.",
     "_count": 12,
     "items": [
       {

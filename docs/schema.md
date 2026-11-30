@@ -1,10 +1,9 @@
 # Pathway — graph schema
 
-Committed document, dev-spec Phase 1.1. Frozen once building starts; corrections are recorded here
-the day they are found (dev-spec s16).
+Committed document. Frozen once building starts; corrections are recorded here the day they are found.
 
-Scope authority: `pathway-dev-spec.md`. Where the two specs disagree, the dev-spec governs —
-**5 programmes, no LIHEAP** (decision 2026-11-30).
+Scope: **five programmes in one metro — SNAP, WIC, Medicaid/CHIP, CCDF and free school meals.**
+LIHEAP is excluded (decision 2026-11-30).
 
 ---
 
@@ -20,7 +19,7 @@ that:
 3. **Frontier** — which steps have all their dependencies satisfied right now?
 
 Shapes 1 and 3 are pure Cypher. Shape 2 (set cover) is app code — Relate has no graph algorithms
-(dev-spec s9).
+(verified against the running database).
 
 ---
 
@@ -49,7 +48,7 @@ neither has them.
 
 **`Step.state`** is exactly one of: `not_started`, `ready`, `in_progress`, `waiting`, `blocked`, `done`.
 A benefit is never `done` on submission — it becomes `received` only on user confirmation or evidence
-(dev-spec s4). `waiting` may carry a `deadline_note` that is a **published maximum**, labelled as such.
+(see s4). `waiting` may carry a `deadline_note` that is a **published maximum**, labelled as such.
 
 ---
 
@@ -118,7 +117,8 @@ valid_to         when it expires
 effective date; `open` means no expiry was found. Both are explicit values with a decided meaning, so a
 reader can tell "we looked and it does not expire" apart from "we never looked".
 
-`schema_audit` fails the build if any rule edge is missing a field (dev-spec Phase 4.4).
+`schema_audit` fails the build if any rule edge is missing a field; the citation audit in
+`data/provenance.md` reports a count for each of the six, all of which must be zero.
 
 **Correction recorded 2026-11-30, gate 0.1:** `write_cypher` returns no rows — only `stats`. Every
 write is therefore fire-and-check: write through MCP, then read the new state back with
@@ -140,15 +140,15 @@ README, the write-up and the UI must not claim more than this.
 | Indianapolis subset | 1,463 |
 | Per-record verified date | **absent** |
 | Snapshot date | 2026-05-05 only |
-| Source | HoosierHelp scrape of Indiana 211 public search, `github.com/yiyang-ian-li/hoosierhelp` |
+| Source | Indiana 211's public resource search, snapshot 2026-05-05, reached through a third-party extract (`github.com/yiyang-ian-li/hoosierhelp`) that carries **no licence**. The rows are **not redistributed** in this repository |
 
 **Consequence: the directory layer makes NO freshness claim at all.** Not "recent", not "verified
 this month". It is a May 2026 snapshot of a statewide listing, and every organisation row we ship
-carries the snapshot date and nothing stronger. The dev-spec already downgraded this layer to **10–15
+carries the snapshot date and nothing stronger. This layer is deliberately held to **12
 hand-mapped organisations, each with a source URL and a retrieved date**; that is the whole plan.
 There is no bulk ingestion and no "hours are live" promise.
 
-Indiana 211 publishes **no official bulk download and no HSDS-format feed** (dev-spec s9), so the
+Indiana 211 publishes **no official bulk download and no HSDS-format feed**, so the
 per-record dates one would want do not exist upstream.
 
 ### 5.2 Food layer (Feeding America HSDS 3.0)
@@ -167,33 +167,35 @@ rather than guess. (The Indiana 211 extract does carry the field — see s5.4.)
 
 ### 5.3 What this costs the demo
 
-The spec-sheet's stale-listing re-route is dropped, which the dev-spec had already decided (s11,
+The stale-listing re-route is dropped (a decision taken earlier and unchanged:
 `pathway-spec (1).md` s11): **the climax is the blocked document and its cited alternative.** That
 climax is unaffected by these limits, because it runs on the hand-authored rules layer, not on the
 directory or food feeds.
 
 ### 5.4 Raw artefacts — present, and the numbers are now checkable
 
-The gate 0.3 files are committed at **`data/data-check/`** (extracted from `pathway-data-check.zip`,
-30 Nov 2026). The figures in s5.1 and s5.2 are no longer taken on trust; each was re-derived from these
-files:
+The gate 0.3 check ran **30 Nov 2026**. Its **Feed America** files are committed at `data/data-check/`
+and every Feed America figure in s5.2 is re-derivable from them. The **Indiana 211** figures in s5.1 are
+not: that extract comes from a third-party repository that carries **no licence**, so the rows are held
+privately and are deliberately **not redistributed** in this repository. Those numbers stand as findings
+from the check, not as data a reader can reproduce here. The licence position in full is in
+`data/data-check/DATA-CHECK.md`.
 
 | Claim | Verified from the file |
 |---|---|
-| 9,987 statewide rows | `hoosierhelp_indiana211_resources_deduped_full.csv` — 9,987 data rows |
-| 1,463 Indianapolis rows | `indianapolis211_resources.csv` — 1,463 rows |
+| 9,987 statewide rows | recorded as a finding; the rows are **not shipped** (unlicensed source, see below) |
+| 1,463 Indianapolis rows | recorded as a finding; the rows are **not shipped** |
 | no per-record date | no column among the 25 fields holds a date, verified, assured, updated or retrieved value |
 | 720 Indianapolis services | `feedamerica_indianapolis_services.csv` — 720 rows (locations 720, addresses 720) |
 | `assured_date` null on all | 720 / 720 empty |
 | `last_modified` present | 720 / 720, range 2026-01-18 to 2026-10-19 |
 | no `required_documents` | absent from all 23 service fields |
 
-Provenance: the HoosierHelp extract is a scrape of Indiana 211's public search
-(`github.com/yiyang-ian-li/hoosierhelp`, snapshot retrieved 2026-05-05). The Feed America data is
+The Feed America data is
 HSDS 3.0 from `feedam.org/hsds/v3`, CC BY 4.0, pulled with no city filter and then filtered to
 `city=Indianapolis, state_province=IN`. The feed's own total at pull time was **275,305** services,
-locations and addresses — so dev-spec s9's figure was correct, and the earlier note questioning it was
-wrong; it is withdrawn in the spec.
+locations and addresses — so the 275,305 figure was correct, and an earlier note here questioning it was
+wrong and is withdrawn.
 
 **Two of this document's own claims were wrong, and are corrected here:**
 
@@ -212,7 +214,7 @@ wrong; it is withdrawn in the spec.
 
 ## 6. Route objective
 
-Dev-spec s10, confirmed 2026-11-30 — optimise, in this order:
+The route objective, confirmed 2026-11-30 — optimise, in this order:
 
 1. **Fewest distinct documents.**
 2. **Fewest distinct submission channels.**
@@ -227,7 +229,7 @@ duplicate proof).
 
 ## 7. The five in-scope programmes
 
-`SNAP`, `WIC`, `MEDICAID_CHIP`, `CCDF`, `SCHOOL_MEALS` (dev-spec s7).
+`SNAP`, `WIC`, `MEDICAID_CHIP`, `CCDF`, `SCHOOL_MEALS`.
 
 - **CCDF is apply-then-waitlisted.** FSSA re-implemented a waitlist for new CCDF and On My Way Pre-K
   applicants on 18 Sep 2026. The graph models it as `apply → waiting`, and the agent says so, with no
@@ -271,8 +273,8 @@ Five CONFERS edges across five programmes, two document chains and one two-level
 
 ### Correction: the CCDF waitlist claim was stale
 
-The dev-spec says Indiana projects **no new CCDF voucher enrolments through calendar 2026, with
-roughly 31,000 children waiting as of September 2025**. That is no longer the position:
+An earlier draft recorded **no new CCDF voucher enrolments through calendar 2026, with roughly 31,000
+children waiting as of September 2025**. That is no longer the position:
 
 | When | What | Source |
 |---|---|---|

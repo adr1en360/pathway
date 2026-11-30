@@ -1,9 +1,8 @@
-"""Pathway qualify() - who likely qualifies for what. Dev-spec Phase 2.1.
+"""Pathway qualify() - who likely qualifies for what.
 
 Deterministic: the eligibility arithmetic is graph queries plus plain Python. No
 model decides anything. Every sentence this produces carries the id of the rule
-edge behind it, and `validate` strips any sentence that does not - dev-spec s10
-and the do/don't in s8.
+edge behind it, and `validate` strips any sentence that does not.
 
 The graph is reached the way the spec says it must be: through Relate's own MCP
 server (`relate serve --mcp stdio`), using only its three real tools,
@@ -22,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "data" / "pathway.rl"
 RELATE = os.environ.get("RELATE_BIN", "relate")
 
-# The demo persona, dev-spec s3: mother in Indianapolis, three children (2, 4, 7),
+# The demo persona: mother in Indianapolis, three children (2, 4, 7),
 # part-time 24 hours a week, household of four, no benefit currently received.
 PERSONA = {
     "id": "demo-persona",
@@ -338,7 +337,7 @@ def qualifies(hh):
 
 
 def validate(sentences):
-    """Dev-spec s8: a claim with no rule behind it does not reach the user."""
+    """A claim with no rule behind it does not reach the user."""
     kept, dropped = [], []
     for s in sentences:
         rule = s.get("rule") or {}

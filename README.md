@@ -8,9 +8,23 @@ hands — re-planning with a cited alternative when a step fails.
 
 Built for the **Relate by Neo4j Hackathon**. MIT.
 
-> **Status: Phase 1 of 5.** The cited rules layer, the graph schema and the seeded store are built and
-> tested. The agent operations (Phases 2–3) are next. This README says what exists and what does not;
-> it does not claim the app runs yet.
+> **Status: Phase 2 of 5.** The cited rules layer, the graph schema, the seeded store and `qualify()` are
+> built and tested; the route, tracker and surface are next. This README says what exists and what does
+> not; it does not claim the app runs end to end yet.
+
+## API keys: none are required
+
+The whole journey — intake, qualification, the route, the tracker and blocker recovery — runs with
+**no API key of any kind**. Intake is card-driven and its order is deterministic: the next missing fact
+from the qualification list, never chosen by a model.
+
+A model is an **optional** layer over exactly two things: reading a free-text opening, and reading a
+free-text blocker report ("they said I need proof of address"). With no key, both fall back to fixed
+choices and the user loses nothing structural.
+
+*The optional layer is not built yet. Before submission this section must name the provider and model it
+was tested with, and where a key goes — the contest rules require that of any entry using a paid
+service, and judges supply their own key.*
 
 ---
 
@@ -90,7 +104,8 @@ Honesty is scored here, so the limits are written down rather than hidden.
   `documents_required` and `counties_served` fields are real (see `docs/schema.md` s5.4) but the bulk
   rows are not ingested in Phase 1.
 - **The food layer's `assured_date` is null on every record.** We may show `last_modified` as "record
-  last changed" — never as "verified". This feed has no `required_documents` field
+  last changed" — never as "verified". Food-assistance data: **Data from [Feed America](https://feedam.org),
+  EIN 92-1761881, used under CC BY 4.0.** This feed has no `required_documents` field
   at all, so the food layer must say to call rather than guess.
 - **CCDF is waitlisted, and the waitlist is shrinking.** Indiana re-implemented a waitlist in September
   2026: **17,732 across CCDF and On My Way Pre-K combined, of which CCDF alone is 17,512** (FSSA QFR,

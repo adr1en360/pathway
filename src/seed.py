@@ -1,4 +1,4 @@
-"""Pathway seed script (dev-spec Phase 1.4).
+"""Pathway seed script.
 
 Builds the whole store deterministically from data/rules.json, so any judge can
 rebuild it. No network, no model, no randomness.
@@ -91,8 +91,8 @@ def edge_cypher(e, prov):
 
 def build(data):
     """Returns (statements, skipped). Any rule edge that cannot produce its required
-    provenance set is skipped, never weakened: dev-spec s8, "if it is not cited, it is
-    not in the graph"."""
+    provenance set is skipped, never weakened: if it is not cited, it is
+    not in the graph."""
     src = data["_sources"]
     out, skipped = [], []
     for key, s in src.items():
