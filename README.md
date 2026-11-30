@@ -1,0 +1,113 @@
+# Pathway
+
+**A benefits navigator that works the whole journey, not just the referral.**
+One mother in Indianapolis describes her situation once. The agent works out which programmes she
+likely qualifies for, builds the ordered route through them as a graph, tells her the smallest set of
+documents that covers everything, and tracks her step by step until the benefit is actually in her
+hands — re-planning with a cited alternative when a step fails.
+
+Built for the **Relate by Neo4j Hackathon**. MIT.
+
+> **Status: Phase 1 of 5.** The cited rules layer, the graph schema and the seeded store are built and
+> tested. The agent operations (Phases 2–3) are next. This README says what exists and what does not;
+> it does not claim the app runs yet.
+
+---
+
+## Why the graph is the product
+
+Eligibility is **partial**. A programme is not simply locked or unlocked — each of its tests is
+satisfied or open, and finishing one programme satisfies *some* tests of another while the rest stay
+open.
+
+One SNAP approval in Indiana satisfies **three** different things:
+
+- WIC's income test (7 CFR 246.7(d)(2)(vi) — adjunctive eligibility),
+- free school meals for the children (7 CFR 245.2 — direct certification),
+- and it issues the SNAP notice that documents the WIC claim.
+
+A checklist cannot express that. Neither can a table of "you may qualify for". The route is a
+traversal: which tests are already satisfied, which documents cover the most of what is still open, and
+which steps depend on which.
+
+## Storage mode: a single `.rl` file, deliberately
+
+The store is **`data/pathway.rl`** — Relate's single-file mode. Both the cited rules and one family's
+live journey state live in that one file, so a judge can open it and read the rule *and* the journey
+side by side without starting the app. That is the point of the format here, and it is why the mode is
+not a directory or `:memory:`.
+
+Rebuild it from the committed sources at any time:
+
+```bash
+python src/seed.py          # deterministic: same input, same store
+```
+
+## Quickstart
+
+```bash
+pip install relate-db        # or install the CLI: https://relatedb.ai
+python src/seed.py           # builds data/pathway.rl from data/rules.json
+relate -d data/pathway.rl --json -c "MATCH (n) RETURN count(n) AS nodes"
+```
+
+If the binary is not on `PATH`, point at it: `RELATE_BIN=/path/to/relate python src/seed.py`.
+
+Prove the graph earns its keep — ask who can satisfy one WIC test:
+
+```bash
+relate -d data/pathway.rl --json -c \
+  "MATCH (p:Programme)-[r:SATISFIES_TEST]->(t:Test) WHERE t.id = 'WIC_INCOME' RETURN p.name, r.kind, r.source_url"
+```
+
+## What is cited, and how
+
+Every rule edge stores its `source_url`, the quoted rule text, the regulation or manual reference, the
+date it was read, and the dates it is valid from and to. `data/provenance.md` is generated from the
+store and lists every edge with its source.
+
+The seed **refuses to load a rule edge with no citation** and reports the excluded ones instead —
+because in this domain a regulatorily wrong claim costs a family a wasted trip.
+
+Sources are read from official Indiana and federal pages, for example:
+
+| Rule | Source |
+|---|---|
+| SNAP income limits (household of 4: gross $3,575/mo, net $2,750/mo) | Indiana DFR SNAP income page |
+| WIC adjunctive eligibility and its proof documents | Indiana WIC eligibility and application pages |
+| SNAP → school meals direct certification | 7 CFR 245.2 / 245.6 |
+| SNAP, Medicaid, TANF → WIC income test | 7 CFR 246.7(d)(2)(vi) |
+| CCDF eligibility, service need and residency | Indiana CCDF Policy Manual, rev. 9/6/26 |
+| Residency alternative (the demo's blocked-document recovery) | Indiana FSSA OMPP 2406.35.00 |
+
+## What this app does not claim
+
+Honesty is scored here, so the limits are written down rather than hidden.
+
+- **The directory layer makes no freshness claim.** The available Indiana 211 extract carries no
+  per-record verified date — only a May 2026 snapshot date. So we ship 10–15 **hand-mapped**
+  organisations, each with its own source and read date, and no "hours are live" promise.
+- **The food layer's `assured_date` is null on every record.** We may show `last_modified` as "record
+  last changed" — never as "verified". No `required_documents` field exists, so the app can never tell
+  a family what to bring to a pantry; it must say to call.
+- **CCDF is waitlisted, and the waitlist is shrinking.** Indiana re-implemented a waitlist in September
+  2026 (17,732 on it), and a 78% cut was announced in November 2026. The agent says that, and never
+  invents a decision date or claims enrolment is impossible.
+- **School meals are not a parent action.** Direct certification is performed by the state or the
+  school district; the graph shows it as automatic propagation, or as "confirm with the school".
+- **"Likely eligible" only.** Never "you qualify"; never a promise of enrolment or timing.
+- **Personas only.** No real user data, ever.
+
+## Repo map
+
+```
+data/rules.json      the cited rules layer: programmes, tests, documents, organisations, edges
+data/pathway.rl      the seeded store (generated; committed so a judge can open it)
+data/provenance.md   generated report: every edge and its source
+docs/schema.md       the graph model, the provenance rule, the route objective, the data limits
+src/seed.py          deterministic builder, with a citation audit that fails the build
+```
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
