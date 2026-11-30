@@ -304,8 +304,41 @@
   },
 
   "organisations": {
-    "_status": "PLACEHOLDER — Phase 1.3, 10 to 15 Indianapolis organisations, each with source_url and retrieved_date. Must not be shipped with invented phone numbers or addresses.",
-    "_method": "Hand-mapped from published sources only. Indiana 211 has no official bulk download, and the HoosierHelp extract has no per-record verified date (docs/schema.md s5.1), so each row here must carry its own source and retrieval date.",
-    "items": []
+    "_method": "Hand-mapped from published sources, 30 Nov 2026. Indiana 211 has no official bulk download and the HoosierHelp extract has no per-record verified date (docs/schema.md s5.1), so each row carries its own source and the date it was read. 'evidence' says how strong the record is: 'page_read' = the page was fetched and read; 'snippet' = the detail came from a search result excerpt and must be confirmed before display.",
+    "_count": 10,
+    "items": [
+      { "id": "WIC_DOWNTOWN", "name": "Marion County WIC \u2014 Downtown", "kind": "clinic", "offers": ["WIC"],
+        "address": "2732 W. Michigan St., Indianapolis", "phone": "317-554-4608",
+        "source_url": "https://marionhealth.org/contact/program-directory", "retrieved_date": "2026-11-30", "evidence": "snippet" },
+      { "id": "WIC_AVONDALE", "name": "WIC Avondale Meadows", "kind": "clinic", "offers": ["WIC"],
+        "address": "3908 N. Meadows Dr., 2nd FL, Indianapolis IN 46205", "phone": "317-221-5890",
+        "source_url": "https://marionhealth.org/contact/program-directory", "retrieved_date": "2026-11-30", "evidence": "snippet" },
+      { "id": "WIC_BLACKBURN", "name": "WIC Blackburn Clinic", "kind": "clinic", "offers": ["WIC"],
+        "address": "2700 N. Martin Luther King Jr. St., Indianapolis IN 46208", "phone": "317-931-4309",
+        "source_url": "https://in.gov/health/reports/WIC_Clinics/clinics.htm", "retrieved_date": "2026-11-30", "evidence": "snippet",
+        "note": "The clinic list page carries an old acquisition date; confirm the clinic is still open before display." },
+      { "id": "DFR_MARION", "name": "Division of Family Resources \u2014 Marion County", "kind": "agency office", "offers": ["SNAP", "MEDICAID_CHIP", "TANF"],
+        "source_url": "https://in.gov/fssa/dfr/ebt-hoosier-works-card/find-my-local-dfr-office/marion-county", "retrieved_date": "2026-11-30", "evidence": "snippet",
+        "note": "SNAP, TANF and health coverage all apply through the one FSSA Benefits Portal, so the route does not optimise office trips." },
+      { "id": "FSSA_PORTAL", "name": "FSSA Benefits Portal", "kind": "online channel", "offers": ["SNAP", "MEDICAID_CHIP", "TANF"],
+        "source_url": "https://fssabenefits.in.gov/bp/", "retrieved_date": "2026-11-30", "evidence": "snippet",
+        "note": "The single submission channel for SNAP, TANF, Medicaid and Hoosier Healthwise." },
+      { "id": "EARLY_ED_CONNECT", "name": "Early Ed Connect", "kind": "online channel", "offers": ["CCDF"],
+        "source_url": "https://in.gov/fssa/carefinder/child-care-assistance", "retrieved_date": "2026-11-30", "evidence": "snippet",
+        "note": "The application route for CCDF and On My Way Pre-K." },
+      { "id": "CHILD_CARE_FINDER", "name": "Child Care Finder", "kind": "provider lookup", "offers": ["CCDF"],
+        "source_url": "https://secure.in.gov/apps/fssa/providersearch/home/category/ch", "retrieved_date": "2026-11-30", "evidence": "snippet" },
+      { "id": "GLEANERS", "name": "Gleaners Food Bank of Indiana", "kind": "food bank", "offers": [],
+        "service": "food pantry and mobile distribution network across 21 central Indiana counties",
+        "source_url": "https://gleaners.org/how-to-get-free-food-in-indianapolis", "retrieved_date": "2026-11-30", "evidence": "snippet",
+        "note": "Find Food tool is the authoritative locator; we do not re-publish its listings." },
+      { "id": "WAYNE_TWP_PANTRY", "name": "Wayne Township food pantry (drive-through)", "kind": "pantry", "offers": [],
+        "address": "3737 Waldemere Ave, Indianapolis 46241", "phone": "317-925-0191",
+        "hours_note": "Tue/Wed 10am-3pm; Thu 2pm-7pm; Sat 9am-Noon",
+        "source_url": "https://waynetwp.org/food-pantries", "retrieved_date": "2026-11-30", "evidence": "snippet" },
+      { "id": "INDIANA_211", "name": "Indiana 211", "kind": "referral line", "offers": [],
+        "phone": "211", "service": "referral to local resources",
+        "source_url": "https://gleaners.org/how-to-get-free-food-in-indianapolis", "retrieved_date": "2026-11-30", "evidence": "snippet" }
+    ]
   }
 }
