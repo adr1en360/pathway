@@ -1,0 +1,449 @@
+{
+  "household": {
+    "id": "demo-persona",
+    "label": "Mother in Indianapolis, three children aged 2, 4 and 7",
+    "size": 4,
+    "county": "MARION",
+    "state": "IN",
+    "gross_monthly_income": 2400,
+    "children_ages": [
+      2,
+      4,
+      7
+    ],
+    "pregnant": false,
+    "work_hours_weekly": 24,
+    "in_school_or_training": false,
+    "receives": [],
+    "citizenship_declared": true
+  },
+  "stored": [
+    {
+      "size": 4
+    }
+  ],
+  "programmes": [
+    {
+      "programme": "CCDF",
+      "name": "CCDF childcare assistance",
+      "verdict": "undetermined",
+      "verdict_reason": "a cited rule could not be evaluated on these facts",
+      "missing_tests": [],
+      "tests": [
+        {
+          "test": "CCDF_RESIDENCY",
+          "test_name": "Indiana residency",
+          "kind": "RESIDENCY",
+          "status": "satisfied",
+          "reason": "resident in MARION County, Indiana",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_ccdf_manual",
+            "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+            "rule_text": "There is no minimum length of time an Applicant or Co-Applicant must reside in Indiana to obtain assistance. This can include a person who is homeless or temporarily residing in a ",
+            "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+            "retrieved_date": "2026-11-30"
+          }
+        },
+        {
+          "test": "CCDF_WORK",
+          "test_name": "Service need: employment, education or training",
+          "kind": "WORK_HOURS",
+          "status": "satisfied",
+          "reason": "a service need is present (24 hours a week); the manual sets no minimum",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_ccdf_manual",
+            "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+            "rule_text": "A person receiving wages or salary, including cash, for performing services for another person or organization or receiving compensation for a service or product. There is no minim",
+            "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+            "retrieved_date": "2026-11-30"
+          }
+        },
+        {
+          "test": "CCDF_INCOME",
+          "test_name": "Income test",
+          "kind": "INCOME",
+          "status": "undetermined",
+          "reason": "no income table is cited for this programme",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_ccdf_manual",
+            "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+            "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider.",
+            "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+            "retrieved_date": "2026-11-30"
+          }
+        }
+      ],
+      "actions": [],
+      "why": [
+        "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf"
+      ],
+      "basis": [
+        "CCDF_RESIDENCY: resident in MARION County, Indiana",
+        "CCDF_WORK: a service need is present (24 hours a week); the manual sets no minimum"
+      ]
+    },
+    {
+      "programme": "MEDICAID_CHIP",
+      "name": "Medicaid / CHIP",
+      "verdict": "undetermined",
+      "verdict_reason": "not every test for this programme is cited yet; the store has no rule for MEDICAID_INCOME, MEDICAID_CATEGORY",
+      "missing_tests": [
+        "MEDICAID_INCOME",
+        "MEDICAID_CATEGORY"
+      ],
+      "tests": [
+        {
+          "test": "MEDICAID_RESIDENCY",
+          "test_name": "Indiana residency",
+          "kind": "RESIDENCY",
+          "status": "satisfied",
+          "reason": "resident in MARION County, Indiana",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_ompp_2406_35",
+            "source_url": "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf",
+            "rule_text": "Indiana residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a writt",
+            "reference": "Indiana FSSA, OMPP manual 2406.35.00 Residency Verification",
+            "retrieved_date": "2026-11-25"
+          }
+        }
+      ],
+      "actions": [],
+      "why": [
+        "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf"
+      ],
+      "basis": [
+        "MEDICAID_RESIDENCY: resident in MARION County, Indiana"
+      ]
+    },
+    {
+      "programme": "SCHOOL_MEALS",
+      "name": "Free school meals",
+      "verdict": "open",
+      "verdict_reason": "nothing established yet",
+      "missing_tests": [],
+      "tests": [
+        {
+          "test": "SCHOOL_MEALS_ELIGIBILITY",
+          "test_name": "Free meal eligibility, via direct certification",
+          "kind": "CATEGORY",
+          "status": "open",
+          "reason": "eligibility group not determined from the facts given",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr245",
+            "source_url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2024-07-30/title-7?subtitle=B&chapter=II&subchapter=A&part=245",
+            "rule_text": "Direct certification means a child is eligible for free meals based on documentation that the child is in a household receiving SNAP. Categorical eligibility covers SNAP, FDPIR and",
+            "reference": "7 CFR 245.2 and 245.6; 42 U.S.C. 1758 s9",
+            "retrieved_date": "2026-11-25"
+          }
+        }
+      ],
+      "actions": [],
+      "why": [],
+      "basis": []
+    },
+    {
+      "programme": "SNAP",
+      "name": "SNAP (food assistance)",
+      "verdict": "possibly eligible",
+      "verdict_reason": "some tests are satisfied, others are still open",
+      "missing_tests": [],
+      "tests": [
+        {
+          "test": "SNAP_CITIZENSHIP",
+          "test_name": "Citizenship or eligible non-citizen status",
+          "kind": "CITIZENSHIP",
+          "status": "satisfied",
+          "reason": "US citizenship declared, which the SNAP manual accepts unless questionable",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_dfr_manual",
+            "source_url": "https://in.gov/fssa/dfr/files/2400.pdf",
+            "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless t",
+            "reference": "Indiana FSSA Division of Family Resources Policy Manual, chapter 2400 (SNAP/TANF eligibility)",
+            "retrieved_date": "2026-11-30"
+          }
+        },
+        {
+          "test": "SNAP_CATEGORY",
+          "test_name": "Household composition and categorical eligibility",
+          "kind": "CATEGORY",
+          "status": "open",
+          "reason": "eligibility group not determined from the facts given",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr273_2j",
+            "source_url": "https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP304-1Oct012017.pdf",
+            "rule_text": "A household in which all members receive TANF cash assistance or SSI is categorically eligible for SNAP and bypasses the income and resource tests.",
+            "reference": "7 CFR 273.2(j)(2), via state manual restating it",
+            "retrieved_date": "2026-11-25"
+          }
+        },
+        {
+          "test": "SNAP_RESIDENCY",
+          "test_name": "Indiana residency",
+          "kind": "RESIDENCY",
+          "status": "satisfied",
+          "reason": "resident in MARION County, Indiana",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_ompp_2406_35",
+            "source_url": "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf",
+            "rule_text": "Residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a written state",
+            "reference": "Indiana FSSA, OMPP manual 2406.35.00 Residency Verification",
+            "retrieved_date": "2026-11-25"
+          }
+        },
+        {
+          "test": "SNAP_INCOME",
+          "test_name": "Income test",
+          "kind": "INCOME",
+          "status": "satisfied",
+          "reason": "gross income $2,400/month is at or below the $3,575 limit for 4",
+          "via_conferral": false,
+          "rule": {
+            "id": "in_dfr_snap_income",
+            "source_url": "https://www.in.gov/fssa/dfr/snap-food-assistance/income",
+            "rule_text": "Most households have to meet both gross and net income limits to qualify for SNAP. Household of four: gross limit $3,575 a month, net limit $2,750 a month. If everyone in your hous",
+            "reference": "Indiana FSSA Division of Family Resources, SNAP monthly income limits and maximum allotment",
+            "retrieved_date": "2026-11-30"
+          }
+        }
+      ],
+      "actions": [],
+      "why": [
+        "https://in.gov/fssa/dfr/files/2400.pdf",
+        "https://www.in.gov/fssa/dfr/snap-food-assistance/income",
+        "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf"
+      ],
+      "basis": [
+        "SNAP_CITIZENSHIP: US citizenship declared, which the SNAP manual accepts unless questionable",
+        "SNAP_RESIDENCY: resident in MARION County, Indiana",
+        "SNAP_INCOME: gross income $2,400/month is at or below the $3,575 limit for 4"
+      ]
+    },
+    {
+      "programme": "WIC",
+      "name": "WIC (women, infants and children)",
+      "verdict": "likely eligible",
+      "verdict_reason": "every required test is satisfied, with 1 step(s) still to do",
+      "missing_tests": [],
+      "tests": [
+        {
+          "test": "WIC_CLINIC",
+          "test_name": "WIC clinic screening appointment",
+          "kind": "CLINIC",
+          "status": "action",
+          "reason": "a WIC clinic appointment is required and cannot be established from paperwork",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr246_7",
+            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+            "retrieved_date": "2026-11-25"
+          }
+        },
+        {
+          "test": "WIC_CATEGORY",
+          "test_name": "Nutritional risk category (pregnant, postpartum, infant, child under 5)",
+          "kind": "CATEGORY",
+          "status": "satisfied",
+          "reason": "child aged 2 is under 5, which is a WIC category",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr246_7",
+            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+            "retrieved_date": "2026-11-25"
+          }
+        },
+        {
+          "test": "WIC_RESIDENCY",
+          "test_name": "Indiana residency",
+          "kind": "RESIDENCY",
+          "status": "satisfied",
+          "reason": "resident in MARION County, Indiana",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr246_7",
+            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+            "retrieved_date": "2026-11-25"
+          }
+        },
+        {
+          "test": "WIC_INCOME",
+          "test_name": "Income test (adjunctive route available)",
+          "kind": "INCOME",
+          "status": "satisfied",
+          "reason": "annual income $28,800 is at or below the $61,050 guideline for 4",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr246_7",
+            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+            "retrieved_date": "2026-11-25"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "test": "WIC_CLINIC",
+          "test_name": "WIC clinic screening appointment",
+          "kind": "CLINIC",
+          "status": "action",
+          "reason": "a WIC clinic appointment is required and cannot be established from paperwork",
+          "via_conferral": false,
+          "rule": {
+            "id": "cfr246_7",
+            "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+            "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+            "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+            "retrieved_date": "2026-11-25"
+          }
+        }
+      ],
+      "why": [
+        "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/"
+      ],
+      "basis": [
+        "WIC_CATEGORY: child aged 2 is under 5, which is a WIC category",
+        "WIC_RESIDENCY: resident in MARION County, Indiana",
+        "WIC_INCOME: annual income $28,800 is at or below the $61,050 guideline for 4"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "sentence": "CCDF childcare assistance: Indiana residency - resident in MARION County, Indiana.",
+      "rule": {
+        "id": "in_ccdf_manual",
+        "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+        "rule_text": "There is no minimum length of time an Applicant or Co-Applicant must reside in Indiana to obtain assistance. This can include a person who is homeless or temporarily residing in a ",
+        "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+        "retrieved_date": "2026-11-30"
+      }
+    },
+    {
+      "sentence": "CCDF childcare assistance: Service need: employment, education or training - a service need is present (24 hours a week); the manual sets no minimum.",
+      "rule": {
+        "id": "in_ccdf_manual",
+        "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+        "rule_text": "A person receiving wages or salary, including cash, for performing services for another person or organization or receiving compensation for a service or product. There is no minim",
+        "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+        "retrieved_date": "2026-11-30"
+      }
+    },
+    {
+      "sentence": "Medicaid / CHIP: Indiana residency - resident in MARION County, Indiana.",
+      "rule": {
+        "id": "in_ompp_2406_35",
+        "source_url": "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf",
+        "rule_text": "Indiana residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a writt",
+        "reference": "Indiana FSSA, OMPP manual 2406.35.00 Residency Verification",
+        "retrieved_date": "2026-11-25"
+      }
+    },
+    {
+      "sentence": "SNAP (food assistance): Citizenship or eligible non-citizen status - US citizenship declared, which the SNAP manual accepts unless questionable.",
+      "rule": {
+        "id": "in_dfr_manual",
+        "source_url": "https://in.gov/fssa/dfr/files/2400.pdf",
+        "rule_text": "Verification of citizenship is required for TANF Cash Assistance. For the SNAP program, a declaration of U.S. citizenship (whether by birth or naturalization) is accepted, unless t",
+        "reference": "Indiana FSSA Division of Family Resources Policy Manual, chapter 2400 (SNAP/TANF eligibility)",
+        "retrieved_date": "2026-11-30"
+      }
+    },
+    {
+      "sentence": "SNAP (food assistance): Indiana residency - resident in MARION County, Indiana.",
+      "rule": {
+        "id": "in_ompp_2406_35",
+        "source_url": "https://www.in.gov/fssa/ompp/files/2406.35.00ResidencyVerifications-ncs.pdf",
+        "rule_text": "Residency may be verified by a driver licence, school records, employment records, church records, rent or mortgage receipts, utility bills, local postal record, or a written state",
+        "reference": "Indiana FSSA, OMPP manual 2406.35.00 Residency Verification",
+        "retrieved_date": "2026-11-25"
+      }
+    },
+    {
+      "sentence": "SNAP (food assistance): Income test - gross income $2,400/month is at or below the $3,575 limit for 4.",
+      "rule": {
+        "id": "in_dfr_snap_income",
+        "source_url": "https://www.in.gov/fssa/dfr/snap-food-assistance/income",
+        "rule_text": "Most households have to meet both gross and net income limits to qualify for SNAP. Household of four: gross limit $3,575 a month, net limit $2,750 a month. If everyone in your hous",
+        "reference": "Indiana FSSA Division of Family Resources, SNAP monthly income limits and maximum allotment",
+        "retrieved_date": "2026-11-30"
+      }
+    },
+    {
+      "sentence": "WIC (women, infants and children): Nutritional risk category (pregnant, postpartum, infant, child under 5) - child aged 2 is under 5, which is a WIC category.",
+      "rule": {
+        "id": "cfr246_7",
+        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+        "retrieved_date": "2026-11-25"
+      }
+    },
+    {
+      "sentence": "WIC (women, infants and children): Indiana residency - resident in MARION County, Indiana.",
+      "rule": {
+        "id": "cfr246_7",
+        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+        "retrieved_date": "2026-11-25"
+      }
+    },
+    {
+      "sentence": "WIC (women, infants and children): Income test (adjunctive route available) - annual income $28,800 is at or below the $61,050 guideline for 4.",
+      "rule": {
+        "id": "cfr246_7",
+        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP. An applicant certified as fully eligible, or pr",
+        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+        "retrieved_date": "2026-11-25"
+      }
+    }
+  ],
+  "cross_programme": [],
+  "chain": [
+    {
+      "if_obtained": "SNAP",
+      "already_received": false,
+      "satisfies_test": "SCHOOL_MEALS_ELIGIBILITY",
+      "in_programme": "SCHOOL_MEALS",
+      "confer_kind": "FULL",
+      "scope_note": "Free meals only through this route. The school still needs the match from the state agency; no application from the family is needed.",
+      "rule": {
+        "id": "cfr245",
+        "source_url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2024-07-30/title-7?subtitle=B&chapter=II&subchapter=A&part=245",
+        "rule_text": "Direct certification means a child is eligible for free meals based on documentation that the child is in a household receiving SNAP. Categorical eligibility covers SNAP, FDPIR and",
+        "reference": "7 CFR 245.2 and 245.6; 42 U.S.C. 1758 s9",
+        "retrieved_date": null
+      }
+    },
+    {
+      "if_obtained": "SNAP",
+      "already_received": false,
+      "satisfies_test": "WIC_INCOME",
+      "in_programme": "WIC",
+      "confer_kind": "ADJUNCT_INCOME",
+      "scope_note": "WIC's residency, category and clinic tests stay open. Only the income test is satisfied.",
+      "rule": {
+        "id": "cfr246_7",
+        "source_url": "https://codes.findlaw.com/cfr/title-7-agriculture/cfr-sect-7-246-7/",
+        "rule_text": "A state agency must accept as income-eligible for WIC any applicant who documents being certified as fully eligible to receive SNAP.",
+        "reference": "7 CFR 246.7(d)(2)(vi)(A)(1)-(2)",
+        "retrieved_date": null
+      }
+    }
+  ]
+}
