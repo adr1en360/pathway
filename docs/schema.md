@@ -171,18 +171,48 @@ duplicate proof).
 Five CONFERS edges across five programmes, two document chains and one two-level chain — see
 `edge-census-2026-11-25.md`. Each is stored with full provenance per section 4.
 
-### Unverified, must not be coded as certain
+### Verified during the 30 Nov research pass (Keenable)
 
-1. **SNAP → LIHEAP (census edge 5)** — the census itself flags it second-hand and it is out of scope anyway.
-2. **`SNAP ISSUES_DOCUMENT Notice of Eligibility → WIC income test`** — cited to 7 CFR 246.7(d)(2)(v)
-   plus a *Virginia* WIC policy document. Indiana's own WIC manual has not been read. Recorded as
-   `verification_pending` until the Indiana manual is checked.
-3. **Indiana SNAP residency wording** — the demo alternative is read from an **OMPP (Medicaid)** manual,
-   FSSA 2406.35.00. Indiana SNAP guidance is stated to say the same in substance; it has not been read
-   directly. The edge is labelled to the programme it was read from and is **not** claimed for a
-   programme it was not read from.
-4. **Indiana CCDF income limits and work-hour rules** — no confer edge exists into CCDF (census, checked
-   and not claimed); CCDF's own tests must be read from Indiana's manuals.
+**Resolved since the first draft:**
+
+1. **`SNAP ISSUES_DOCUMENT Notice of Eligibility → WIC income test`** — now **confirmed for Indiana**
+   from the state's own WIC application page: *"You may automatically be income eligible if you or
+   certain family members participate in Medicaid, TANF or SNAP. Proof of eligibility is needed:
+   Medicaid card, Award letter for TANF or SNAP."* The Virginia citation is superseded.
+2. **SNAP income test** — cited to the official DFR table. Household of four: gross $3,575/month,
+   net $2,750/month, maximum allotment $1,023.
+3. **WIC income test** — cited to the 2026 Indiana WIC Income Guidelines. Household of four:
+   $61,050/year, $5,088/month.
+4. **CCDF** — read from the Indiana CCDF Policy Manual (rev. 9/6/26, effective 4 Oct 2026):
+   financial eligibility is 135% or less of the Sliding Fee Scale, and there is **no minimum number
+   of working hours** for the employment service need.
+
+**Still unverified, must not be coded as certain**
+
+1. **SNAP → LIHEAP (census edge 5)** — out of scope, and the census flagged it second-hand itself.
+2. **Indiana MAGI table for Medicaid/CHIP** — not yet read. The Medicaid income test cannot be
+   evaluated until it is.
+3. **Indiana SNAP's own residency wording** — the demo's alternative is read from the **OMPP
+   (Medicaid)** manual, FSSA 2406.35.00. Indiana SNAP guidance is stated to say the same in
+   substance, but it has not been read directly. The edge is labelled to the programme it was read
+   from and is **not** claimed for a programme it was not read from.
+
+### Correction: the CCDF waitlist claim was stale
+
+The dev-spec says Indiana projects **no new CCDF voucher enrolments through calendar 2026, with
+roughly 31,000 children waiting as of September 2025**. That is no longer the position:
+
+| When | What | Source |
+|---|---|---|
+| 2025-10-29 | Indiana reported as issuing no new vouchers until 2027 | wfyi.org |
+| 2026-09-18 | FSSA **re-implemented** a waitlist for new CCDF and OMWPK applicants | in.gov/fssa/carefinder |
+| 2026-09-30 | Total CCDF+OMW wait list **17,732**; vouchers issued 46,579 | iga.in.gov exhibit |
+| 2026-11-02 | Gov. Braun announces a **78% cut** to the child care waitlist | events.in.gov |
+
+A waitlist is real and current, but it is being **reduced**, not frozen. The demo must not say "no new
+enrolments through 2026" and must not cite 31,000. The graph behaviour is unchanged —
+apply-then-waitlisted, no invented decision date — but the spoken line changes, and the number must be
+re-checked at write-up time.
 
 ---
 
