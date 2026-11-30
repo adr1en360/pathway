@@ -49,7 +49,46 @@
       "retrieved_date": "2026-11-25",
       "valid_from": null,
       "valid_to": null,
-      "verification_pending": "Indiana's own WIC manual has not been read. Do not present as Indiana policy until it is."
+      "verification_pending": "SUPERSEDED 2026-11-30 by in_wic_apply and in_wic_eligibility. Kept only as the historical federal-adjunctive reference."
+    },
+    "in_wic_eligibility": {
+      "source_url": "https://www.in.gov/health/wic/eligibility-requirements/",
+      "reference": "Indiana WIC: Eligibility Requirements, 2026 WIC Income Guidelines",
+      "retrieved_date": "2026-11-30",
+      "valid_from": null,
+      "valid_to": null,
+      "published": "2026-04-30"
+    },
+    "in_wic_apply": {
+      "source_url": "https://www.in.gov/health/wic/how-do-i-apply-for-wic",
+      "reference": "Indiana WIC: How to Apply \u2014 what to bring to the certification appointment",
+      "retrieved_date": "2026-11-30",
+      "valid_from": null,
+      "valid_to": null,
+      "published": "2026-05-07"
+    },
+    "in_dfr_snap_income": {
+      "source_url": "https://www.in.gov/fssa/dfr/snap-food-assistance/income",
+      "reference": "Indiana FSSA Division of Family Resources, SNAP monthly income limits and maximum allotment",
+      "retrieved_date": "2026-11-30",
+      "valid_from": "2026-10-01",
+      "valid_to": null,
+      "published": "2026-10-02"
+    },
+    "in_ccdf_manual": {
+      "source_url": "https://in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf",
+      "reference": "Indiana CCDF and OMWPK Policy Manual, revised 9/6/26, effective 4 October 2026 (s1.1 eligibility, s1.2 waitlist, s1.5 residency, s1.7 service need)",
+      "retrieved_date": "2026-11-30",
+      "valid_from": "2026-10-04",
+      "valid_to": null
+    },
+    "in_ccdf_carefinder": {
+      "source_url": "https://in.gov/fssa/carefinder/child-care-assistance",
+      "reference": "Indiana FSSA Office of Early Childhood and Out-of-School Learning, Child Care Assistance \u2014 waitlist notice",
+      "retrieved_date": "2026-11-30",
+      "valid_from": null,
+      "valid_to": null,
+      "published": "2026-09-18"
     },
     "ccdf_worksheet": {
       "source_url": "https://forms.in.gov/Download.aspx?id=15851",
@@ -93,8 +132,8 @@
     { "id": "MEDICAID_CATEGORY", "programme": "MEDICAID_CHIP", "name": "Eligibility group (child, parent/caretaker, pregnant)", "kind": "CATEGORY" },
 
     { "id": "CCDF_INCOME", "programme": "CCDF", "name": "Income test", "kind": "INCOME" },
-    { "id": "CCDF_WORK", "programme": "CCDF", "name": "Work, school or training hours requirement", "kind": "WORK_HOURS",
-      "scope_note": "The demo persona's 24 hours a week is stated to satisfy this. Read Indiana's current CCDF manual before relying on the threshold." },
+    { "id": "CCDF_WORK", "programme": "CCDF", "name": "Service need: employment, education or training", "kind": "WORK_HOURS",
+      "scope_note": "VERIFIED 2026-11-30 against the Indiana CCDF Policy Manual (rev. 9/6/26): there is NO minimum number of working hours for the employment or new-employment service need. A 24-hour week is a valid service need with no threshold to clear. The earlier draft's 'work hours requirement' framing was wrong." },
     { "id": "CCDF_RESIDENCY", "programme": "CCDF", "name": "Indiana residency", "kind": "RESIDENCY" },
 
     { "id": "SCHOOL_MEALS_ELIGIBILITY", "programme": "SCHOOL_MEALS", "name": "Free meal eligibility, via direct certification", "kind": "CATEGORY",
@@ -139,9 +178,12 @@
     { "type": "REQUIRES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:MEDICAID_RESIDENCY", "source": "in_ompp_2406_35" },
     { "type": "REQUIRES_TEST", "from": "Programme:MEDICAID_CHIP", "to": "Test:MEDICAID_CATEGORY", "source": null, "verification_pending": true },
 
-    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_INCOME", "source": "ccdf_worksheet" },
-    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_WORK", "source": "ccdf_checklist" },
-    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_RESIDENCY", "source": "ccdf_checklist" },
+    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_INCOME", "source": "in_ccdf_manual",
+      "rule_text": "All families must meet the service need, financial eligibility of 135% or less of the Sliding Fee Scale, residency, and age requirements as well as choose a certified provider." },
+    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_WORK", "source": "in_ccdf_manual",
+      "rule_text": "A person receiving wages or salary, including cash, for performing services for another person or organization or receiving compensation for a service or product. There is no minimum number of working hours required." },
+    { "type": "REQUIRES_TEST", "from": "Programme:CCDF", "to": "Test:CCDF_RESIDENCY", "source": "in_ccdf_manual",
+      "rule_text": "There is no minimum length of time an Applicant or Co-Applicant must reside in Indiana to obtain assistance. This can include a person who is homeless or temporarily residing in a domestic violence shelter." },
 
     { "type": "REQUIRES_TEST", "from": "Programme:SCHOOL_MEALS", "to": "Test:SCHOOL_MEALS_ELIGIBILITY", "source": "cfr245" },
 
@@ -180,9 +222,9 @@
     },
 
     {
-      "type": "ISSUES_DOCUMENT", "from": "Programme:SNAP", "to": "Document:SNAP_NOTICE", "source": "va_wic_crt051",
-      "rule_text": "Adjunctively eligible WIC applicants must document eligibility for the programme that makes them income eligible. State WIC manuals list the SNAP Notice of Eligibility form as that documentation.",
-      "verification": "The citation is a Virginia WIC policy document. Indiana's own WIC manual has not been read. This edge is derived, not confirmed for Indiana."
+      "type": "ISSUES_DOCUMENT", "from": "Programme:SNAP", "to": "Document:SNAP_NOTICE", "source": "in_wic_apply",
+      "rule_text": "You may automatically be income eligible if you or certain family members participate in Medicaid, TANF or SNAP. Proof of eligibility is needed: Medicaid card; Award letter for TANF or SNAP.",
+      "verification": "CONFIRMED for Indiana, 30 Nov 2026, from the state's own WIC application page. This replaces the earlier Virginia-derived citation."
     },
     { "type": "ISSUES_DOCUMENT", "from": "Programme:SNAP", "to": "Document:SNAP_PARTICIPATION_LETTER", "source": "in_ompp_2406_35",
       "verification": "The demo's blocker resolution uses the residency alternative below, not this edge. Kept for completeness; verify before display." },
@@ -192,7 +234,9 @@
     { "type": "SATISFIED_BY", "from": "Test:SNAP_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "in_ompp_2406_35" },
     { "type": "SATISFIED_BY", "from": "Test:SNAP_RESIDENCY", "to": "Document:THIRD_PARTY_RESIDENCY_LETTER", "source": "in_ompp_2406_35" },
     { "type": "SATISFIED_BY", "from": "Test:WIC_INCOME", "to": "Document:PROOF_INCOME", "source": "cfr246_7" },
-    { "type": "SATISFIED_BY", "from": "Test:WIC_INCOME", "to": "Document:SNAP_NOTICE", "source": "va_wic_crt051" },
+    { "type": "SATISFIED_BY", "from": "Test:WIC_INCOME", "to": "Document:SNAP_NOTICE", "source": "in_wic_apply",
+      "rule_text": "Families receiving Medicaid, SNAP, or TANF are income-eligible for the Indiana WIC Program; the SNAP award letter is the proof of that eligibility.",
+      "verification": "Indiana WIC official pages, read 30 Nov 2026." },
     { "type": "SATISFIED_BY", "from": "Test:WIC_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "cfr246_7" },
     { "type": "SATISFIED_BY", "from": "Test:MEDICAID_INCOME", "to": "Document:PROOF_INCOME", "source": "in_ompp_2406_35" },
     { "type": "SATISFIED_BY", "from": "Test:MEDICAID_RESIDENCY", "to": "Document:PROOF_RESIDENCY", "source": "in_ompp_2406_35" },
@@ -208,6 +252,29 @@
       "display_wording": "written statement from a third party" }
   ],
 
+  "income_limits": {
+    "_note": "Read from official Indiana sources, 2026-11-30. These are the numbers the demo persona is tested against. Every figure carries its own source and date.",
+    "SNAP_gross_net_monthly": {
+      "household_4": { "gross": 3575, "net": 2750, "max_allotment": 1023 },
+      "source": "in_dfr_snap_income",
+      "notes": "If every member of the household receives SSI or TANF cash assistance, income limits do not apply."
+    },
+    "WIC": {
+      "household_4": { "annual": 61050, "monthly": 5088, "weekly": 1175 },
+      "source": "in_wic_eligibility",
+      "notes": "2026 WIC Income Guidelines. If pregnant, count yourself as two."
+    },
+    "CCDF": {
+      "test": "135% or less of the Sliding Fee Scale",
+      "source": "in_ccdf_manual",
+      "notes": "The applicable Sliding Fee Scale and the current poverty guideline table must be attached to the CCDF_INCOME edge before Phase 2.1."
+    },
+    "MEDICAID_CHIP": {
+      "test": "MAGI limits for the eligibility group",
+      "notes": "NOT YET READ. The Indiana MAGI table for the parent/caretaker group must be cited before the Medicaid income test can be evaluated."
+    }
+  },
+
   "not_claimed": [
     { "edge": "SNAP -> CCDF", "reason": "SNAP benefits are excluded from countable CCDF income, which is an exclusion, not an unlock. Do not encode as CONFERS. Source: FSSA State Form 56907." },
     { "edge": "TANF -> CCDF", "reason": "A TANF benefit letter is an income-document requirement, not eligibility conferred. Source: FSSA State Form 56907." },
@@ -217,9 +284,17 @@
   ],
 
   "ccdf_waitlist": {
-    "fact": "Indiana projects no new CCDF childcare voucher enrolments through calendar year 2026; roughly 31,000 children were waiting as of September 2025.",
-    "graph_behaviour": "CCDF is modelled as apply-then-waitlisted. The agent states the waitlist honestly and never invents a decision date.",
-    "verification": "Re-check Indiana's position at write-up time in case it changes."
+    "status": "CORRECTED 2026-11-30. The dev-spec s9 wording is stale and must not ship as written.",
+    "spec_claimed": "Indiana projects no new CCDF childcare voucher enrolments through calendar year 2026; roughly 31,000 children waiting as of September 2025.",
+    "verified_now": [
+      "FSSA re-implemented a waitlist for new CCDF and OMWPK applicants (in.gov/fssa/carefinder/child-care-assistance, published 2026-09-18).",
+      "Indiana legislative exhibit, Sept 2026: total CCDF+OMW wait list 17,732; total vouchers issued 46,579 (iga.in.gov, published 2026-10-13).",
+      "Gov. Braun announced a 78% cut to the child care waitlist through a historic investment (events.in.gov, 2 Nov 2026).",
+      "Oct 2025 report: Indiana was issuing no new vouchers until 2027 (wfyi.org, 2025-10-29) \u2014 this is what the dev-spec recorded."
+    ],
+    "correct_read": "A waitlist for new applicants is real and current, but it is being reduced, not frozen: the September 2026 wait list was 17,732, and a 78% cut was announced in November 2026. The demo must NOT say 'no new enrolments through 2026' and must NOT cite 31,000.",
+    "graph_behaviour": "CCDF is modelled as apply-then-waitlisted. The agent states that a waitlist exists, gives no invented decision date, and never claims enrolment is impossible.",
+    "verification": "Re-check the current wait list number and the 78% claim at write-up time; cite whichever is current, with its date and its universe."
   },
 
   "organisations": {
