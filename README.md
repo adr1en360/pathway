@@ -4,18 +4,19 @@
 One mother in Indianapolis describes her situation once. The agent works out which programmes she
 likely qualifies for, builds the ordered route through them as a graph, tells her the smallest set of
 documents that covers everything, and tracks her step by step until the benefit is actually in her
-hands — re-planning with a cited alternative when a step fails.
+hands, and re-planning with a cited alternative when a step fails.
 
 Built for the **Relate by Neo4j Hackathon**. MIT.
 
-> **Status: the engine is built; the interface is not.** The cited rules layer, the graph schema, the
-> seeded store and all five operations — `qualify`, `build_route`, `complete_step`,
-> `handle_blocker`, `inspect_journey` — are built and tested from the command line. Screens are next.
-> This README says what exists and what does not.
+> **Status: built and connected.** The cited rules layer, the graph schema, the seeded store, all five
+> operations, and the web app that calls them. The engine is covered by `tests/test_frontier.py` and
+> the app's own client is verified against it; the screens are verified by type checking and by that
+> same client run, with a browser pass the one check still outstanding. This README says what exists
+> and what does not.
 
 ## API keys: none are required
 
-The whole journey — intake, qualification, the route, the tracker and blocker recovery — runs with
+Intake, qualification, the route, the tracker and blocker recovery all run with
 **no API key of any kind**. Intake is card-driven and its order is deterministic: the next missing fact
 from the qualification list, never chosen by a model.
 
@@ -32,14 +33,14 @@ ask for, not a dependency: nothing in the current build reads `OPENAI_API_KEY`.
 
 ## Why the graph is the product
 
-Eligibility is **partial**. A programme is not simply locked or unlocked — each of its tests is
+Eligibility is **partial**. A programme is not simply locked or unlocked. Each of its tests is
 satisfied or open, and finishing one programme satisfies *some* tests of another while the rest stay
 open.
 
 One SNAP approval in Indiana satisfies **three** different things:
 
-- WIC's income test (7 CFR 246.7(d)(2)(vi) — adjunctive eligibility),
-- free school meals for the children (7 CFR 245.2 — direct certification),
+- WIC's income test under 7 CFR 246.7(d)(2)(vi),
+- free school meals for the children under 7 CFR 245.2, direct certification,
 - and it issues the SNAP notice that documents the WIC claim.
 
 A checklist cannot express that. Neither can a table of "you may qualify for". The route is a
@@ -48,7 +49,7 @@ which steps depend on which.
 
 ## Storage mode: a single `.rl` file, deliberately
 
-The store is **`data/pathway.rl`** — Relate's single-file mode. The committed file is the **clean
+The store is **`data/pathway.rl`**, which is Relate's single-file mode. The committed file is the **clean
 seed**: the cited rules, the tests, the documents and the organisations, and nothing else. A journey is
 created at run time, in the same file, and that is the point of the format: one file holds the rule and
 one family's live state side by side, so a judge can open it without starting the app. The committed
@@ -80,7 +81,7 @@ It copies the store to a scratch file, walks a journey through four states, and 
 frontier matches a recomputation from the same step states at every stage. It also asserts that
 `data/pathway.rl` still holds no journey, so the committed file stays a clean seed.
 
-Prove the graph earns its keep — ask who can satisfy one WIC test:
+Prove the graph earns its keep. Ask who can satisfy one WIC test:
 
 ```bash
 relate -d data/pathway.rl --json -c \
@@ -90,6 +91,9 @@ relate -d data/pathway.rl --json -c \
 ## Run the web app
 
 Two processes. The engine owns the rules; the app owns the screens and asks it questions.
+
+You need Python 3.12 or later, Node 18 or later, and a Relate binary. The engine needs no packages
+beyond the standard library.
 
 ```bash
 # terminal 1, from the repo root
@@ -112,14 +116,57 @@ graph, and the app renders what comes back, including the reasons, the document 
 ordering labels, and the cited alternative when an office rejects a document. If the engine is not
 running, the app says so instead of showing something invented.
 
+## See the graph do the work
+
+Two commands build a journey, and two queries show what is in the file afterwards. These are the
+exact commands, run against the committed store.
+
+```bash
+# 1. build a journey for the demo family (writes Journey and Step nodes into the store)
+curl -s -X POST localhost:8787/route -H "content-type: application/json" \
+     --data-binary @data/demo-facts.json | head -c 300
+
+# 2. read it back: every step, its state, its dependencies and what she can do now
+curl -s -X POST localhost:8787/journey -H "content-type: application/json" -d '{}'
+```
+
+```bash
+# 3. the conferral that makes the ordering matter: SNAP satisfies a test of WIC and of school meals
+relate -d data/pathway.rl "MATCH (a:Programme {id:'SNAP'})-[r:SATISFIES_TEST]->(t:Test)<-[:REQUIRES_TEST]-(b:Programme) RETURN a.name, t.name, b.name, r.source_key"
+
+# 4. the write-back: the journey lives in the same file as the rules
+relate -d data/pathway.rl "MATCH (j:Journey)-[:HAS_STEP]->(s:Step)-[:DEPENDS_ON]->(x:Step) RETURN s.label, x.label LIMIT 5"
+```
+
+The last two use the `relate` CLI. If it is not on your `PATH`, substitute `$RELATE_BIN` for `relate`.
+
+Query 3 is the whole argument for the graph. It returns SNAP satisfying WIC's income test and the
+children's meal certification, each with the citation key behind it, which is why applying for SNAP
+first saves gathering the same proof twice. Query 4 shows the state written back into the same single
+file the rules live in, so the rule and the family's progress can be read side by side.
+
+`data/provenance.md` lists every rule edge with its source if you want the full citations.
+
+## Screenshots
+
+The four screens as of 1 December 2026, before the responsive shell change:
+
+[intake](docs/screenshots/1-intake.png) · [route](docs/screenshots/2-route.png) ·
+[tracker](docs/screenshots/3-tracker.png) · [checklist](docs/screenshots/4-checklist.png)
+
+## Tools used
+
+See [docs/tools-statement.md](docs/tools-statement.md) for the Relate capabilities, third-party tools
+and AI tools this entry uses.
+
 ## What is cited, and how
 
 Every rule edge stores its `source_url`, the quoted rule text, the regulation or manual reference, the
 date it was read, and the dates it is valid from and to. `data/provenance.md` is generated from the
 store and lists every edge with its source.
 
-The seed **refuses to load a rule edge with no citation** and reports the excluded ones instead —
-because in this domain a regulatorily wrong claim costs a family a wasted trip.
+The seed **refuses to load a rule edge with no citation**, and reports the ones it excluded. In this
+domain a regulatorily wrong claim costs a family a wasted trip.
 
 Sources are read from official Indiana and federal pages, for example:
 
@@ -137,12 +184,12 @@ Sources are read from official Indiana and federal pages, for example:
 Honesty is scored here, so the limits are written down rather than hidden.
 
 - **The directory layer makes no freshness claim.** The Indiana 211 extract carries no per-record
-  verified date — only a May 2026 snapshot date. So we ship 12 **hand-mapped** organisations, each
+  verified date, only a May 2026 snapshot date. So we ship 12 **hand-mapped** organisations, each
   with its own source and read date, and no "hours are live" promise. The extract's
   `documents_required` and `counties_served` fields are real (see `docs/schema.md` s5.4) but the bulk
   rows are not ingested in Phase 1.
 - **The food layer's `assured_date` is null on every record.** We may show `last_modified` as "record
-  last changed" — never as "verified". Food-assistance data: **Data from [Feed America](https://feedam.org),
+  last changed", never as "verified". Food-assistance data: **Data from [Feed America](https://feedam.org),
   EIN 92-1761881, used under CC BY 4.0.** This feed has no `required_documents` field
   at all, so the food layer must say to call rather than guess.
 - **CCDF is waitlisted, and the waitlist is shrinking.** Indiana re-implemented a waitlist in September
@@ -158,11 +205,20 @@ Honesty is scored here, so the limits are written down rather than hidden.
 ## Repo map
 
 ```
-data/rules.json      the cited rules layer: programmes, tests, documents, organisations, edges
-data/pathway.rl      the seeded store (generated; committed so a judge can open it)
-data/provenance.md   generated report: every edge and its source
-docs/schema.md       the graph model, the provenance rule, the route objective, the data limits
-src/seed.py          deterministic builder, with a citation audit that fails the build
+data/rules.json        the cited rules layer: programmes, tests, documents, organisations, edges
+data/pathway.rl        the seeded store (generated, no journey; committed so a judge can open it)
+data/demo-facts.json   the demo family's answers, for building a journey from the command line
+data/provenance.md     generated report: every edge and its source
+data/data-check/       the gate 0.3 data check: Feed America CSVs under CC BY 4.0, and its findings
+docs/schema.md         the graph model, the provenance rule, the route objective, the data limits
+docs/tools-statement.md  Relate capabilities, third-party tools and AI tools used
+docs/screenshots/      the four screens
+src/seed.py            deterministic builder, with a citation audit that fails the build
+src/qualify.py         who likely qualifies, and why, with a rule id on every sentence
+src/route.py           the route, the document packet, the frontier, and blocker recovery
+src/server.py          the five operations over HTTP, for the app
+tests/test_frontier.py the route logic test, no framework needed
+web/                   the app: Next.js, no API key, renders what the engine returns
 ```
 
 ## Licence

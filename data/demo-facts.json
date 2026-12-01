@@ -1,0 +1,14 @@
+{
+  "_comment": "The demo family, exactly as the app sends it to the engine. Use it to build a journey from the command line: curl -s -X POST localhost:8787/route -H 'content-type: application/json' --data-binary @data/demo-facts.json",
+  "facts": {
+    "needs": ["food", "childcare"],
+    "adults": 1,
+    "childAges": [2, 4, 7],
+    "city": "Indianapolis, Indiana",
+    "incomeBand": "1500-2500",
+    "works": true,
+    "hours": 24,
+    "pregnant": false,
+    "helpAlready": []
+  }
+}
