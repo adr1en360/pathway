@@ -1,0 +1,340 @@
+// Client for the Pathway engine.
+//
+// All eligibility logic lives in the Python engine (src/server.py), which reads the
+// cited rules out of the graph through Relate's MCP server. This file only asks it
+// questions over /api/* and maps the answers into the shapes the screens render.
+//
+// Nothing here decides eligibility. If you find arithmetic in this file, it is a bug.
+
+export type Facts = {
+  needs: string[];
+  adults: number | null;
+  childAges: number[];
+  city: string | null;
+  incomeBand: string | null;
+  works: boolean | null;
+  hours: number | null;
+  pregnant: boolean | null;
+  helpAlready: string[];
+};
+
+// Display only: the engine owns the band to figure mapping (src/server.py).
+export const BAND_MONTHLY: Record<string, number> = {
+  "under-1500": 1200,
+  "1500-2500": 2400,
+  "2500-3500": 3000,
+  "over-3500": 4200,
+};
+
+export function householdSize(f: Facts): number {
+  return (f.adults ?? 0) + f.childAges.length;
+}
+
+export type Verdict = "likely" | "open" | "undetermined";
+
+export type ProgrammeResult = {
+  id: string;
+  name: string;
+  verdict: Verdict;
+  reason: string;
+};
+
+export type RouteStep = {
+  id: string;
+  title: string;
+  stamp: string;
+  stampKind: "now" | "wait" | "todo" | "done" | "blocked";
+  body: string;
+  note?: string;
+};
+
+export type DocItem = { name: string; detail: string };
+export type BlockerResult = { matched: boolean; text: string; needsConfirm?: boolean };
+
+// ---- engine wire types (only what we read) -------------------------------------
+
+type EngineTest = {
+  test: string;
+  test_name: string;
+  status: string;
+  reason: string;
+  rule: { id: string };
+};
+
+type EngineProgramme = {
+  programme: string;
+  name: string;
+  verdict: string;
+  verdict_reason: string;
+  tests: EngineTest[];
+  missing_tests?: string[];
+};
+
+type EngineRoute = {
+  steps: { id: string; label: string; kind: string; class: string; why: string }[];
+  document_packet: string[];
+  document_packet_names: string[];
+  ordering: { after: string; before: string; class: string; why: string; rule: { id: string } }[];
+  programme_notes?: Record<string, { note: string; source: string }>;
+  error?: string;
+  unknown_income?: boolean;
+};
+
+export const GRAPH_ID: Record<string, string> = {
+  snap: "SNAP",
+  wic: "WIC",
+  school: "SCHOOL_MEALS",
+  ccdf: "CCDF",
+  medicaid: "MEDICAID_CHIP",
+};
+
+async function post<T>(path: string, body: unknown): Promise<T> {
+  const r = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = (await r.json()) as T & { error?: string; detail?: string };
+  if (data && typeof data === "object" && "error" in data && data.error) {
+    throw new Error(String(data.detail ?? data.error));
+  }
+  return data as T;
+}
+
+function verdictOf(map: Record<string, EngineProgramme>, uiId: string): EngineProgramme | undefined {
+  return map[GRAPH_ID[uiId]];
+}
+
+export async function qualify(f: Facts): Promise<ProgrammeResult[]> {
+  const q = await post<{ programmes: EngineProgramme[] }>("/api/qualify", { facts: f });
+  const map: Record<string, EngineProgramme> = {};
+  for (const p of q.programmes ?? []) map[p.programme] = p;
+  return Object.keys(GRAPH_ID).map((uiId) => {
+    const p = verdictOf(map, uiId);
+    const v: Verdict =
+      !p ? "undetermined"
+        : p.verdict === "likely eligible" ? "likely"
+        : p.verdict === "possibly eligible" ? "open"
+        : "undetermined";
+    return {
+      id: uiId,
+      name: p?.name ?? uiId,
+      verdict: v,
+      reason: p?.verdict_reason ?? "The engine did not return this programme.",
+    };
+  });
+}
+
+export async function loadRoute(f: Facts): Promise<{
+  verdicts: ProgrammeResult[];
+  steps: RouteStep[];
+  docs: DocItem[];
+  engineSteps: string[];
+}> {
+  // Sequential, not parallel: each engine call opens the store, and Relate takes one
+  // writer at a time. Two at once collide.
+  const q = await post<{ programmes: EngineProgramme[] }>("/api/qualify", { facts: f });
+  const r = await post<EngineRoute>("/api/route", { facts: f });
+  if (r.error) throw new Error(r.error);
+  if (r.unknown_income) throw new Error("We need your income band before the route can be built.");
+
+  const map: Record<string, EngineProgramme> = {};
+  for (const p of q.programmes ?? []) map[p.programme] = p;
+
+  const snap = verdictOf(map, "snap");
+  const wic = verdictOf(map, "wic");
+  const school = verdictOf(map, "school");
+  const ccdf = verdictOf(map, "ccdf");
+  const medicaid = verdictOf(map, "medicaid");
+  const snapLikely = snap?.verdict === "likely eligible";
+
+  const verdicts: ProgrammeResult[] = Object.keys(GRAPH_ID).map((uiId) => {
+    const p = verdictOf(map, uiId);
+    const v: Verdict =
+      !p ? "undetermined"
+        : p.verdict === "likely eligible" ? "likely"
+        : p.verdict === "possibly eligible" ? "open"
+        : "undetermined";
+    return { id: uiId, name: p?.name ?? uiId, verdict: v, reason: p?.verdict_reason ?? "Not returned." };
+  });
+
+  // What the graph says this ordering buys her. The edges are the graph's; the phrasing
+  // is the screen's, so nothing internal (ADJUNCT_INCOME, WIC_INCOME) reaches a person.
+  const CONFER_PHRASE: Record<string, string> = {
+    "apply-wic": "covers the income test for WIC",
+    "apply-school_meals": "certifies the children for free school meals",
+  };
+  const phrases = r.ordering
+    .filter((o) => o.before === "apply-snap")
+    .map((o) => CONFER_PHRASE[o.after])
+    .filter(Boolean);
+  const conferral = phrases.length
+    ? `Getting this first ${phrases.join(" and ")}. Both are cited rules.`
+    : undefined;
+
+  const clinic = r.steps.find((s) => s.id === "act-wic_clinic");
+  const waitNote = r.programme_notes?.CCDF?.note ?? "";
+
+  // The engine's verdict_reason is written for a log ("every required test is
+  // satisfied"). The screen needs the fact behind it, so we take the reason off the
+  // decisive test, which already carries the real numbers.
+  const incomeReason = (p?: EngineProgramme) => {
+    const t = p?.tests.find((x) => /income/i.test(x.test_name));
+    return t && t.status === "satisfied" ? t.reason : undefined;
+  };
+
+  const snapIncome = incomeReason(snap);
+  const snapBody = snapIncome
+    ? `${cap(snapIncome)}. Apply first, before the others.`
+    : `${snap?.verdict_reason ?? ""} Apply first, before the others.`;
+
+  const wicBody = snapLikely
+    ? "Food assistance covers the income test for WIC, so the approval letter is your income proof. Book the clinic appointment once it arrives."
+    : `${cap(incomeReason(wic) ?? wic?.verdict_reason ?? "")}.${clinic ? ` ${cap(clinic.why)}.` : ""}`;
+
+  const schoolBody = snapLikely
+    ? "The school certifies the children from the SNAP record. Nothing to file."
+    : "Your school can certify your child once food assistance is approved, or you can apply through the school.";
+
+  const ccdfBody = `${cap(incomeReason(ccdf) ?? ccdf?.verdict_reason ?? "")}.${
+    waitNote ? ` ${waitNote}` : ""
+  } You prove this with your own papers either way.`;
+
+  const medicaidBody =
+    "We have not read the Indiana income table for health cover, so we will not guess. This is not a refusal.";
+
+  const steps: RouteStep[] = [
+    {
+      id: "snap",
+      title: snap?.name ?? "Food assistance (SNAP)",
+      stamp: snapLikely ? "Do now" : "Check first",
+      stampKind: snapLikely ? "now" : "todo",
+      body: snapBody,
+      note: conferral,
+    },
+    {
+      id: "wic",
+      title: wic?.name ?? "WIC",
+      stamp: snapLikely ? "After step one" : "When ready",
+      stampKind: "wait",
+      body: wicBody,
+    },
+    {
+      id: "school",
+      title: school?.name ?? "Free school meals",
+      stamp: snapLikely ? "After step one" : "When ready",
+      stampKind: "wait",
+      body: schoolBody,
+    },
+    {
+      id: "ccdf",
+      title: ccdf?.name ?? "Help paying for childcare",
+      stamp: "Do now",
+      stampKind: "now",
+      body: ccdfBody,
+    },
+    {
+      id: "medicaid",
+      title: medicaid?.name ?? "Health cover (Medicaid and CHIP)",
+      stamp: "One more check",
+      stampKind: "todo",
+      body: medicaidBody,
+    },
+  ];
+
+  return { verdicts, steps, docs: docsFrom(r), engineSteps: r.steps.map((s) => s.id) };
+}
+
+function cap(s: string): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+const DOC_DETAIL: Record<string, string> = {
+  PROOF_INCOME: "Recent pay slips, or your food assistance approval letter once you have it. Childcare needs your own pay slips either way.",
+  PROOF_RESIDENCY: "A bill or letter with your name and address. If you cannot get one, a written statement from a third party who knows where you live counts for health cover.",
+  WORK_HOURS_PROOF: "A letter from your employer, or your timesheet. Childcare needs proof that you work or study.",
+  TANF_BENEFIT_LETTER: "Your TANF benefit letter, if you receive cash assistance.",
+  THIRD_PARTY_RESIDENCY_LETTER: "A signed statement from someone who knows where you live.",
+  PHOTO_ID: "For you.",
+  BIRTH_CERTIFICATE: "One per child.",
+};
+
+function docsFrom(r: EngineRoute): DocItem[] {
+  const docs: DocItem[] = r.document_packet.map((id, i) => ({
+    name: r.document_packet_names[i] ?? id,
+    detail: DOC_DETAIL[id] ?? "Needed for the steps above.",
+  }));
+  // The WIC appointment needs these, which is a document list, not an eligibility test.
+  docs.push(
+    { name: "Photo ID", detail: "Needed at the WIC appointment, for you and the children." },
+    { name: "Birth certificates and immunisation records", detail: "Needed at the WIC appointment for each child." },
+  );
+  return docs;
+}
+
+export type BlockerOutcome = {
+  matched: boolean;
+  question?: string;
+  text: string;
+  needsConfirm: boolean;
+};
+
+export async function handleBlocker(
+  programmeId: string,
+  report: string,
+  confirm: boolean,
+  candidateSteps: string[],
+): Promise<BlockerOutcome> {
+  const graph = GRAPH_ID[programmeId] ?? programmeId;
+  const candidates = [`apply-${graph.toLowerCase()}`, ...candidateSteps];
+  let lastError = "";
+
+  for (const stepId of candidates) {
+    let res: {
+      error?: string;
+      matched?: { name?: string } | null;
+      question?: string;
+      message?: string;
+      resolution?: string;
+      ask_the_agency?: string;
+      fallback?: string;
+      replanned?: boolean;
+    };
+    try {
+      res = await post("/api/blocker", { stepId, report, confirm });
+    } catch (e) {
+      // the engine rejects a step id it does not hold; try the next candidate
+      lastError = e instanceof Error ? e.message : String(e);
+      continue;
+    }
+    if (!confirm) {
+      return {
+        matched: Boolean(res.matched),
+        question: res.question,
+        text: res.question ?? res.message ?? "",
+        needsConfirm: Boolean(res.matched),
+      };
+    }
+    const text = res.replanned
+      ? `${res.resolution ?? ""}. That is the rule, so the route survives.`
+      : `${res.message ?? "No cited alternative."} ${res.ask_the_agency ?? ""} ${res.fallback ?? ""}`.trim();
+    return { matched: Boolean(res.matched), text, needsConfirm: false };
+  }
+  return {
+    matched: false,
+    text: `The engine could not take that report (${lastError || "no step matched"}). Nothing has changed.`,
+    needsConfirm: false,
+  };
+}
+
+export const DEMO_FACTS: Facts = {
+  needs: ["food", "childcare"],
+  adults: 1,
+  childAges: [2, 4, 7],
+  city: "Indianapolis, Indiana",
+  incomeBand: "1500-2500",
+  works: true,
+  hours: 24,
+  pregnant: false,
+  helpAlready: [],
+};

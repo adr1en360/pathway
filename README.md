@@ -75,6 +75,31 @@ relate -d data/pathway.rl --json -c \
   "MATCH (p:Programme)-[r:SATISFIES_TEST]->(t:Test) WHERE t.id = 'WIC_INCOME' RETURN p.name, r.kind, r.source_url"
 ```
 
+## Run the web app
+
+Two processes. The engine owns the rules; the app owns the screens and asks it questions.
+
+```bash
+# terminal 1, from the repo root
+python src/server.py          # engine on http://127.0.0.1:8787
+
+# terminal 2
+cd web
+npm install
+npm run dev                   # app on http://localhost:3000
+```
+
+Then open the app and press **Use the demo family**. No key, no account, no model.
+
+The engine finds `relate` in this order: `$RELATE_BIN`, then `relate` on your `PATH`, then a
+verified binary at `../tools/relate.exe`. Point `PATHWAY_ENGINE_URL` at a different engine if it is
+not on the default port.
+
+Every screen is answered by the engine. It evaluates the household against the cited rules in the
+graph, and the app renders what comes back, including the reasons, the document packet, the
+ordering labels, and the cited alternative when an office rejects a document. If the engine is not
+running, the app says so instead of showing something invented.
+
 ## What is cited, and how
 
 Every rule edge stores its `source_url`, the quoted rule text, the regulation or manual reference, the

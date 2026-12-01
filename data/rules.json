@@ -196,7 +196,9 @@
         "CCDF_INCOME",
         "CCDF_WORK",
         "CCDF_RESIDENCY"
-      ]
+      ],
+      "waitlist_note": "Indiana re-opened its waiting list for new applicants on 18 September 2026, and publishes no date for a place.",
+      "waitlist_source": "in_ccdf_carefinder"
     },
     {
       "id": "SCHOOL_MEALS",
