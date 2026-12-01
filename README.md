@@ -138,6 +138,9 @@ relate -d data/pathway.rl "MATCH (a:Programme {id:'SNAP'})-[r:SATISFIES_TEST]->(
 relate -d data/pathway.rl "MATCH (j:Journey)-[:HAS_STEP]->(s:Step)-[:DEPENDS_ON]->(x:Step) RETURN s.label, x.label LIMIT 5"
 ```
 
+Running the first command writes a journey into `data/pathway.rl`, which is the point: the store is
+the app's store. `python src/seed.py` rebuilds the clean seed afterwards, with no journey in it.
+
 The last two use the `relate` CLI. If it is not on your `PATH`, substitute `$RELATE_BIN` for `relate`.
 
 Query 3 is the whole argument for the graph. It returns SNAP satisfying WIC's income test and the
