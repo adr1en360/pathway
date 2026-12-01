@@ -28,8 +28,10 @@ evidence of whether the graph is doing real work.
 
 ## What is true, and therefore what the interface may say
 
-- SNAP, WIC and CCDF read as likely eligible for the demo household. Medicaid reads as undetermined,
-  because Indiana's income table for it has not been read. The interface says so rather than guessing.
+- SNAP, WIC, CCDF and Medicaid/CHIP read as likely eligible for the demo household. Medicaid is
+  decided on the Indiana Medicaid Policy Manual's own standards, with one caveat recorded on the test:
+  those charts are net income standards while the household figure we hold is gross, so the comparison
+  is conservative. Where a rule is not held, the interface says so rather than guessing.
 - Food assistance satisfies WIC's income test and certifies the children for free school meals. That
   is cited to 7 CFR 246.7(d)(2)(vi) and 7 CFR 245.2. Nothing confers onto childcare, so she proves
   her income to CCDF herself.

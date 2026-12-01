@@ -10,14 +10,14 @@ quoted rule. See `docs/schema.md` s4 for that decision in writing.
 
 ## Store
 
-- nodes: 60
-- relationships: 50
+- nodes: 61
+- relationships: 52
 - programmes: 6
 - tests: 15
 - documents: 11
 - organisations: 12
-- sources: 16
-- rule_edges: 50
+- sources: 17
+- rule_edges: 52
 - confer_edges: 7
 
 ## Citation audit — edges missing each field (all must be 0)
@@ -45,9 +45,9 @@ the page read; `open` means no expiry was found. Both are explicit values, not a
 | REQUIRES_TEST | Programme:WIC | Test:WIC_RESIDENCY | in_wic_eligibility | 2026-11-30 |
 | REQUIRES_TEST | Programme:WIC | Test:WIC_CATEGORY | in_wic_eligibility | 2026-11-30 |
 | REQUIRES_TEST | Programme:WIC | Test:WIC_CLINIC | in_wic_eligibility | 2026-11-30 |
-| REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_INCOME | **none** | - |
+| REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_INCOME | in_medicaid_manual | 2026-12-01 |
 | REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_RESIDENCY | in_ompp_2406_35 | 2026-11-25 |
-| REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_CATEGORY | **none** | - |
+| REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_CATEGORY | in_medicaid_manual | 2026-12-01 |
 | REQUIRES_TEST | Programme:CCDF | Test:CCDF_INCOME | in_ccdf_sfs | 2026-11-30 |
 | REQUIRES_TEST | Programme:CCDF | Test:CCDF_WORK | in_ccdf_manual | 2026-11-30 |
 | REQUIRES_TEST | Programme:CCDF | Test:CCDF_RESIDENCY | in_ccdf_manual | 2026-11-30 |
@@ -77,12 +77,3 @@ the page read; `open` means no expiry was found. Both are explicit values, not a
 | ACCEPTABLE_ALTERNATIVE | Document:PROOF_RESIDENCY | Document:THIRD_PARTY_RESIDENCY_LETTER | in_ompp_2406_35 | 2026-11-25 |
 | ALTERNATIVE_ROUTE | Programme:SNAP | Test:SNAP_CATEGORY | cfr273_2j | 2026-11-25 |
 | SATISFIED_BY | Test:CCDF_INCOME | Document:PROOF_INCOME | in_ccdf_manual | 2026-11-30 |
-
-## NOT in the store: rule edges that could not be cited
-
-Excluded by the seed. They must be cited from an official source before they enter the graph.
-
-| edge | from | to | required field(s) missing |
-|---|---|---|---|
-| REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_INCOME | `source_url`, `rule_text`, `reference`, `retrieved_date`, `valid_from`, `valid_to` |
-| REQUIRES_TEST | Programme:MEDICAID_CHIP | Test:MEDICAID_CATEGORY | `source_url`, `rule_text`, `reference`, `retrieved_date`, `valid_from`, `valid_to` |

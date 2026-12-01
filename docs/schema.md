@@ -260,12 +260,20 @@ Five CONFERS edges across five programmes, two document chains and one two-level
 4. **CCDF** — read from the Indiana CCDF Policy Manual (rev. 9/6/26, effective 4 Oct 2026):
    financial eligibility is 135% or less of the Sliding Fee Scale, and there is **no minimum number
    of working hours** for the employment service need.
+5. **Indiana Medicaid MAGI standards** — read from the Indiana Medicaid Policy Manual, Chapter 3000
+   (3010.30.10, 3010.30.20, 3010.30.25, 3010.30.30, 3010.30.40), effective 1 March 2026, retrieved
+   1 Dec 2026. Household of four: children 1 to 5 at 141% ($3,878), children 6 to 18 at 106%
+   ($2,915), children under 19 up to 158% under the MA 9 bridge ($4,345), pregnant women and infants
+   at 208% ($5,720), adults 19 to 64 at 133% ($3,658). Two caveats ride on the test itself: the
+   manual's charts are **net** income standards while the engine holds a **gross** figure, so the
+   comparison is conservative and can understate, never overstate; and only the household-of-4 row is
+   extracted, so any other size returns undetermined rather than scaled figures.
 
 **Still unverified, must not be coded as certain**
 
 1. **SNAP → LIHEAP (census edge 5)** — out of scope, and the census flagged it second-hand itself.
-2. **Indiana MAGI table for Medicaid/CHIP** — not yet read. The Medicaid income test cannot be
-   evaluated until it is.
+2. ~~Indiana MAGI table for Medicaid/CHIP~~ — read on 1 Dec 2026 and encoded; see the resolved list
+   above.
 3. **Indiana SNAP's own residency wording** — the demo's alternative is read from the **OMPP
    (Medicaid)** manual, FSSA 2406.35.00. Indiana SNAP guidance is stated to say the same in
    substance, but it has not been read directly. The edge is labelled to the programme it was read

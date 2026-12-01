@@ -50,6 +50,60 @@ class Claim:
         return {"sentence": self.text, "rule": self.edge}
 
 
+def _medicaid_income(limits, hh):
+    """Medicaid MAGI: every person the household claims must fit their own band.
+
+    The manual's charts are net income standards and the figure we hold is gross, so this
+    comparison is conservative: it can understate eligibility, never overstate it.
+    """
+    size = hh["size"]
+    income = hh["gross_monthly_income"]
+    if income is None:
+        return UNKNOWN, "the income band was not answered", True
+    if size != limits.get("household_size"):
+        return UNKNOWN, (f"the manual's table for a household of {size} has not been extracted, "
+                         "and figures are not scaled between sizes"), True
+
+    members = []
+    for age in sorted(hh["children_ages"]):
+        band = next((b for b in limits["children"] if age < b["max_age"]), None)
+        if band:
+            members.append((f"the child aged {age}", band["limit"], band["band"]))
+    if hh["pregnant"]:
+        pg = limits["pregnant_or_infant"]
+        members.append(("you, pregnant", pg["limit"], pg["band"]))
+    adults = size - len(hh["children_ages"])
+    if adults > 0:
+        a = limits["adult_19_64"]
+        members.append((f"the adult{'s' if adults > 1 else ''} aged 19 to 64", a["limit"], a["band"]))
+    if not members:
+        return UNKNOWN, "no member of this household falls in a covered category", True
+
+    bridge = limits.get("ma9_bridge") or {}
+    fitted, bridged, failed = [], [], []
+    for who, limit, band in members:
+        if income <= limit:
+            fitted.append((who, limit, band))
+        elif bridge and who.startswith("the child") and income <= bridge["limit"]:
+            bridged.append((who, bridge["limit"], bridge["band"]))
+        else:
+            failed.append((who, limit, band))
+
+    if failed and not fitted and not bridged:
+        who, limit, band = failed[0]
+        return FAILED, f"income ${income:,}/month is above the ${limit:,.0f} standard for {who} ({band})", False
+    if failed:
+        who, limit, band = failed[0]
+        return UNKNOWN, (f"{who} is above the ${limit:,.0f} standard ({band}) while other members fit, "
+                         "so the answer depends on which members are claiming"), True
+
+    who, limit, band = min(fitted + bridged, key=lambda m: m[1])
+    reason = f"income ${income:,}/month is at or below the ${limit:,.0f} standard for {who} ({band}), the tightest band that applies"
+    if bridged:
+        reason += f"; {bridged[0][0]} qualifies only through the MA 9 bridge, whose conditions are not modelled"
+    return SATISFIED, reason, False
+
+
 def evaluate(test, kind, limits, hh):
     """Returns (status, reason, edge_needed). Deterministic; no guessing."""
     size = hh["size"]
@@ -59,6 +113,8 @@ def evaluate(test, kind, limits, hh):
     if kind == "INCOME":
         if not limits:
             return UNKNOWN, "no income table is cited for this programme", True
+        if "adult_19_64" in limits:                # Medicaid: a standard per member band
+            return _medicaid_income(limits, hh)
         if "gross" in limits:                      # SNAP: monthly gross, then net
             table = limits["gross"]
             limit = float(table.get(key, 0)) + extra * limits.get("per_additional", {}).get("gross", 0)
@@ -106,6 +162,17 @@ def evaluate(test, kind, limits, hh):
         return OPEN, "citizenship not declared", False
 
     if kind == "CATEGORY":
+        if test.startswith("MEDICAID"):
+            kids = [a for a in hh["children_ages"] if a < 19]
+            adults = hh["size"] - len(hh["children_ages"])
+            if kids:
+                return SATISFIED, f"the child aged {min(kids)} is in a covered category", False
+            if hh["pregnant"]:
+                return SATISFIED, "pregnant, which is a covered category", False
+            if adults > 0:
+                return SATISFIED, ("an adult aged 19 to 64 is a covered category; the application "
+                                   "collects no adult ages, so that band is assumed"), False
+            return FAILED, "no member of this household is in a covered category", False
         if test.startswith("WIC"):
             kids = [a for a in hh["children_ages"] if a < 5]
             if hh["pregnant"]:

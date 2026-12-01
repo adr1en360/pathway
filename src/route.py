@@ -104,8 +104,13 @@ def build_route(hh, journey_id=JOURNEY, mcp=None):
                 and c["in_programme"] not in sources):
             live.append(in_scope[c["in_programme"]])
             sources.append(c["in_programme"])
+    # Several programmes can confer the same test: SNAP and Medicaid both satisfy WIC's income
+    # test. Prefer SNAP, because it is a household benefit, so its conferral covers everyone,
+    # while Medicaid's adjunctive route reaches only the member who is certified. Ties beyond
+    # that break on the programme id, so one route does not depend on query order.
     covered_by_conferral = {}
-    for c in conferrals:
+    ranked = sorted(conferrals, key=lambda c: (c["from_programme"] != "SNAP", c["from_programme"]))
+    for c in ranked:
         if c["from_programme"] in sources and c["in_programme"] != c["from_programme"]:
             covered_by_conferral.setdefault(c["test"], c)
 
@@ -170,9 +175,11 @@ def build_route(hh, journey_id=JOURNEY, mcp=None):
         for doc in needs:
             deps.append((sid, f"doc-{doc.lower()}"))
 
-    # ordering rules: an earlier programme that confers a test on a later one
+    # ordering rules: an earlier programme that confers a test on a later one. Only the chosen
+    # conferral per test is used, because DEPENDS_ON means "wait for this", and a test satisfied
+    # by either SNAP or Medicaid must not be made to wait for both.
     ordering = []
-    for c in conferrals:
+    for c in covered_by_conferral.values():
         a, b = c["from_programme"], c["in_programme"]
         if a not in sources or b not in sources or b in automatic or a == b:
             continue
@@ -195,8 +202,7 @@ def build_route(hh, journey_id=JOURNEY, mcp=None):
         ordering.append({"after": "apply-school_meals", "before": "apply-snap", "class": REQUIRED,
                          "why": "a SNAP approval is what directly certifies the children, so the "
                                 "school step cannot complete before SNAP is received",
-                         "rule": _rule_ref(next(c for c in conferrals
-                                                if c["test"] == "SCHOOL_MEALS_ELIGIBILITY"))})
+                         "rule": _rule_ref(covered_by_conferral["SCHOOL_MEALS_ELIGIBILITY"])})
 
     # a first benefit often needs no document at all: the SNAP application itself is the
     # gateway, so keep the application steps independent when they need no document.

@@ -150,6 +150,15 @@
       "valid_to": "open",
       "rule_text": "Financial eligibility is 135% or less of the Sliding Fee Scale. The scale bands income by federal poverty level; the 119% through 135% band is the eligibility ceiling for new applicants.",
       "provenance": "full"
+    },
+    "in_medicaid_manual": {
+      "source_url": "https://www.in.gov/fssa/ompp/files/Medicaid_PM_3000.pdf",
+      "reference": "Indiana Medicaid Policy Manual, Chapter 3000: 3010.30.10 HIP adults, 3010.30.20 children age 1-5, 3010.30.25 children under 19 (MA 9), 3010.30.30 pregnant women and infants under 1, 3010.30.40 Package C",
+      "retrieved_date": "2026-12-01",
+      "valid_from": "2026-03-01",
+      "valid_to": "open",
+      "rule_text": "These charts list the monthly income standards by assistance group size. Financial eligibility exists if net income is less than or equal to the standards per AG size. The standards are effective March 1, 2026.",
+      "provenance": "full"
     }
   },
   "programmes": [
@@ -341,7 +350,51 @@
       "id": "MEDICAID_INCOME",
       "programme": "MEDICAID_CHIP",
       "name": "Income test (MAGI)",
-      "kind": "INCOME"
+      "kind": "INCOME",
+      "limits": {
+        "basis": "net_monthly_standard",
+        "household_size": 4,
+        "pregnant_or_infant": {
+          "limit": 5720,
+          "band": "208% FPL, MAGP and MA Y (3010.30.30)",
+          "quote": "These standards are based on 208% of the Federal Poverty Level and are effective March 1, 2026."
+        },
+        "children": [
+          {
+            "max_age": 1,
+            "limit": 5720,
+            "band": "208% FPL, MA Y (3010.30.30)",
+            "quote": "These standards are based on 208% of the Federal Poverty Level and are effective March 1, 2026."
+          },
+          {
+            "max_age": 6,
+            "limit": 3878,
+            "band": "141% FPL, MA Z (3010.30.20)",
+            "quote": "The income standard is based on 141% of Federal Poverty Level."
+          },
+          {
+            "max_age": 19,
+            "limit": 2915,
+            "band": "106% FPL, MA 2",
+            "quote": "The income standard is based on 106% of the Federal Poverty Level."
+          }
+        ],
+        "adult_19_64": {
+          "limit": 3658,
+          "band": "133% FPL, HIP (3010.30.10)",
+          "quote": "The income standard is based on 133% of the Federal Poverty Level (FPL), effective March 1, 2026."
+        },
+        "ma9_bridge": {
+          "limit": 4345,
+          "band": "158% FPL, MA 9 (3010.30.25)",
+          "applies_to": "children aged 1 to 18",
+          "quote": "children age 1-5, 141-158% FPL; children age 6-18, 106-158% FPL. The category is MA 9.",
+          "conditions_unread": "Section 1620.86 explains the MA 9 category and its conditions have not been read."
+        },
+        "not_modelled": "CHIP Package C (MA 10, 250% FPL, $6,875) is a premium programme with tiers between 158% and 250% FPL, so it is not modelled as an income test.",
+        "scope_note": "The manual's charts are NET income standards. The household figure this engine holds is gross, so the comparison is conservative: it can understate eligibility, never overstate it. The state's 5% MAGI disregard is applied case by case ('if needed to pass') and is deliberately not baked in. Household sizes other than 4 return undetermined because only the household-of-4 row is extracted, and figures are not scaled between sizes."
+      },
+      "scope_note": "The manual's charts are NET income standards. The household figure this engine holds is gross, so the comparison is conservative: it can understate eligibility, never overstate it. The state's 5% MAGI disregard is applied case by case ('if needed to pass') and is deliberately not baked in. Household sizes other than 4 return undetermined because only the household-of-4 row is extracted, and figures are not scaled between sizes."
     },
     {
       "id": "MEDICAID_RESIDENCY",
@@ -577,7 +630,8 @@
       "type": "REQUIRES_TEST",
       "from": "Programme:MEDICAID_CHIP",
       "to": "Test:MEDICAID_INCOME",
-      "verification": "EXCLUDED from the store: the Indiana MAGI table has not been read, and usda_medicaid_demo is a school-meals direct-certification source, not an income source."
+      "source": "in_medicaid_manual",
+      "rule_text": "Financial eligibility exists if net income is less than or equal to the standards per AG size, by category: children age 1-5 at 141%, children 6-18 at 106%, children under 19 up to 158% under MA 9, pregnant women and infants at 208%, and uninsured adults 19 to 64 at 133%."
     },
     {
       "type": "REQUIRES_TEST",
@@ -589,8 +643,9 @@
       "type": "REQUIRES_TEST",
       "from": "Programme:MEDICAID_CHIP",
       "to": "Test:MEDICAID_CATEGORY",
-      "source": null,
-      "verification_pending": true
+      "source": "in_medicaid_manual",
+      "rule_text": "The charts cover these groups: pregnant women (MAGP), infants under age one (MA Y), children age 1 through 5 (MA Z), children 6 through 18 (MA 2), and uninsured adults who are at least 19 years old and less than 65 years old.",
+      "scope_note": "The application collects no adult ages, so any adult in the household is treated as between 19 and 64, which is the only adult band in this table."
     },
     {
       "type": "REQUIRES_TEST",
