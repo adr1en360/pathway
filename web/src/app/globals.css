@@ -33,7 +33,15 @@ html, body { overflow-x: clip; }
 body { font-family: var(--font-body); background: var(--ground); color: var(--ink); -webkit-font-smoothing: antialiased; }
 button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
-.phone { width: 390px; min-height: 844px; margin: 10px auto; background: var(--sheet); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
+.phone { width: 100%; min-height: 100dvh; margin: 0 auto; background: var(--sheet); display: flex; flex-direction: column; overflow: hidden; }
+@media (min-width: 720px) {
+  .phone { max-width: 780px; min-height: calc(100dvh - 48px); margin: 24px auto; border-radius: 24px; box-shadow: 0 18px 50px rgb(0 0 0 / 0.25); }
+  .topbar { padding: 22px 40px 16px; }
+  .screen { padding: 12px 40px 32px; }
+  .msg { max-width: 640px; }
+  .pstep .d { max-width: 560px; }
+  .note { max-width: 560px; }
+}
 .topbar { padding: 18px 20px 14px; display: flex; justify-content: space-between; align-items: center; }
 .brand { display: flex; align-items: center; gap: 9px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
 .brand img { width: 30px; height: 30px; border-radius: 7px; display: block; }
