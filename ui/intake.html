@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Your details · Pathway</title>
+<meta name="description" content="Pathway asks for the household facts the Indiana benefit rules need, one at a time, and says what each answer decides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="assets/logo-door.webp" width="24" height="24" alt="">
+      Pathway
+    </a>
+    <span class="sample-tag">Sample family</span>
+  </header>
+
+  <main class="screen">
+    <p class="progress">Fact 3 of 7</p>
+    <h1>Seven questions, then your route</h1>
+    <p class="lede">Each answer decides which programmes we can check for you. You can change any of them later.</p>
+
+    <div class="folded">
+      <div>
+        <span class="folded__label">Who lives with you</span>
+        <span class="folded__value">You and three children, aged 2, 4 and 7</span>
+      </div>
+      <button class="folded__edit" type="button">Change</button>
+    </div>
+
+    <div class="folded">
+      <div>
+        <span class="folded__label">Your home</span>
+        <span class="folded__value">Marion County, Indiana</span>
+      </div>
+      <button class="folded__edit" type="button">Change</button>
+    </div>
+
+    <div class="field">
+      <h2 class="field__q">How much money comes in each month, before tax?</h2>
+      <p class="field__why">This decides food help, WIC and childcare. A rough band is enough, we do not need a payslip.</p>
+
+      <div class="bands" role="group" aria-label="Monthly income before tax">
+        <button class="band" type="button" aria-pressed="false">Under $1,500 <span class="band__dot" aria-hidden="true"></span></button>
+        <button class="band" type="button" aria-pressed="true">$1,500 to $2,500 <span class="band__dot" aria-hidden="true"></span></button>
+        <button class="band" type="button" aria-pressed="false">$2,500 to $3,500 <span class="band__dot" aria-hidden="true"></span></button>
+        <button class="band" type="button" aria-pressed="false">Over $3,500 <span class="band__dot" aria-hidden="true"></span></button>
+      </div>
+
+      <div class="field__foot">
+        <button class="linkish" type="button">Not sure</button>
+        <button class="linkish" type="button">Skip this</button>
+      </div>
+
+      <p class="skip-cost">If you skip or are not sure, we cannot check food help, WIC or childcare. Health cover carries on either way.</p>
+    </div>
+
+    <div class="actions">
+      <button class="button" type="button">Continue to fact 4</button>
+      <p class="aside">Next: the ages of your children</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    Sample family: one parent, three children, Marion County, Indiana. Pathway asks only for facts a cited
+    rule needs, and does not collect anything else.
+  </footer>
+
+</div>
+
+</body>
+</html>

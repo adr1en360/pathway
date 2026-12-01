@@ -368,3 +368,189 @@ h1 {
     background: none;
   }
 }
+
+/* ---------- intake: folded answers, then one fact ---------- */
+
+.progress {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--s4);
+}
+
+.folded {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.folded__label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.folded__value {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.folded__edit {
+  flex: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.field {
+  border: 1px solid var(--ink);
+  padding: var(--s4);
+  margin-top: var(--s5);
+}
+
+.field__q {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.field__why {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin: var(--s1) 0 0;
+}
+
+.bands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.band[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.band__dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--rule-strong);
+}
+
+.band[aria-pressed="true"] .band__dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: inset 0 0 0 4px var(--surface);
+}
+
+.field__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.skip-cost {
+  margin: var(--s3) 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--warn);
+}
+
+/* ---------- checklist: the printable page ---------- */
+
+.sheet__head {
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: var(--s4);
+  margin-bottom: var(--s5);
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: var(--s2) 0 0;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: var(--s6) 0 var(--s1);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: var(--s3);
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.check__box {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 2px;
+  margin-top: var(--s1);
+}
+
+.check__t {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.check__d {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 2px 0 0;
+}
