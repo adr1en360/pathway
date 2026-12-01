@@ -290,7 +290,7 @@ present the combined figure as "the CCDF waitlist".
 
 ---
 
-## 8. The four operations, as built
+## 8. The five operations, as built
 
 All four reach the store **only** through Relate's own MCP server (`relate serve --mcp stdio`),
 using its three real tools — `get_schema`, `read_cypher`, `write_cypher`. No direct database handle
@@ -316,7 +316,7 @@ created by the seed). A whole sentence is a poor query, so the matcher tries the
 meaningful words, then a plain contains match — and when nothing matches it changes nothing and
 returns the question to ask the agency. Nothing is re-planned until the user confirms the match.
 
-**Runnable check:** `python src/route.py` walks all four operations for the demo persona, including
+**Runnable check:** `python src/route.py` walks the route operations for the demo persona, including
 the blocked-document recovery and a report that matches nothing.
 
 ---

@@ -9,7 +9,7 @@ hands — re-planning with a cited alternative when a step fails.
 Built for the **Relate by Neo4j Hackathon**. MIT.
 
 > **Status: the engine is built; the interface is not.** The cited rules layer, the graph schema, the
-> seeded store and all four operations — `qualify`, `build_route`, `complete_step`,
+> seeded store and all five operations — `qualify`, `build_route`, `complete_step`,
 > `handle_blocker`, `inspect_journey` — are built and tested from the command line. Screens are next.
 > This README says what exists and what does not.
 
@@ -23,9 +23,10 @@ A model is an **optional** layer over exactly two things: reading a free-text op
 free-text blocker report ("they said I need proof of address"). With no key, both fall back to fixed
 choices and the user loses nothing structural.
 
-*The optional layer is not built yet. Before submission this section must name the provider and model it
-was tested with, and where a key goes — the contest rules require that of any entry using a paid
-service, and judges supply their own key.*
+**Provider and model, for the optional layer only:** OpenAI `gpt-4o-mini`, keyed by `OPENAI_API_KEY`.
+`OPENAI_BASE_URL` can point at any OpenAI-compatible endpoint instead. That layer is **not built**, so
+this entry uses no paid service, no model and no key today. Naming it here is the disclosure the rules
+ask for, not a dependency: nothing in the current build reads `OPENAI_API_KEY`.
 
 ---
 
@@ -47,10 +48,11 @@ which steps depend on which.
 
 ## Storage mode: a single `.rl` file, deliberately
 
-The store is **`data/pathway.rl`** — Relate's single-file mode. Both the cited rules and one family's
-live journey state live in that one file, so a judge can open it and read the rule *and* the journey
-side by side without starting the app. That is the point of the format here, and it is why the mode is
-not a directory or `:memory:`.
+The store is **`data/pathway.rl`** — Relate's single-file mode. The committed file is the **clean
+seed**: the cited rules, the tests, the documents and the organisations, and nothing else. A journey is
+created at run time, in the same file, and that is the point of the format: one file holds the rule and
+one family's live state side by side, so a judge can open it without starting the app. The committed
+seed carries no `Journey` and no `Step`, and `tests/test_frontier.py` asserts that.
 
 Rebuild it from the committed sources at any time:
 
@@ -67,6 +69,16 @@ relate -d data/pathway.rl --json -c "MATCH (n) RETURN count(n) AS nodes"
 ```
 
 If the binary is not on `PATH`, point at it: `RELATE_BIN=/path/to/relate python src/seed.py`.
+
+Check the route logic on its own, with no app and no framework:
+
+```bash
+python tests/test_frontier.py
+```
+
+It copies the store to a scratch file, walks a journey through four states, and asserts the
+frontier matches a recomputation from the same step states at every stage. It also asserts that
+`data/pathway.rl` still holds no journey, so the committed file stays a clean seed.
 
 Prove the graph earns its keep — ask who can satisfy one WIC test:
 

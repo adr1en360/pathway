@@ -1,4 +1,4 @@
-"""Pathway engine server: the four operations over HTTP, for the web app.
+"""Pathway engine server: the five operations over HTTP, for the web app.
 
 The Next app holds no eligibility logic. It asks this process, which asks the graph
 through Relate's MCP server. Nothing here needs an API key and nothing here uses a model.
