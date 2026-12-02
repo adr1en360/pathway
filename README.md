@@ -183,11 +183,6 @@ The four screens as of 1 December 2026, before the responsive shell change:
 [intake](docs/screenshots/1-intake.png) · [route](docs/screenshots/2-route.png) ·
 [tracker](docs/screenshots/3-tracker.png) · [checklist](docs/screenshots/4-checklist.png)
 
-## Tools used
-
-See [docs/tools-statement.md](docs/tools-statement.md) for the Relate capabilities, third-party tools
-and AI tools this entry uses.
-
 ## What is cited, and how
 
 Every rule edge stores its `source_url`, the quoted rule text, the regulation or manual reference, the
@@ -240,7 +235,6 @@ data/demo-facts.json   the demo family's answers, for building a journey from th
 data/provenance.md     generated report: every edge and its source
 data/data-check/       the gate 0.3 data check: Feed America CSVs under CC BY 4.0, and its findings
 docs/schema.md         the graph model, the provenance rule, the route objective, the data limits
-docs/tools-statement.md  Relate capabilities, third-party tools and AI tools used
 docs/screenshots/      the four screens
 src/seed.py            deterministic builder, with a citation audit that fails the build
 src/qualify.py         who likely qualifies, and why, with a rule id on every sentence
