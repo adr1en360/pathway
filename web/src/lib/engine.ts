@@ -46,6 +46,11 @@ export type RouteStep = {
   stampKind: "now" | "wait" | "todo" | "done" | "blocked";
   body: string;
   note?: string;
+  // Where she applies. The URL and its label come from the programme data in the graph,
+  // never from a screen.
+  applyUrl?: string;
+  applyLabel?: string;
+  applyNote?: string;
 };
 
 export type DocItem = { name: string; detail: string };
@@ -76,6 +81,7 @@ type EngineRoute = {
   document_packet_names: string[];
   ordering: { after: string; before: string; class: string; why: string; rule: { id: string } }[];
   programme_notes?: Record<string, { note: string; source: string }>;
+  programme_apply?: Record<string, { url: string | null; label: string | null; note: string | null }>;
   error?: string;
   unknown_income?: boolean;
 };
@@ -175,6 +181,16 @@ export async function loadRoute(f: Facts): Promise<{
   const clinic = r.steps.find((s) => s.id === "act-wic_clinic");
   const waitNote = r.programme_notes?.CCDF?.note ?? "";
 
+  const applyFor = (uiId: string) => {
+    const a = r.programme_apply?.[GRAPH_ID[uiId]];
+    if (!a) return {};
+    return { applyUrl: a.url ?? undefined, applyLabel: a.label ?? undefined, applyNote: a.note ?? undefined };
+  };
+  // School meals are directly certified when SNAP is on the route, so showing "apply through
+  // your child's school" would contradict the step's own cited line and send her on an errand
+  // she does not have. The note appears only when she really does have to apply.
+  const schoolApply = snapLikely ? {} : applyFor("school");
+
   // The engine's verdict_reason is written for a log ("every required test is
   // satisfied"). The screen needs the fact behind it, so we take the reason off the
   // decisive test, which already carries the real numbers.
@@ -211,6 +227,7 @@ export async function loadRoute(f: Facts): Promise<{
       stampKind: snapLikely ? "now" : "todo",
       body: snapBody,
       note: conferral,
+      ...applyFor("snap"),
     },
     {
       id: "wic",
@@ -218,6 +235,7 @@ export async function loadRoute(f: Facts): Promise<{
       stamp: snapLikely ? "After step one" : "When ready",
       stampKind: "wait",
       body: wicBody,
+      ...applyFor("wic"),
     },
     {
       id: "school",
@@ -225,6 +243,7 @@ export async function loadRoute(f: Facts): Promise<{
       stamp: snapLikely ? "After step one" : "When ready",
       stampKind: "wait",
       body: schoolBody,
+      ...schoolApply,
     },
     {
       id: "ccdf",
@@ -232,6 +251,7 @@ export async function loadRoute(f: Facts): Promise<{
       stamp: "Do now",
       stampKind: "now",
       body: ccdfBody,
+      ...applyFor("ccdf"),
     },
     {
       id: "medicaid",
@@ -239,6 +259,7 @@ export async function loadRoute(f: Facts): Promise<{
       stamp: "One more check",
       stampKind: "todo",
       body: medicaidBody,
+      ...applyFor("medicaid"),
     },
   ];
 

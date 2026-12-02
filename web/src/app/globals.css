@@ -124,3 +124,8 @@ textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .smallbtn { display: inline-block; margin-top: 12px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent-deep); font-weight: 700; font-size: 14.5px; min-height: 44px; background: var(--sheet); }
 .linkbtn { color: var(--accent-deep); font-weight: 700; font-size: 14.5px; padding: 10px 2px; }
 @media print { body { background: #fff; } .phone { margin: 0; width: 100%; } }
+
+/* where she applies: the link and its line, styled once for both screens */
+.apply { margin: 10px 0 0; }
+.apply a { color: var(--accent-deep); font-weight: 700; font-size: 14px; }
+.apply-note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }

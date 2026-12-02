@@ -171,7 +171,9 @@
         "SNAP_INCOME",
         "SNAP_RESIDENCY",
         "SNAP_CITIZENSHIP"
-      ]
+      ],
+      "apply_url": "https://fssabenefits.in.gov",
+      "apply_label": "Apply on the official site"
     },
     {
       "id": "WIC",
@@ -183,7 +185,10 @@
         "WIC_RESIDENCY",
         "WIC_CATEGORY",
         "WIC_CLINIC"
-      ]
+      ],
+      "apply_url": "https://www.in.gov/health/wic/how-do-i-apply-for-wic",
+      "apply_label": "Find your clinic",
+      "apply_note": "WIC has no online application. The appointment is booked with the clinic."
     },
     {
       "id": "MEDICAID_CHIP",
@@ -194,7 +199,9 @@
         "MEDICAID_INCOME",
         "MEDICAID_RESIDENCY",
         "MEDICAID_CATEGORY"
-      ]
+      ],
+      "apply_url": "https://fssabenefits.in.gov",
+      "apply_label": "Apply on the official site"
     },
     {
       "id": "CCDF",
@@ -207,7 +214,9 @@
         "CCDF_RESIDENCY"
       ],
       "waitlist_note": "Indiana re-opened its waiting list for new applicants on 18 September 2026, and publishes no date for a place.",
-      "waitlist_source": "in_ccdf_carefinder"
+      "waitlist_source": "in_ccdf_carefinder",
+      "apply_url": "https://earlyedconnect.fssa.in.gov/onlineApp/home",
+      "apply_label": "Apply on the official site"
     },
     {
       "id": "SCHOOL_MEALS",
@@ -216,7 +225,8 @@
       "in_scope": true,
       "expected_tests": [
         "SCHOOL_MEALS_ELIGIBILITY"
-      ]
+      ],
+      "apply_note": "Apply through your child's school."
     },
     {
       "id": "TANF",

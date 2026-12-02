@@ -180,6 +180,13 @@ class Handler(BaseHTTPRequestHandler):
                     result["programme_names"] = {
                         r["id"]: r["name"] for r in m.rows(
                             "MATCH (p:Programme) RETURN p.id AS id, p.name AS name")}
+                    # Where each programme is applied for, straight from the graph, so no
+                    # screen holds a URL of its own.
+                    result["programme_apply"] = {
+                        r["id"]: {"url": r["url"], "label": r["label"], "note": r["note"]}
+                        for r in m.rows(
+                            "MATCH (p:Programme) WHERE p.apply_url IS NOT NULL OR p.apply_note IS NOT NULL "
+                            "RETURN p.id AS id, p.apply_url AS url, p.apply_label AS label, p.apply_note AS note")}
                 self._send(200, result)
 
             elif self.path.startswith("/journey"):

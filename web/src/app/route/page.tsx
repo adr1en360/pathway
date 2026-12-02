@@ -56,6 +56,12 @@ export default function RoutePage() {
             <div className="t">{s.title}</div>
             <div className="d">{s.body}</div>
             {s.note && <div className="note good">{s.note}</div>}
+            {s.applyUrl && (
+              <p className="apply">
+                <a href={s.applyUrl} target="_blank" rel="noreferrer">{s.applyLabel ?? "Open the official site"}</a>
+              </p>
+            )}
+            {s.applyNote && <p className="apply-note">{s.applyNote}</p>}
           </div>
         ))}
       </div>

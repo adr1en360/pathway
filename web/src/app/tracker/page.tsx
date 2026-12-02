@@ -91,6 +91,12 @@ export default function TrackerPage() {
               <div className="d">
                 {s.id === "school" && st === "done" ? "Certified from your food assistance approval. Nothing was filed." : s.body}
               </div>
+            {s.applyUrl && (
+              <p className="apply">
+                <a href={s.applyUrl} target="_blank" rel="noreferrer">{s.applyLabel ?? "Open the official site"}</a>
+              </p>
+            )}
+            {s.applyNote && <p className="apply-note">{s.applyNote}</p>}
               {st === "blocked" && blocker && (
                 <div className="note fix"><b>The fix.</b> {blocker.fix}</div>
               )}
