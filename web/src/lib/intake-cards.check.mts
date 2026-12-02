@@ -5,7 +5,7 @@
 // The rule it guards: coming back for a missing answer must land on that answer's card,
 // not on question one with her earlier answers thrown away.
 
-import { cardList, firstMissing } from "./intake-cards.ts";
+import { cardList, firstMissing, HELP_CHOICES } from "./intake-cards.ts";
 
 const base = {
   needs: ["food"],
@@ -43,6 +43,16 @@ check("only hours missing opens on hours", firstMissing({ ...base, hours: null }
 check("only the pregnancy question missing opens there", firstMissing({ ...base, pregnant: null }, cardList(true)), cardList(true).indexOf("pregnant"));
 check("everything answered opens the finished screen", firstMissing(base, cardList(true)), cardList(true).length);
 check("an empty help list is still an answer", firstMissing({ ...base, helpAlready: [] }, cardList(true)), cardList(true).length);
+
+console.log("\nthe help list stores what the engine accepts, not what she reads");
+// server.py maps exactly these five ids onto graph programmes. Stored labels instead of
+// ids is a bug that shows up as a quietly empty answer, so it is checked here.
+const ENGINE_IDS = ["snap", "wic", "school", "ccdf", "medicaid"];
+check("every value is an engine id", HELP_CHOICES.map((h) => h.id).every((id) => ENGINE_IDS.includes(id)), true);
+check("all five are offered", HELP_CHOICES.length, ENGINE_IDS.length);
+check("ids are unique", new Set(HELP_CHOICES.map((h) => h.id)).size, ENGINE_IDS.length);
+check("each one still shows a readable label", HELP_CHOICES.every((h) => h.label.length > 2), true);
+check("the label is never the stored value", HELP_CHOICES.some((h) => h.id === h.label), false);
 
 if (failures) {
   console.log(`\n${failures} check(s) failed`);

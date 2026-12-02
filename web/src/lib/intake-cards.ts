@@ -3,6 +3,17 @@
 
 import type { Facts } from "./engine";
 
+// What she already gets. The value stored is the id the engine accepts; the label is what
+// she reads. Keeping them here means the id contract can be checked
+// (src/lib/intake-cards.check.mts), which is what these were getting wrong.
+export const HELP_CHOICES = [
+  { id: "snap", label: "Food assistance (SNAP)" },
+  { id: "wic", label: "WIC" },
+  { id: "medicaid", label: "Medicaid" },
+  { id: "ccdf", label: "Childcare help" },
+  { id: "school", label: "Free school meals" },
+];
+
 // The card order is fixed logic: the next missing fact, in this order. It lives here so the
 // resume reads the same order the screen shows.
 export function cardList(works: boolean | null): string[] {

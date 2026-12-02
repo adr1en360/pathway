@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { usePathway } from "@/lib/store";
 import type { Facts } from "@/lib/engine";
-import { cardList, firstMissing } from "@/lib/intake-cards";
+import { cardList, firstMissing, HELP_CHOICES } from "@/lib/intake-cards";
 
 const NEEDS = [
   { id: "food", label: "Food" },
@@ -18,7 +18,6 @@ const BANDS = [
   { id: "2500-3500", label: "$2,500 to $3,500" },
   { id: "over-3500", label: "Over $3,500" },
 ];
-const HELP = ["Food assistance (SNAP)", "WIC", "Medicaid", "Childcare help", "Free school meals"];
 
 type Draft = Facts;
 const EMPTY: Draft = { needs: [], adults: null, childAges: [], city: null, incomeBand: null, works: null, hours: null, pregnant: null, helpAlready: [] };
@@ -193,10 +192,10 @@ export default function Intake() {
           <div className="q">Do you already get any of these?</div>
           <p className="why">Help you already have can prove things for the next programme, so you do not prove them twice.</p>
           <div className="taps" role="group" aria-label="Help you already get" style={{ marginTop: 14 }}>
-            {HELP.map((h) => (
-              <button key={h} className="tap" aria-pressed={draft.helpAlready.includes(h)}
-                onClick={() => setDraft((d) => ({ ...d, helpAlready: d.helpAlready.includes(h) ? d.helpAlready.filter((x) => x !== h) : [...d.helpAlready, h] }))}>
-                {h}
+            {HELP_CHOICES.map((h) => (
+              <button key={h.id} className="tap" aria-pressed={draft.helpAlready.includes(h.id)}
+                onClick={() => setDraft((d) => ({ ...d, helpAlready: d.helpAlready.includes(h.id) ? d.helpAlready.filter((x) => x !== h.id) : [...d.helpAlready, h.id] }))}>
+                {h.label}
               </button>
             ))}
             <button className="tap" aria-pressed={draft.helpAlready.length === 0} onClick={() => setDraft((d) => ({ ...d, helpAlready: [] }))}>None of these</button>
