@@ -228,3 +228,22 @@ textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .help-row .ha { color: var(--accent-deep); font-weight: 700; font-size: 14.5px; white-space: nowrap; }
 .site-nav a.site-cta { color: var(--on-accent); }
 .hero-chips .tap { color: var(--ink); }
+
+/* Shell fix, the designer's call (2026-12-02): no green backdrop, the nav
+   pinned, and the chat owning its own scroll. App-shell pattern, per
+   Material's pinned app bar and the web.dev app-shell guidance: one named
+   scroll owner per region, the shell bounded by the dynamic viewport,
+   and the lock released on small screens. */
+body { background: var(--sheet); }
+.site { margin: 0 auto; border-radius: 0; box-shadow: none; padding-top: 0; }
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--sheet); padding-top: 24px; }
+.site:has(.chat-grid) { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.chat-grid { flex: 1; min-height: 0; height: auto; align-items: stretch; margin-top: 26px; }
+.rail { overflow-y: auto; }
+.thread { overflow-y: auto; min-height: 0; padding-right: 8px; }
+.composer { position: sticky; bottom: 0; }
+@media (max-width: 900px) {
+  .site:has(.chat-grid) { height: auto; overflow: visible; }
+  .thread { overflow: visible; }
+  .composer { position: static; }
+}

@@ -2,8 +2,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// The desktop shell from the Paper designs: green ground, wide sheet,
-// header nav. No footer anywhere: the designer removed it, everywhere.
+// The desktop shell: sheet-white ground (the designer removed the green
+// backdrop), a pinned header nav, no footer anywhere. On the chat page
+// the shell locks to the viewport and the thread owns the scroll.
 export function SiteShell({
   current,
   children,
