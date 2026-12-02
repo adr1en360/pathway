@@ -73,9 +73,10 @@ Rebuild it from the committed sources at any time:
 python src/seed.py          # deterministic: same input, same graph
 ```
 
-The same rules build the same graph every time, node for node. The file's bytes still change,
-because Relate names its internal data parts with a random suffix: reseeding shows up as a
-modification to `data/pathway.rl` even when nothing about the graph changed.
+The same rules build the same graph every time. Two seeds from the same sources give an identical set
+of nodes and relationships, with identical properties, checked by dumping both through the CLI and
+comparing. The file's bytes still change, because Relate lays the store out differently on each build,
+so reseeding shows up as a modification to `data/pathway.rl` even when nothing about the graph changed.
 
 ## Quickstart
 
