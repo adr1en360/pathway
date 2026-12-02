@@ -216,8 +216,18 @@ export async function loadRoute(f: Facts): Promise<{
     waitNote ? ` ${waitNote}` : ""
   } You prove this with your own papers either way.`;
 
-  const medicaidBody =
-    "We have not read the Indiana income table for health cover, so we will not guess. This is not a refusal.";
+  // Health cover was encoded from the Indiana Medicaid Policy Manual (Ch. 3000)
+  // after this mapping was first written, and the step was never updated off
+  // its placeholder: it claimed the table had not been read while the engine
+  // was already returning likely eligible. The step now reads the verdict
+  // like every other: the decisive test's reason when likely, the engine's
+  // own reason when open, an honest undetermined when it cannot settle.
+  const medicaidLikely = medicaid?.verdict === "likely eligible";
+  const medicaidBody = medicaidLikely
+    ? `${cap(incomeReason(medicaid) ?? medicaid?.verdict_reason ?? "")}.`
+    : medicaid?.verdict === "possibly eligible"
+      ? `${cap(medicaid?.verdict_reason ?? "")}. One more check settles it.`
+      : "Pathway cannot settle health cover for this household yet, and it will not guess. This is not a refusal.";
 
   const steps: RouteStep[] = [
     {
@@ -256,8 +266,8 @@ export async function loadRoute(f: Facts): Promise<{
     {
       id: "medicaid",
       title: medicaid?.name ?? "Health cover (Medicaid and CHIP)",
-      stamp: "One more check",
-      stampKind: "todo",
+      stamp: medicaidLikely ? "Do now" : "One more check",
+      stampKind: medicaidLikely ? "now" : "todo",
       body: medicaidBody,
       ...applyFor("medicaid"),
     },

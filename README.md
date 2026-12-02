@@ -132,7 +132,9 @@ npm install
 npm run dev                   # app on http://localhost:3000
 ```
 
-Then open the app and press **Use the demo family**. No key, no account, no model.
+Then open the app at `http://localhost:3000` and press **See the demo family's route** on the landing
+page. No key, no account, no model. The route and tracker screens are in the header; the intake itself
+is at `/ask` (the header's **Start your route**), where **Use the demo family** loads the same family.
 
 The engine finds `relate` in this order: `$RELATE_BIN`, then `relate` on your `PATH`, then a
 verified binary at `../tools/relate.exe`. Point `PATHWAY_ENGINE_URL` at a different engine if it is
@@ -179,7 +181,9 @@ file the rules live in, so the rule and the family's progress can be read side b
 
 ## Screenshots
 
-The four screens as of 1 December 2026, before the responsive shell change:
+These four are the **1 December 2026** screens, before the 2 December desktop redesign. The app now
+also has a landing page, `/ask`, `/programmes` with a page per programme, `/how-it-works` and `/help`:
+sixteen routes in all, all of them building and prerendering. Fresh captures are outstanding.
 
 [intake](docs/screenshots/1-intake.png) · [route](docs/screenshots/2-route.png) ·
 [tracker](docs/screenshots/3-tracker.png) · [checklist](docs/screenshots/4-checklist.png)

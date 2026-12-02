@@ -1,76 +1,100 @@
 "use client";
 import Link from "next/link";
-import { Shell } from "@/components/Shell";
+import { SiteShell, PageHead } from "@/components/SiteShell";
 import { usePathway } from "@/lib/store";
 
+// The route on the wide sheet: numbered step cards down a stitched path.
+// Every word on a card comes from the engine's route answer, including the
+// apply link and its label, which the graph's programme data carries.
 export default function RoutePage() {
   const { facts, ready, steps, engine, setStep } = usePathway();
 
-  if (!ready) return <Shell where="Your route"><p className="sub">Loading.</p></Shell>;
+  if (!ready) return <SiteShell current="route"><PageHead eyebrow="YOUR ROUTE" title="Your route, in order" /><p className="page-sub">Loading.</p></SiteShell>;
 
   if (!facts) return (
-    <Shell where="Your route">
-      <h1>No answers yet</h1>
-      <p className="sub">Answer the questions first, and your route is built from them.</p>
-      <Link href="/" style={{ textDecoration: "none" }}><button className="cta">Start the questions</button></Link>
-    </Shell>
+    <SiteShell current="route">
+      <PageHead eyebrow="YOUR ROUTE" title="No answers yet" sub="Answer the questions first, and your route is built from them." />
+      <div className="hero-ctas"><Link href="/ask" className="btn-primary">Start the questions</Link></div>
+    </SiteShell>
   );
 
   if (engine.loading) return (
-    <Shell where="Your route">
-      <h1>Building your route</h1>
-      <p className="sub">Reading the cited rules for your household. This takes a second.</p>
-    </Shell>
+    <SiteShell current="route">
+      <PageHead eyebrow="YOUR ROUTE" title="Building your route" sub="Reading the cited rules for your household. This takes a second." />
+    </SiteShell>
   );
 
   if (engine.error === "missing-income") return (
-    <Shell where="Your route">
-      <h1>One answer is missing</h1>
-      <p className="sub">Your route needs your income band. Most of the limits are checked against it, so the route cannot be built without it.</p>
-      <Link href="/" style={{ textDecoration: "none" }}><button className="cta">Answer the income question</button></Link>
-    </Shell>
+    <SiteShell current="route">
+      <PageHead eyebrow="YOUR ROUTE" title="One answer is missing" sub="Your route needs your income band. Most of the limits are checked against it, so the route cannot be built without it." />
+      <div className="hero-ctas"><Link href="/ask" className="btn-primary">Answer the income question</Link></div>
+    </SiteShell>
   );
 
   if (engine.error) return (
-    <Shell where="Your route">
-      <h1>Your route could not be built</h1>
-      <p className="sub">{engine.error}</p>
-      <p className="sub">Your answers are saved. Try again in a moment.</p>
-      <button className="cta" onClick={() => window.location.reload()}>Try again</button>
-      <Link href="/" style={{ textDecoration: "none" }}><button className="smallbtn">Back to the questions</button></Link>
-    </Shell>
+    <SiteShell current="route">
+      <PageHead eyebrow="YOUR ROUTE" title="Your route could not be built" sub={engine.error} />
+      <p className="page-sub">Your answers are saved. Try again in a moment.</p>
+      <div className="hero-ctas">
+        <button className="btn-primary" onClick={() => window.location.reload()}>Try again</button>
+        <Link href="/ask" className="btn-ghost">Back to the questions</Link>
+      </div>
+    </SiteShell>
   );
 
+  const whyNotes = steps.filter((s) => s.note);
+
   return (
-    <Shell where="Your route" tab="route">
-      <h1>Your route, in order</h1>
-      <p className="sub">
-        Every reason below comes from a cited rule. Where the rules do not settle a programme, the
-        step says so instead of guessing.
-      </p>
-      <div className="path">
-        {steps.map((s) => (
-          <div className={`pstep ${s.stampKind === "now" ? "now" : ""}`} key={s.id}>
-            <div className="node"></div>
-            <span className={`stamp ${s.stampKind}`}>{s.stamp}</span>
-            <div className="t">{s.title}</div>
-            <div className="d">{s.body}</div>
-            {s.note && <div className="note good">{s.note}</div>}
-            {s.applyUrl && (
-              <p className="apply">
-                <a href={s.applyUrl} target="_blank" rel="noreferrer">{s.applyLabel ?? "Open the official site"}</a>
-              </p>
-            )}
-            {s.applyNote && <p className="apply-note">{s.applyNote}</p>}
+    <SiteShell current="route">
+      <PageHead
+        eyebrow="YOUR ROUTE"
+        title="Your route, in order"
+        sub="Five programmes checked against your answers. The order is the point: step 1 is first because its approval does work for steps 2 and 3. Where a programme's rules do not settle your case, the step says so."
+      />
+      <div className="wpath" style={{ marginTop: 34 }}>
+        {steps.map((s, i) => (
+          <div className={`wstep ${s.stampKind === "now" ? "now" : ""}`} key={s.id}>
+            <div className="wnum">{i + 1}</div>
+            <div className="wcard">
+              <div className="whead">
+                <div className="t">{s.title}</div>
+                <span className={`stamp ${s.stampKind}`}>{s.stamp}</span>
+              </div>
+              <div className="d">{s.body}</div>
+              {s.note && <div className="note unlock">{s.note}</div>}
+              {s.applyUrl && (
+                <p className="apply">
+                  <a href={s.applyUrl} target="_blank" rel="noreferrer">{s.applyLabel ?? "Open the official site"} →</a>
+                </p>
+              )}
+              {s.applyNote && <p className="apply-note">{s.applyNote}</p>}
+            </div>
           </div>
         ))}
       </div>
-      <Link href="/tracker" style={{ textDecoration: "none" }}>
-        <button className="cta" onClick={() => setStep("snap", "doing")}>Start with food assistance</button>
-      </Link>
-      <Link href="/checklist" style={{ textDecoration: "none" }}>
-        <button className="smallbtn">Print my checklist</button>
-      </Link>
-    </Shell>
+
+      {whyNotes.length > 0 && (
+        <div className="amber-panel">
+          <div className="ap-title">Why this order</div>
+          {whyNotes.map((s) => (
+            <p className="ap-body" key={s.id}>{s.note}</p>
+          ))}
+          <p className="ap-body">
+            Health cover and childcare help unlock nothing for the others, so nothing is gained by
+            filing them first. If an office refuses something, tell Pathway. The route is re-planned
+            around the refusal, from the same rules.
+          </p>
+        </div>
+      )}
+
+      <p style={{ fontSize: 14.5, color: "var(--muted)", lineHeight: 1.55, maxWidth: 760 }}>
+        Pathway works out the order and the papers. The applications are filed by you, on the
+        official sites, and the decisions are made by the state.
+      </p>
+      <div className="hero-ctas">
+        <Link href="/tracker" className="btn-primary" onClick={() => setStep("snap", "doing")}>Start with food assistance</Link>
+        <Link href="/checklist" className="btn-ghost">See my checklist →</Link>
+      </div>
+    </SiteShell>
   );
 }
