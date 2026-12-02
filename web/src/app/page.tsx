@@ -1,9 +1,10 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { usePathway } from "@/lib/store";
 import type { Facts } from "@/lib/engine";
+import { cardList, firstMissing } from "@/lib/intake-cards";
 
 const NEEDS = [
   { id: "food", label: "Food" },
@@ -23,19 +24,25 @@ type Draft = Facts;
 const EMPTY: Draft = { needs: [], adults: null, childAges: [], city: null, incomeBand: null, works: null, hours: null, pregnant: null, helpAlready: [] };
 
 export default function Intake() {
-  const { setFacts, loadDemo, reset } = usePathway();
+  const { setFacts, loadDemo, reset, facts, ready } = usePathway();
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [step, setStep] = useState(0);
   const [children, setChildren] = useState(0);
+  const [seeded, setSeeded] = useState(false);
 
-  // The card order is fixed logic: the next missing fact, in this order.
-  const cards = useMemo(() => {
-    const list = ["needs", "household", "city", "income", "work"];
-    if (draft.works) list.push("hours");
-    list.push("pregnant", "help");
-    return list;
-  }, [draft.works]);
+  const cards = useMemo(() => cardList(draft.works), [draft.works]);
+
+  // Coming back for a missing answer: restore what she already told us and open on the first
+  // card she has not answered, so the route's button lands where its label says it does.
+  useEffect(() => {
+    if (!ready || seeded) return;
+    setSeeded(true);
+    if (!facts) return;
+    setDraft(facts);
+    setChildren(facts.childAges.length);
+    setStep(firstMissing(facts, cardList(facts.works)));
+  }, [ready, seeded, facts]);
 
   const current = cards[Math.min(step, cards.length - 1)];
   const done = step >= cards.length;
