@@ -14,6 +14,12 @@ Endpoints, all JSON:
     POST /step      {stepId, outcome, journeyId?}
     POST /blocker   {stepId, report, confirm, journeyId?}
 
+Two more, and these are not engine operations: they are the optional model layer in
+src/phrase.py, which decides nothing and has no say in any verdict. With no key configured
+they answer with an empty result and the app keeps its fixed text.
+    POST /understand {text}             her words to facts, or nothing
+    POST /phrase     {packet, kind?}    a computed packet to plain English, or nothing
+
 "facts" is the shape the intake screen collects:
     {needs, adults, childAges, city, incomeBand, works, hours, pregnant, helpAlready}
 """
@@ -52,6 +58,7 @@ os.environ["RELATE_BIN"] = _resolve_relate()
 
 import qualify          # noqa: E402
 import route as route_ops  # noqa: E402
+import phrase as phrase_layer  # noqa: E402
 
 PORT = int(os.environ.get("PATHWAY_ENGINE_PORT", "8787"))
 HOST = os.environ.get("PATHWAY_ENGINE_HOST", "127.0.0.1")
@@ -132,7 +139,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/health"):
             self._send(200, {"ok": True, "engine": "pathway",
                              "relate": os.environ.get("RELATE_BIN"),
-                             "bands": BAND_MONTHLY})
+                             "bands": BAND_MONTHLY,
+                             "model": phrase_layer.status()})
         else:
             self._send(404, {"error": "unknown path"})
 
@@ -219,6 +227,20 @@ class Handler(BaseHTTPRequestHandler):
                         step_id, report,
                         journey_id=body.get("journeyId") or "web-journey",
                         confirm=bool(body.get("confirm")), mcp=m))
+
+            elif self.path.startswith("/understand"):
+                # The optional model layer. No key means an empty set of facts, and the chat
+                # asks its fixed question instead.
+                facts = phrase_layer.read_words(body.get("text") or "")
+                self._send(200, {"facts": facts, "understood": bool(facts),
+                                 "model": phrase_layer.status()})
+
+            elif self.path.startswith("/phrase"):
+                # The packet is the engine's own output, handed back to us to be worded. It
+                # is never re-computed here, so nothing in this path touches the graph.
+                text, why = phrase_layer.phrase(body.get("packet"), body.get("kind") or "route")
+                self._send(200, {"text": text, "phrased": text is not None, "reason": why,
+                                 "model": phrase_layer.status()})
 
             else:
                 self._send(404, {"error": "unknown path"})

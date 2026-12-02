@@ -9,10 +9,10 @@ hands, and re-planning with a cited alternative when a step fails.
 Built for the **Relate by Neo4j Hackathon**. MIT.
 
 > **Status: built and connected.** The cited rules layer, the graph schema, the seeded store, all five
-> operations, and the web app that calls them. The engine is covered by `tests/test_frontier.py` and
-> the app's own client is verified against it; the screens are verified by type checking and by that
-> same client run, with a browser pass the one check still outstanding. This README says what exists
-> and what does not.
+> operations, and the web app that calls them. The engine is covered by `tests/test_frontier.py`,
+> the optional model layer by `tests/test_phrase.py`, and the app's own client is verified against the
+> live engine; the screens are verified by type checking and by that same client run, with a browser
+> pass the one check still outstanding. This README says what exists and what does not.
 
 ## API keys: none are required
 
@@ -22,12 +22,24 @@ from the qualification list, never chosen by a model.
 
 A model is an **optional** layer over exactly two things: reading a free-text opening, and reading a
 free-text blocker report ("they said I need proof of address"). With no key, both fall back to fixed
-choices and the user loses nothing structural.
+choices and the user loses nothing structural. The layer never decides anything: it words what the
+engine already worked out, and every number and identifier in its wording is checked against the packet
+it was handed before she sees it. When that check fails, the fixed text is shown instead.
 
-**Provider and model, for the optional layer only:** OpenAI `gpt-4o-mini`, keyed by `OPENAI_API_KEY`.
-`OPENAI_BASE_URL` can point at any OpenAI-compatible endpoint instead. That layer is **not built**, so
-this entry uses no paid service, no model and no key today. Naming it here is the disclosure the rules
-ask for, not a dependency: nothing in the current build reads `OPENAI_API_KEY`.
+**Provider and model, for the optional layer only:** OpenRouter (`https://openrouter.ai/api/v1`), an
+OpenAI-compatible endpoint, keyed by `OPENAI_API_KEY` and named by `OPENAI_MODEL`. `OPENAI_BASE_URL`
+can point at any OpenAI-compatible endpoint instead, and `OPENAI_MODEL` deliberately has no default, so
+the model that runs is always the model that is named.
+
+This layer is **off by default**. With no key set, `src/phrase.py` answers with nothing and the app
+uses its fixed text: the keyless path above is the whole product, and it is what the demo shows.
+
+**What leaves the machine, and when.** Nothing, until a key is set and a text field is actually used.
+When one is, the words she typed go to that endpoint, and so does the packet being reworded. Requests
+to OpenRouter ask for providers that do not collect her data and that keep nothing after answering
+(`data_collection: "deny"`, `zdr: true`); excluding Safety Retention endpoints as well is an account
+setting on the key, which a request cannot demand. Nothing else about her is sent anywhere, and no key
+is stored in this repository.
 
 ---
 
@@ -58,8 +70,12 @@ seed carries no `Journey` and no `Step`, and `tests/test_frontier.py` asserts th
 Rebuild it from the committed sources at any time:
 
 ```bash
-python src/seed.py          # deterministic: same input, same store
+python src/seed.py          # deterministic: same input, same graph
 ```
+
+The same rules build the same graph every time, node for node. The file's bytes still change,
+because Relate names its internal data parts with a random suffix: reseeding shows up as a
+modification to `data/pathway.rl` even when nothing about the graph changed.
 
 ## Quickstart
 
@@ -80,6 +96,16 @@ python tests/test_frontier.py
 It copies the store to a scratch file, walks a journey through four states, and asserts the
 frontier matches a recomputation from the same step states at every stage. It also asserts that
 `data/pathway.rl` still holds no journey, so the committed file stays a clean seed.
+
+Check the optional model layer with no key, no network and no model:
+
+```bash
+python tests/test_phrase.py
+```
+
+It asserts the layer's fact vocabulary, that an invented number or identifier is refused before she
+sees it, that an OpenRouter request asks for providers that collect nothing, and that everything
+falls back when nothing is configured.
 
 Prove the graph earns its keep. Ask who can satisfy one WIC test:
 
@@ -220,7 +246,9 @@ src/seed.py            deterministic builder, with a citation audit that fails t
 src/qualify.py         who likely qualifies, and why, with a rule id on every sentence
 src/route.py           the route, the document packet, the frontier, and blocker recovery
 src/server.py          the five operations over HTTP, for the app
+src/phrase.py          the optional model layer: her words to facts, a packet to plain English
 tests/test_frontier.py the route logic test, no framework needed
+tests/test_phrase.py   the model layer test: vocabulary, the fence, and the keyless fallback
 web/                   the app: Next.js, no API key, renders what the engine returns
 ```
 
