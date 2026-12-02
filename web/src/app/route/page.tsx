@@ -23,12 +23,21 @@ export default function RoutePage() {
     </Shell>
   );
 
+  if (engine.error === "missing-income") return (
+    <Shell where="Your route">
+      <h1>One answer is missing</h1>
+      <p className="sub">Your route needs your income band. Most of the limits are checked against it, so the route cannot be built without it.</p>
+      <Link href="/" style={{ textDecoration: "none" }}><button className="cta">Answer the income question</button></Link>
+    </Shell>
+  );
+
   if (engine.error) return (
     <Shell where="Your route">
-      <h1>The engine is not answering</h1>
+      <h1>Your route could not be built</h1>
       <p className="sub">{engine.error}</p>
-      <p className="sub">Start it with <code>python src/server.py</code>, then reload.</p>
-      <Link href="/" style={{ textDecoration: "none" }}><button className="cta">Back to the questions</button></Link>
+      <p className="sub">Your answers are saved. Try again in a moment.</p>
+      <button className="cta" onClick={() => window.location.reload()}>Try again</button>
+      <Link href="/" style={{ textDecoration: "none" }}><button className="smallbtn">Back to the questions</button></Link>
     </Shell>
   );
 

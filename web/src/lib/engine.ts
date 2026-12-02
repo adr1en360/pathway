@@ -136,7 +136,7 @@ export async function loadRoute(f: Facts): Promise<{
   const q = await post<{ programmes: EngineProgramme[] }>("/api/qualify", { facts: f });
   const r = await post<EngineRoute>("/api/route", { facts: f });
   if (r.error) throw new Error(r.error);
-  if (r.unknown_income) throw new Error("We need your income band before the route can be built.");
+  if (r.unknown_income) throw new Error("missing-income");
 
   const map: Record<string, EngineProgramme> = {};
   for (const p of q.programmes ?? []) map[p.programme] = p;

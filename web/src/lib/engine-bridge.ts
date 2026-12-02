@@ -19,7 +19,7 @@ export async function callEngine(path: string, body: unknown): Promise<Response>
     return Response.json(
       {
         error: "engine_unreachable",
-        detail: `No engine at ${ENGINE}. Start it with: python src/server.py`,
+        detail: `The part of Pathway that works out your route did not respond.`,
         cause: String(e),
       },
       { status: 502 },
