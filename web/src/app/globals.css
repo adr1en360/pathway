@@ -247,3 +247,22 @@ body { background: var(--sheet); }
   .thread { overflow: visible; }
   .composer { position: static; }
 }
+
+/* Compact pass for short viewports (the designer's laptop, ~768px high):
+   the design values were tuned on a tall monitor, so at laptop height the
+   heading block ate the chat's room and both columns grew scrollbars.
+   Under 920px high everything tightens; tall screens are untouched. */
+.thread, .rail { scrollbar-width: thin; }
+@media (max-height: 920px) {
+  .site-header { padding-top: 14px; padding-bottom: 12px; }
+  .eyebrow { margin-top: 20px; }
+  .page-title { font-size: 30px; margin-top: 8px; }
+  .page-sub { font-size: 15px; margin-top: 8px; }
+  .chat-grid { margin-top: 16px; gap: 24px; }
+  .rnode { padding-bottom: 12px; }
+  .rnode .rt { font-size: 13.5px; }
+  .rnode .rs { font-size: 12px; }
+  .demo-card { padding: 12px 14px; }
+  .bubble { padding: 11px 15px; font-size: 15px; margin-bottom: 10px; }
+  .embed { margin-bottom: 10px; }
+}
