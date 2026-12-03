@@ -1,7 +1,9 @@
 // Server-side bridge to the Python engine. The browser never talks to it directly,
 // so there is no CORS and the engine address stays on the server.
 //
-// Nothing here uses a model and nothing here needs an API key.
+// The bridge itself is a dumb proxy. One engine endpoint (/understand) uses the
+// engine's optional model layer when a key is configured on the engine; with no
+// key it answers with no facts and the caller's fixed behaviour takes over.
 
 const ENGINE = process.env.PATHWAY_ENGINE_URL ?? "http://127.0.0.1:8787";
 

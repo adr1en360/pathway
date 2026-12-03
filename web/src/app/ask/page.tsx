@@ -10,8 +10,10 @@ import { cardList, firstMissing, HELP_CHOICES } from "@/lib/intake-cards";
 // melding out of it, and her progress as a path down the side. The logic is
 // the card flow that already shipped (same draft state, same resume on the
 // first missing answer); only the presentation changed. Typed answers are
-// shown as her bubbles; until the model layer lands, the card is how an
-// answer is recorded, and the composer says so plainly.
+// shown as her bubbles and are sent first to the engine's /understand, whose
+// optional model layer reads them into the same facts the cards produce.
+// With no key configured the engine returns no facts, and the chat falls
+// back to its keyword match on the needs card, then to the cards themselves.
 
 const NEEDS = [
   { id: "food", label: "Food" },
@@ -71,10 +73,63 @@ export default function Intake() {
     router.push("/route");
   }
 
-  function sendTyped() {
+  // What the model layer made of her words, said back in one breath. Every
+  // phrase names something it actually recorded; nothing is paraphrased.
+  function summarise(f: Partial<Facts>): string {
+    const parts: string[] = [];
+    if (f.needs?.length) parts.push(`Added ${f.needs.map((n) => NEEDS.find((x) => x.id === n)?.label.toLowerCase() ?? n).join(" and ")}`);
+    if (f.adults != null || f.childAges?.length) parts.push("Noted who lives with you");
+    if (f.city) parts.push(`Noted ${f.city}`);
+    if (f.incomeBand) parts.push("Noted your income");
+    if (f.works != null || f.hours != null) parts.push("Noted your work");
+    if (f.pregnant != null) parts.push("Noted your answer on pregnancy");
+    if (f.helpAlready?.length) parts.push("Noted the help you already get");
+    return parts.join(". ") + ".";
+  }
+
+  async function sendTyped() {
     const text = composer.trim();
     if (!text) return;
     setComposer("");
+    const slot = typed.length;
+    setTyped((x) => [...x, { text }]);
+    const answer = (reply: string) =>
+      setTyped((x) => x.map((m, i) => (i === slot ? { ...m, reply } : m)));
+
+    // First, the model layer: her words read into facts by the engine. No
+    // key, no network or nothing understood all land in the same place: the
+    // fallback below, which is the behaviour this chat shipped with.
+    try {
+      const r = await fetch("/api/understand", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      const data = await r.json().catch(() => null);
+      if (data?.understood && data.facts) {
+        const f = data.facts as Partial<Facts>;
+        const merged: Draft = {
+          ...draft,
+          needs: f.needs ? Array.from(new Set([...draft.needs, ...f.needs])) : draft.needs,
+          helpAlready: f.helpAlready ? Array.from(new Set([...draft.helpAlready, ...f.helpAlready])) : draft.helpAlready,
+          adults: f.adults ?? draft.adults,
+          childAges: f.childAges ?? draft.childAges,
+          city: f.city ?? draft.city,
+          incomeBand: f.incomeBand ?? draft.incomeBand,
+          works: f.works ?? draft.works,
+          hours: f.hours ?? draft.hours,
+          pregnant: f.pregnant ?? draft.pregnant,
+        };
+        setDraft(merged);
+        if (f.childAges) setChildren(f.childAges.length);
+        setStep((s) => Math.max(s, firstMissing(merged, cardList(merged.works))));
+        answer(summarise(f));
+        return;
+      }
+    } catch {
+      // The engine did not answer. The fallback is the product, not an error.
+    }
+
     let reply: string | undefined;
     if (current === "needs" && !done) {
       const t = text.toLowerCase();
@@ -88,8 +143,7 @@ export default function Intake() {
         reply = `Added ${match.label.toLowerCase()}. Tap anything else that fits, or continue.`;
       }
     }
-    if (!reply) reply = "Noted. The card is how I record it, so pick the closest answer there and I will get it exactly right.";
-    setTyped((x) => [...x, { text, reply }]);
+    answer(reply ?? "Noted. The card is how I record it, so pick the closest answer there and I will get it exactly right.");
   }
 
   const answered: { q: string; v: string }[] = [];
@@ -138,6 +192,7 @@ export default function Intake() {
           </div>
         </aside>
 
+        <div className="chat-main">
         <div className="thread">
           <div className="bubble">
             Hello. I work out what your family qualifies for, and the order to apply in, so one
@@ -301,6 +356,8 @@ export default function Intake() {
               <div className="embed"><button className="cta" onClick={next}>Continue</button></div>
             )
           )}
+
+        </div>
 
           {!done && (
             <form className="composer" onSubmit={(e) => { e.preventDefault(); sendTyped(); }}>

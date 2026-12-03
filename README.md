@@ -20,11 +20,17 @@ Intake, qualification, the route, the tracker and blocker recovery all run with
 **no API key of any kind**. Intake is card-driven and its order is deterministic: the next missing fact
 from the qualification list, never chosen by a model.
 
-A model is an **optional** layer over exactly two things: reading a free-text opening, and reading a
-free-text blocker report ("they said I need proof of address"). With no key, both fall back to fixed
-choices and the user loses nothing structural. The layer never decides anything: it words what the
-engine already worked out, and every number and identifier in its wording is checked against the packet
-it was handed before she sees it. When that check fails, the fixed text is shown instead.
+A model is an **optional** layer, and it decides nothing. Two jobs were built for it in `src/phrase.py`:
+reading her typed words into the same facts the cards collect, and wording a packet the engine already
+computed. **Only the first is wired to a screen.** The chat at `/ask` sends what she types to
+`/api/understand`, and the facts that come back fill the same draft the cards fill; anything the model
+says that falls outside the fact vocabulary is dropped rather than stored. The wording job is built and
+tested at `POST /phrase`, but no screen calls it yet. Blocker reports never go near a model: they go to
+the graph's own full-text index, which is why a report matching nothing is answered honestly instead of
+being guessed at.
+
+Where the model does write words, every number and identifier in them is checked against the packet it
+was handed before she sees them. When that check fails, or there is no key, the fixed text is used.
 
 **Provider and model, for the optional layer only:** OpenRouter (`https://openrouter.ai/api/v1`), an
 OpenAI-compatible endpoint, keyed by `OPENAI_API_KEY` and named by `OPENAI_MODEL`. `OPENAI_BASE_URL`
