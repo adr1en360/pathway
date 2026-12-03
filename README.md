@@ -37,6 +37,12 @@ OpenAI-compatible endpoint, keyed by `OPENAI_API_KEY` and named by `OPENAI_MODEL
 can point at any OpenAI-compatible endpoint instead, and `OPENAI_MODEL` deliberately has no default, so
 the model that runs is always the model that is named.
 
+**Turning it on.** Copy `.env.example` to `.env` in this folder and fill in `OPENAI_MODEL` and
+`OPENAI_API_KEY`. The engine reads that file when it starts, so the three variables do not have to be
+exported, and a variable already set in the shell wins over the file. `.env` is gitignored and must never
+be committed; `.env.example` carries no values. `GET /health` reports whether a model is configured, and
+never the key.
+
 This layer is **off by default**. With no key set, `src/phrase.py` answers with nothing and the app
 uses its fixed text: the keyless path above is the whole product, and it is what the demo shows.
 

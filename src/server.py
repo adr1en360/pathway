@@ -38,6 +38,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # though the HTTP server is threaded.
 ENGINE_LOCK = threading.Lock()
 
+DOTENV = Path(__file__).resolve().parent.parent / ".env"
+
+
+def load_env_file(path=None):
+    """Read KEY=VALUE lines from .env, so the file the README documents does something.
+
+    Ten lines rather than a dependency. A variable already set in the environment wins, so
+    exporting it in the shell always beats the file, and a value may be quoted. Called from
+    main() and not at import, so importing this module never changes the environment out
+    from under a test.
+
+    Read as utf-8-sig because Windows editors write a byte order mark, and a BOM would
+    otherwise ride along on the first key and make that one variable vanish silently. Caught
+    by testing with a file written by this machine rather than by hand.
+    """
+    path = Path(path) if path else DOTENV
+    if not path.exists():
+        return []
+    loaded = []
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+            loaded.append(key)
+    return loaded
+
+
 # relate_mcp reads RELATE_BIN at import time, so resolve the binary before importing
 # anything that talks to the store. Order matters here.
 def _resolve_relate():
@@ -247,8 +278,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    # .env first, so RELATE_BIN and the model's three variables can come from the file the
+    # README documents. Shell exports still win.
+    load_env_file()
+    os.environ["RELATE_BIN"] = _resolve_relate()
     srv = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"pathway engine on http://{HOST}:{PORT}  (relate={os.environ.get('RELATE_BIN', 'relate')})",
+          flush=True)
+    print(f"model layer: {'configured with ' + phrase_layer.model_name() if phrase_layer.configured() else 'not configured, fixed text only'}",
           flush=True)
     try:
         srv.serve_forever()

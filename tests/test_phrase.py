@@ -16,6 +16,7 @@ Run it with no arguments and no framework:
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,6 +111,43 @@ print("\n5. the ids the layer may write are the ids the engine accepts")
 # so the answer was dropped without a word. This is that bug, checked from this side.
 check("same five ids as server.py", phrase.HELP_IDS == set(server.PROGRAMME_IDS),
       f"{sorted(phrase.HELP_IDS)} vs {sorted(server.PROGRAMME_IDS)}")
+
+print("\n6. the .env file the README documents is read, and never overrides the shell")
+# Ten lines of parsing rather than a dependency, so it is checked here rather than trusted.
+sample = Path(tempfile.mkdtemp()) / ".env"
+sample.write_text(
+    "# a comment\n"
+    "\n"
+    "OPENAI_MODEL=from-the-file\n"
+    'OPENAI_BASE_URL="https://example.test/v1"\n'
+    "MALFORMED LINE\n",
+    encoding="utf-8",
+)
+for name in ("OPENAI_MODEL", "OPENAI_BASE_URL"):
+    os.environ.pop(name, None)
+loaded = server.load_env_file(sample)
+check("the file is read", "OPENAI_MODEL" in loaded and "OPENAI_BASE_URL" in loaded, str(loaded))
+check("a bare value is taken", os.environ.get("OPENAI_MODEL") == "from-the-file")
+check("quotes are stripped", os.environ.get("OPENAI_BASE_URL") == "https://example.test/v1")
+check("comments, blanks and malformed lines are skipped", len(loaded) == 2, str(loaded))
+os.environ["OPENAI_MODEL"] = "from-the-shell"
+os.environ.pop("OPENAI_BASE_URL", None)  # so the file still has something to give
+check("the shell wins over the file", server.load_env_file(sample) == ["OPENAI_BASE_URL"]
+      and os.environ.get("OPENAI_MODEL") == "from-the-shell")
+check("a missing file is not an error", server.load_env_file(Path("no-such-file.env")) == [])
+
+# Windows editors write a byte order mark. Without utf-8-sig the BOM rides along on the
+# first key and that one variable disappears with no error at all.
+bom = Path(tempfile.mkdtemp()) / ".env"
+bom.write_bytes("\ufeffOPENAI_MODEL=after-a-bom\nOPENAI_API_KEY=also-here\n".encode("utf-8"))
+for name in ("OPENAI_MODEL", "OPENAI_API_KEY"):
+    os.environ.pop(name, None)
+server.load_env_file(bom)
+check("a file saved with a BOM still gives up its first key",
+      os.environ.get("OPENAI_MODEL") == "after-a-bom", repr(os.environ.get("OPENAI_MODEL")))
+check("and its second key too", os.environ.get("OPENAI_API_KEY") == "also-here")
+for name in ("OPENAI_MODEL", "OPENAI_BASE_URL", "OPENAI_API_KEY"):
+    os.environ.pop(name, None)
 
 if failures:
     print(f"\n{len(failures)} check(s) failed: {failures}")
