@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteShell, PageHead } from "@/components/SiteShell";
 import { usePathway } from "@/lib/store";
-import type { DocItem } from "@/lib/engine";
+import { phraseChecklist, type DocItem } from "@/lib/engine";
 
 // The checklist from the Paper design: her document packet, grouped the
 // way the graph computes it. The documents themselves come from the
@@ -21,6 +21,29 @@ const GROUP_LABELS = ["THE PAPERS THAT COVER MOST OF THE ROUTE", "FOR THE CHILDR
 export default function ChecklistPage() {
   const { facts, ready, docs, engine } = usePathway();
   const [ticked, setTicked] = useState<Record<string, boolean>>({});
+  const [wording, setWording] = useState<string | null>(null);
+
+  // The optional model layer, if the engine has a key: the same list, said in plain English.
+  // The packet handed over is the engine's own document set, so the wording can only rephrase
+  // what the graph already worked out. With no key, or if the wording trips the fence, this
+  // stays null and the page is exactly as it was.
+  useEffect(() => {
+    let live = true;
+    if (!facts || docs.length === 0) {
+      setWording(null);
+      return;
+    }
+    phraseChecklist({
+      documents: docs.map((d) => ({ name: d.name, detail: d.detail })),
+      household: {
+        size: (facts.adults ?? 0) + facts.childAges.length,
+        incomeBand: facts.incomeBand,
+      },
+    })
+      .then((t) => { if (live) setWording(t); })
+      .catch(() => { if (live) setWording(null); });
+    return () => { live = false; };
+  }, [facts, docs]);
 
   if (!ready) return <SiteShell><PageHead eyebrow="YOUR CHECKLIST" title="Everything you need, gathered once." /><p className="page-sub">Loading.</p></SiteShell>;
 
@@ -47,6 +70,14 @@ export default function ChecklistPage() {
         title="Everything you need, gathered once."
         sub="This list is worked out from your route, not copied from a leaflet. Five programmes ask for overlapping papers, so Pathway asks for each paper once and uses it everywhere it counts."
       />
+
+      {/* The model's own wording, when the engine has a key. It says the same list; every
+          number and identifier in it is checked against the packet before it is shown.
+          pre-line keeps the model's own line breaks, so a numbered list stays a list. */}
+      {wording && (
+        <p className="page-sub" style={{ marginTop: 18, whiteSpace: "pre-line" }}>{wording}</p>
+      )}
+
       <div style={{ marginTop: 30 }}>
         {groups.map((g, gi) => g.length === 0 ? null : (
           <div key={gi}>

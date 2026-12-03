@@ -7,7 +7,7 @@ import { usePathway } from "@/lib/store";
 // Every word on a card comes from the engine's route answer, including the
 // apply link and its label, which the graph's programme data carries.
 export default function RoutePage() {
-  const { facts, ready, steps, engine, setStep } = usePathway();
+  const { facts, ready, steps, notices, engine, setStep } = usePathway();
 
   if (!ready) return <SiteShell current="route"><PageHead eyebrow="YOUR ROUTE" title="Your route, in order" /><p className="page-sub">Loading.</p></SiteShell>;
 
@@ -51,6 +51,21 @@ export default function RoutePage() {
         title="Your route, in order"
         sub="Five programmes checked against your answers. The order is the point: step 1 is first because its approval does work for steps 2 and 3. Where a programme's rules do not settle your case, the step says so."
       />
+      {/* Her own answers can disagree. The engine says so and cites the rule that covers it,
+          rather than picking one answer and quietly dropping the other. */}
+      {notices.map((n) => (
+        <div className="amber-panel" key={n.programme} style={{ marginTop: 28 }}>
+          <div className="ap-title">Two of your answers disagree</div>
+          <p className="ap-body">{n.message}</p>
+          {n.reference && (
+            <p className="fineprint" style={{ marginTop: 8 }}>
+              Cited: {n.reference}
+              {n.sourceUrl && <> · <a href={n.sourceUrl} target="_blank" rel="noreferrer">read the rule</a></>}
+            </p>
+          )}
+        </div>
+      ))}
+
       <div className="wpath" style={{ marginTop: 34 }}>
         {steps.map((s, i) => (
           <div className={`wstep ${s.stampKind === "now" ? "now" : ""}`} key={s.id}>

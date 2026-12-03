@@ -19,6 +19,15 @@
       "rule_text": "Direct certification means a child is eligible for free meals based on documentation that the child is in a household receiving SNAP. Categorical eligibility covers SNAP, FDPIR and TANF households. Direct certification is performed by the state or local education agency.",
       "provenance": "full"
     },
+    "cfr273_12": {
+      "source_url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-E/section-273.12",
+      "reference": "7 CFR 273.12(a)(2), Reporting requirements",
+      "retrieved_date": "2026-12-03",
+      "valid_from": "unknown",
+      "valid_to": "open",
+      "rule_text": "Certified households must report changes within 10 days of the date the change becomes known to the household, or at the State agency's option, the household must report changes within 10 days of the end of the month in which the change occurred. For households subject to simplified reporting, the household must report changes no later than 10 days from the end of the calendar month in which the change occurred.",
+      "provenance": "full"
+    },
     "usda_medicaid_demo": {
       "source_url": "https://www.fns.usda.gov/cn/direct-certification-medicaid-demonstration-project",
       "reference": "USDA FNS Direct Certification with Medicaid demonstration, SY2017-18 cohort",
@@ -172,7 +181,7 @@
         "SNAP_RESIDENCY",
         "SNAP_CITIZENSHIP"
       ],
-      "apply_url": "https://fssabenefits.in.gov",
+      "apply_url": "https://fssabenefits.in.gov/bp/#/",
       "apply_label": "Apply on the official site"
     },
     {
@@ -200,7 +209,7 @@
         "MEDICAID_RESIDENCY",
         "MEDICAID_CATEGORY"
       ],
-      "apply_url": "https://fssabenefits.in.gov",
+      "apply_url": "https://fssabenefits.in.gov/bp/#/",
       "apply_label": "Apply on the official site"
     },
     {

@@ -90,6 +90,33 @@ def build_route(hh, journey_id=JOURNEY, mcp=None):
             "r.source_key AS source_key, r.source_url AS source_url, r.rule_text AS rule_text, "
             "r.reference AS reference, r.retrieved_date AS retrieved_date")
 
+        # She can tell us she already gets a programme and give a band that rules it out, in the
+        # same breath. Both cannot be current, and the rules do not settle that by themselves:
+        # they say a change like this has to be reported. So the answer is not a step to apply
+        # and not silence, it is the disagreement said out loud, with the reporting rule cited.
+        reporting = mcp.one(
+            "MATCH (s:Source {id: $id}) RETURN s.source_url AS source_url, "
+            "s.rule_text AS rule_text, s.reference AS reference, "
+            "s.retrieved_date AS retrieved_date", {"id": "cfr273_12"}) or {}
+        notices = []
+        for p in elig["programmes"]:
+            if p["programme"] in (hh.get("receives") or []) and p["verdict"] == "not eligible":
+                failed = next((t for t in p["tests"] if t["status"] == "failed"), None)
+                remains = failed["reason"] if failed else "a required test fails"
+                notices.append({
+                    "programme": p["programme"],
+                    "name": p["name"],
+                    "message": (
+                        f"You told us you already get {p['name']}, and on the income you gave "
+                        f"{remains}. Both cannot be current. An income change has to be reported "
+                        "to the state, and the FSSA Benefits Portal has a Report changes page for "
+                        "exactly that. The rule behind it is cited with this notice."),
+                    "source_url": reporting.get("source_url"),
+                    "rule_text": reporting.get("rule_text"),
+                    "reference": reporting.get("reference"),
+                    "retrieved_date": reporting.get("retrieved_date"),
+                })
+
     finally:
         if own:
             mcp.close()
@@ -249,6 +276,7 @@ def build_route(hh, journey_id=JOURNEY, mcp=None):
     return {"journey": journey_id,
             "household": hh["id"],
             "objective": "fewest distinct documents, then fewest submission channels",
+            "notices": notices,
             "steps": sorted(steps, key=lambda s: (layers.get(s["id"], 0), s["id"])),
             "layers": layers,
             "dependencies": [{"step": a, "depends_on": b} for a, b in deps],

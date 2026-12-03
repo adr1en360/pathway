@@ -199,6 +199,25 @@ check("and it is resolved to the document she means, through the full-text index
 check("and the step it resolved to is a real step, not her invalid id",
       bool(odd and odd.get("step") != "not-a-step"), json.dumps(odd)[:120] if odd else "")
 
+print("\n7. when her own answers disagree, the engine says so and cites the rule for it")
+disagree, err = post("/route", {"facts": household(4, [2, 4, 7], "over-3500", receives=["snap"]),
+                                "journeyId": "e2e-notice"})
+notice = ((disagree or {}).get("notices") or [{}])[0]
+check("a household that says it gets SNAP but is over the limit raises a notice",
+      err is None and len((disagree or {}).get("notices") or []) == 1,
+      json.dumps((disagree or {}).get("notices"))[:140])
+check("the notice names the programme it is about", notice.get("programme") == "SNAP",
+      str(notice.get("programme")))
+check("and carries the reporting rule's citation, not an empty shell",
+      bool(notice.get("source_url")) and bool(notice.get("rule_text"))
+      and bool(notice.get("retrieved_date")), json.dumps(notice)[:160])
+check("and it says the change has to be reported",
+      "report" in (notice.get("message") or "").lower(), (notice.get("message") or "")[:100])
+agree, _ = post("/route", {"facts": household(4, [2, 4, 7], "1500-2500", receives=["snap"]),
+                           "journeyId": "e2e-notice-none"})
+check("no notice when her answers agree", not ((agree or {}).get("notices") or []),
+      json.dumps((agree or {}).get("notices"))[:120])
+
 if failures:
     print(f"\n{len(failures)} check(s) failed:")
     for f in failures:

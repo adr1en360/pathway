@@ -45,7 +45,9 @@ be committed; `.env.example` carries no values. `GET /health` reports whether a 
 never the key.
 
 This layer is **off by default**. With no key set, `src/phrase.py` answers with nothing and the app
-uses its fixed text: the keyless path above is the whole product, and it is what the demo shows.
+uses its fixed text: the keyless path above is the whole product, and it runs with nothing
+configured. The demo shows both, because the rules ask that a feature needing a key be shown
+working: the whole journey keyless, and one typed answer read aloud with a key set.
 
 **What leaves the machine, and when.** Nothing, until a key is set and a text field is actually used.
 When one is, the words she typed go to that endpoint, and so does the packet being reworded. Requests
@@ -153,6 +155,12 @@ npm install
 npm run dev                   # app on http://localhost:3000
 ```
 
+For a production serve of the built app, `npm run build` then `npx next start`. Next warns that
+`next start` does not work with `output: standalone`, which this app sets so it can also be
+self-hosted, but it serves the styling correctly. Serving `.next/standalone/server.js` directly
+needs `web/public` and `web/.next/static` copied into `.next/standalone` first: without that the
+pages arrive unstyled and the stylesheet 404s.
+
 Then open the app at `http://localhost:3000` and press **See the demo family's route** on the landing
 page. No key, no account, no model. The route and tracker screens are in the header; the intake itself
 is at `/ask` (the header's **Start your route**), where **Use the demo family** loads the same family.
@@ -202,12 +210,19 @@ file the rules live in, so the rule and the family's progress can be read side b
 
 ## Screenshots
 
-These four are the **1 December 2026** screens, before the 2 December desktop redesign. The app now
-also has a landing page, `/ask`, `/programmes` with a page per programme, `/how-it-works` and `/help`:
-sixteen routes in all, all of them building and prerendering. Fresh captures are outstanding.
+Ten screens as of **3 December 2026**, captured from the built app at 1440x900 with the demo family
+loaded through the app's own button, so what is in them is engine output:
 
-[intake](docs/screenshots/1-intake.png) · [route](docs/screenshots/2-route.png) ·
-[tracker](docs/screenshots/3-tracker.png) · [checklist](docs/screenshots/4-checklist.png)
+[home](docs/screenshots/1-home.png) · [the questions](docs/screenshots/2-ask.png) ·
+[your route](docs/screenshots/3-route.png) · [the tracker](docs/screenshots/4-tracker.png) ·
+[the checklist](docs/screenshots/5-checklist.png) · [programmes](docs/screenshots/6-programmes.png) ·
+[one programme](docs/screenshots/7-programme-medicaid.png) ·
+[how it works](docs/screenshots/8-how-it-works.png) · [help](docs/screenshots/9-help.png) ·
+[the chat at laptop size](docs/screenshots/10-ask-laptop-924x607.png)
+
+The last one is the size the layout was corrected for. Measured in a real browser: at 924x607 the chat
+fits with no page scroll and the thread scrolls inside it, the composer sits 6px below the thread rather
+than over it with nothing drawn across it, and at 800x600 the lock releases and the page scrolls.
 
 ## What is cited, and how
 
@@ -261,7 +276,7 @@ data/demo-facts.json   the demo family's answers, for building a journey from th
 data/provenance.md     generated report: every edge and its source
 data/data-check/       the gate 0.3 data check: Feed America CSVs under CC BY 4.0, and its findings
 docs/schema.md         the graph model, the provenance rule, the route objective, the data limits
-docs/screenshots/      the four screens
+docs/screenshots/      the ten screens, captured 3 December 2026
 src/seed.py            deterministic builder, with a citation audit that fails the build
 src/qualify.py         who likely qualifies, and why, with a rule id on every sentence
 src/route.py           the route, the document packet, the frontier, and blocker recovery
@@ -272,6 +287,37 @@ tests/test_phrase.py   the model layer test: vocabulary, the fence, and the keyl
 tests/test_end_to_end.py  the whole path over HTTP, and every figure against the cited layer
 web/                   the app: Next.js, no API key, renders what the engine returns
 ```
+
+## What this uses
+
+The rules ask for a statement of which Product capabilities, third-party tools and AI tools a
+project uses. This is that statement.
+
+**Relate capabilities.** The engine reaches the graph only through Relate's MCP server and its
+three tools, `get_schema`, `read_cypher` and `write_cypher`. Used: the embedded single-file store,
+Cypher reads and writes, and the full-text index (`docSearch`) that matches a plain description of
+a blocked document to the document she means. Not used: Relate's vector or embedding features, its
+HTTP server, replication, and the standalone CLI at run time (the CLI appears only in the
+judge-visible traversals under "See the graph do the work" above).
+
+**Third-party tools and data.** Next.js 16, React 19 and TypeScript (MIT) for the app; Relate
+itself is Apache-2.0. The food layer is the Feed America HSDS feed at `feedam.org`, EIN
+92-1761881, used under **CC BY 4.0**, with three CSVs in `data/data-check/` carrying that
+attribution. The Indiana 211 extract that carried no licence is **not redistributed**. Every rule
+edge is cited to an official Indiana or federal source with its quoted text and read date, and
+`data/provenance.md` is generated from the store. Fonts are the system UI stack, so nothing is
+fetched from a font service at run time.
+
+**AI tools used to build this.** The code, the cited rules layer, the tests and this README were
+written with **DeepSeek** through the DeepSeek Harness agent. **Keenable** was used to read the
+official Indiana and federal pages the rules quote. **Anthropic Claude** was used for design
+review against Apple's Human Interface Guidelines and for the screen designs, in a separate
+session. **None of those three runs at run time.**
+
+**The one model call at run time, and it is optional.** `src/phrase.py`, described under "API
+keys" above: off unless a key is configured, reading her typed words into facts and wording a
+packet the engine computed. Blocker reports never go to a model; they are matched against the
+graph's own full-text index.
 
 ## Licence
 

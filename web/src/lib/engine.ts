@@ -53,7 +53,28 @@ export type RouteStep = {
   applyNote?: string;
 };
 
+// The optional model layer, wording a packet the engine already computed. Null means either
+// there is no key configured, or the wording tripped the fence, and the caller keeps its own
+// fixed text. Nothing here decides anything.
+export async function phraseChecklist(packet: unknown): Promise<string | null> {
+  const r = await post<{ text: string | null; phrased: boolean }>("/api/phrase", {
+    packet,
+    kind: "checklist",
+  });
+  return r.phrased ? r.text : null;
+}
+
 export type DocItem = { name: string; detail: string };
+
+// When her own answers disagree, the engine says so instead of picking one. It carries the
+// citation it is resting on, so the screen prints a rule and not an opinion.
+export type RouteNotice = {
+  programme: string;
+  name: string;
+  message: string;
+  reference?: string;
+  sourceUrl?: string;
+};
 export type BlockerResult = { matched: boolean; text: string; needsConfirm?: boolean };
 
 // ---- engine wire types (only what we read) -------------------------------------
@@ -82,6 +103,15 @@ type EngineRoute = {
   ordering: { after: string; before: string; class: string; why: string; rule: { id: string } }[];
   programme_notes?: Record<string, { note: string; source: string }>;
   programme_apply?: Record<string, { url: string | null; label: string | null; note: string | null }>;
+  notices?: {
+    programme: string;
+    name: string;
+    message: string;
+    source_url: string | null;
+    rule_text: string | null;
+    reference: string | null;
+    retrieved_date: string | null;
+  }[];
   error?: string;
   unknown_income?: boolean;
 };
@@ -138,6 +168,7 @@ export async function loadRoute(f: Facts): Promise<{
   steps: RouteStep[];
   docs: DocItem[];
   engineSteps: string[];
+  notices: RouteNotice[];
 }> {
   // Sequential, not parallel: each engine call opens the store, and Relate takes one
   // writer at a time. Two at once collide.
@@ -290,6 +321,13 @@ export async function loadRoute(f: Facts): Promise<{
     steps: steps.filter((s) => !ruledOut.has(s.id)),
     docs: docsFrom(r),
     engineSteps: r.steps.map((s) => s.id),
+    notices: (r.notices ?? []).map((n) => ({
+      programme: n.programme,
+      name: n.name,
+      message: n.message,
+      reference: n.reference ?? undefined,
+      sourceUrl: n.source_url ?? undefined,
+    })),
   };
 }
 

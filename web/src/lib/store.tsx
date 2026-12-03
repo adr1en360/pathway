@@ -7,6 +7,7 @@ import {
   type DocItem,
   type Facts,
   type ProgrammeResult,
+  type RouteNotice,
   type RouteStep,
 } from "./engine";
 
@@ -30,6 +31,7 @@ type Store = {
   steps: RouteStep[];
   docs: DocItem[];
   verdicts: ProgrammeResult[];
+  notices: RouteNotice[];
   engine: EngineState;
   askBlocker: (programmeId: string, report: string) => Promise<{ matched: boolean; question: string }>;
   confirmBlocker: (programmeId: string, report: string) => Promise<string>;
@@ -47,6 +49,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [steps, setSteps] = useState<RouteStep[]>([]);
   const [docs, setDocs] = useState<DocItem[]>([]);
   const [verdicts, setVerdicts] = useState<ProgrammeResult[]>([]);
+  const [notices, setNotices] = useState<RouteNotice[]>([]);
   const [engineSteps, setEngineSteps] = useState<string[]>([]);
   const [engine, setEngine] = useState<EngineState>({ loading: false, error: null });
 
@@ -75,6 +78,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setSteps([]);
       setDocs([]);
       setVerdicts([]);
+      setNotices([]);
       setEngineSteps([]);
       return;
     }
@@ -86,6 +90,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setSteps(r.steps);
         setDocs(r.docs);
         setVerdicts(r.verdicts);
+        setNotices(r.notices);
         setEngineSteps(r.engineSteps);
         setEngine({ loading: false, error: null });
       })
@@ -108,6 +113,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     steps,
     docs,
     verdicts,
+    notices,
     engine,
     setFacts: (f) => setFactsState(f),
     setStep: (id, s) => setJourney((j) => ({ ...j, [id]: s })),

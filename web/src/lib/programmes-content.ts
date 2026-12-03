@@ -42,7 +42,7 @@ export const PROGRAMMES: ProgrammeContent[] = [
     documents: "Photo ID · proof of where you live · proof of income",
     apply: {
       where: "Online on the state's portal, by phone on 1-800-403-0864, or at a local Division of Family Resources office.",
-      url: "https://fssabenefits.in.gov",
+      url: "https://fssabenefits.in.gov/bp/#/",
       label: "Apply on the official site · FSSA Benefits Portal",
     },
     honest:
@@ -96,7 +96,7 @@ export const PROGRAMMES: ProgrammeContent[] = [
     documents: "Photo ID · proof of where you live · proof of income",
     apply: {
       where: "Online on the state's portal, the same one that takes the food assistance application.",
-      url: "https://fssabenefits.in.gov",
+      url: "https://fssabenefits.in.gov/bp/#/",
       label: "Apply on the official site · FSSA Benefits Portal",
     },
     honest:

@@ -42,6 +42,22 @@ HELP_IDS = {"snap", "wic", "medicaid", "ccdf", "school"}
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _IDENT = re.compile(r"\b[A-Z][A-Z0-9_]{2,}\b")
 
+# List numbering is not a fact. The model wrote its list as "1. Proof of income", the fence read
+# that 1 as an invented number, and the checklist silently showed nothing at all. Ordinals at the
+# start of a line or a sentence are skipped; every amount, date, percentage and identifier is
+# still checked, and a bare number inside a sentence still is.
+_LIST_MARKER = re.compile(r"(?:^|[\n.;:!?]\s*)(\d{1,2})[.)](?=\s|$)")
+
+
+def _checked_numbers(text):
+    markers = {m.start(1) for m in _LIST_MARKER.finditer(text)}
+    return [m for m in _NUMBER.finditer(text) if m.start() not in markers]
+
+
+def _around(text, start, end):
+    """A little context for a rejection, so a silent fallback can be diagnosed."""
+    return " ".join(text[max(0, start - 36):end + 36].split())
+
 
 def base_url():
     return os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
@@ -170,13 +186,15 @@ def fence_ok(words, packet_text):
     if not words or not words.strip():
         return False, "nothing came back"
     packet_numbers = {n.replace(",", "") for n in _NUMBER.findall(packet_text)}
-    for n in _NUMBER.findall(words):
-        if n.replace(",", "") not in packet_numbers:
-            return False, "a number that is not in the packet: " + n
+    for m in _checked_numbers(words):
+        if m.group(0).replace(",", "") not in packet_numbers:
+            return False, (f"a number that is not in the packet: {m.group(0)}"
+                           f"  (...{_around(words, m.start(), m.end())}...)")
     packet_idents = set(_IDENT.findall(packet_text))
-    for ident in _IDENT.findall(words):
-        if ident not in packet_idents:
-            return False, "an identifier that is not in the packet: " + ident
+    for m in _IDENT.finditer(words):
+        if m.group(0) not in packet_idents:
+            return False, (f"an identifier that is not in the packet: {m.group(0)}"
+                           f"  (...{_around(words, m.start(), m.end())}...)")
     return True, ""
 
 

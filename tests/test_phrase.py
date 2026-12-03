@@ -90,6 +90,14 @@ check("an invented date fails",
       phrase.fence_ok("Bring it by 2027-01-04.", packet_text)[0] is False)
 check("nothing back is a failure",
       phrase.fence_ok("", packet_text)[0] is False)
+# The model writes its list as "1. ...", and treating that 1 as an invented number made the
+# checklist show nothing at all. Numbering is not a fact; a bare number in a sentence still is.
+check("list numbering is not an invented number",
+      phrase.fence_ok("1. Gather your pay stubs.\n2. Then apply.", packet_text)[0] is True)
+check("a numbered item with a real invented figure still fails",
+      phrase.fence_ok("1. The limit is $9,999.", packet_text)[0] is False)
+check("a bare number inside a sentence is still checked",
+      phrase.fence_ok("You need 7 documents.", packet_text)[0] is False)
 
 print("\n4. a request to an OpenRouter endpoint asks for no data collection")
 os.environ["OPENAI_API_KEY"] = "not-a-real-key"

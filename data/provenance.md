@@ -10,13 +10,13 @@ quoted rule. See `docs/schema.md` s4 for that decision in writing.
 
 ## Store
 
-- nodes: 61
+- nodes: 62
 - relationships: 52
 - programmes: 6
 - tests: 15
 - documents: 11
 - organisations: 12
-- sources: 17
+- sources: 18
 - rule_edges: 52
 - confer_edges: 7
 
