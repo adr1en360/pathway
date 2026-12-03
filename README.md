@@ -32,10 +32,11 @@ being guessed at.
 Where the model does write words, every number and identifier in them is checked against the packet it
 was handed before she sees them. When that check fails, or there is no key, the fixed text is used.
 
-**Provider and model, for the optional layer only:** OpenRouter (`https://openrouter.ai/api/v1`), an
-OpenAI-compatible endpoint, keyed by `OPENAI_API_KEY` and named by `OPENAI_MODEL`. `OPENAI_BASE_URL`
-can point at any OpenAI-compatible endpoint instead, and `OPENAI_MODEL` deliberately has no default, so
-the model that runs is always the model that is named.
+**Provider and model:** OpenRouter (`https://openrouter.ai/api/v1`), an OpenAI-compatible endpoint,
+keyed by `OPENAI_API_KEY` and named by `OPENAI_MODEL`. This entry was run with **`openai/gpt-4o-mini`**,
+which is the value the setup below names. `OPENAI_BASE_URL` can point at any OpenAI-compatible endpoint
+instead, and `OPENAI_MODEL` deliberately has no default, so the model that runs is always the model that
+is named.
 
 **Turning it on.** Copy `.env.example` to `.env` in this folder and fill in `OPENAI_MODEL` and
 `OPENAI_API_KEY`. The engine reads that file when it starts, so the three variables do not have to be

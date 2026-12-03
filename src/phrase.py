@@ -194,8 +194,9 @@ rest out:
   pregnant: true or false
   helpAlready: array from [snap, wic, medicaid, ccdf, school]
 
-If her words do not say, leave the key out. Never guess and never fill a gap. Answer with the
-JSON object and nothing else."""
+If her words do not say, leave the key out. Never guess and never fill a gap: if she describes
+her hours in words without a number, such as "part time", leave hours out rather than choosing a
+number for her. Answer with the JSON object and nothing else."""
 
 PHRASE_PROMPT = """Rewrite the packet below in short, simple English for a mother in Indiana.
 
