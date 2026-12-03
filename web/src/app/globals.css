@@ -298,3 +298,17 @@ body { background: var(--sheet); }
   .demo-card .dd { font-size: 12px; line-height: 1.35; }
   .demo-card .dl { margin-top: 5px; }
 }
+
+/* Picker (2026-12-03): replaces the native selects on the intake cards.
+   Their open list is drawn by the operating system, a tall pale column
+   that ignores the design; this list is capped, scrolls, and uses the
+   app's own tokens. */
+.pick { position: relative; }
+.ages .pick { min-width: 92px; }
+.citypick .pick { margin-top: 6px; }
+.pick-btn { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--field-line); border-radius: 10px; background: var(--sheet); color: var(--ink); min-height: 44px; cursor: pointer; text-align: left; }
+.pick-chev { color: var(--muted); font-size: 12px; }
+.pick-list { margin-top: 6px; max-height: 216px; overflow-y: auto; scrollbar-width: thin; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px rgb(0 0 0 / 0.10); padding: 6px; }
+.pick-opt { display: block; width: 100%; text-align: left; font: inherit; padding: 9px 12px; border: none; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.pick-opt:hover { background: var(--panel); }
+.pick-opt[aria-selected="true"] { background: var(--selected-bg); font-weight: 700; }

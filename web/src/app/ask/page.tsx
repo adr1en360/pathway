@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SiteShell, PageHead } from "@/components/SiteShell";
+import Pick from "@/components/Pick";
 import { usePathway } from "@/lib/store";
 import type { Facts } from "@/lib/engine";
 import { cardList, firstMissing, HELP_CHOICES } from "@/lib/intake-cards";
@@ -248,10 +249,9 @@ export default function Intake() {
                 <div className="ages">
                   {Array.from({ length: children }).map((_, i) => (
                     <label key={i}>Child {i + 1} age
-                      <select aria-label={`Child ${i + 1} age`} value={draft.childAges[i] ?? 4}
-                        onChange={(e) => setDraft((d) => { const ages = [...d.childAges]; ages[i] = Number(e.target.value); return { ...d, childAges: ages }; })}>
-                        {Array.from({ length: 18 }).map((_, a) => <option key={a} value={a}>{a}</option>)}
-                      </select>
+                      <Pick ariaLabel={`Child ${i + 1} age`} value={String(draft.childAges[i] ?? 4)}
+                        options={Array.from({ length: 18 }).map((_, a) => ({ value: String(a), label: String(a) }))}
+                        onChange={(v) => setDraft((d) => { const ages = [...d.childAges]; ages[i] = Number(v); return { ...d, childAges: ages }; })} />
                     </label>
                   ))}
                 </div>
@@ -266,13 +266,9 @@ export default function Intake() {
               <p className="why">The rules and offices are different in each state. Pathway&apos;s checked rules cover Indiana.</p>
               <div className="citypick">
                 <label style={{ fontSize: 14, fontWeight: 600 }}>City and state
-                  <select aria-label="City and state" value={draft.city ?? "Indianapolis, Indiana"} style={{ display: "block", width: "100%", marginTop: 6 }}
-                    onChange={(e) => setDraft((d) => ({ ...d, city: e.target.value }))}>
-                    <option>Indianapolis, Indiana</option>
-                    <option>Fort Wayne, Indiana</option>
-                    <option>Evansville, Indiana</option>
-                    <option>Somewhere else</option>
-                  </select>
+                  <Pick ariaLabel="City and state" value={draft.city ?? "Indianapolis, Indiana"}
+                    options={["Indianapolis, Indiana", "Fort Wayne, Indiana", "Evansville, Indiana", "Somewhere else"].map((c) => ({ value: c, label: c }))}
+                    onChange={(v) => setDraft((d) => ({ ...d, city: v }))} />
                 </label>
               </div>
               <div className="foot"><button type="button" onClick={() => { setDraft((d) => ({ ...d, city: d.city ?? "Indianapolis, Indiana" })); next(); }}>Continue with this</button><button type="button" onClick={next}>Skip this one</button></div>
