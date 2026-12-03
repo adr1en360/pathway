@@ -30,7 +30,7 @@ export function householdSize(f: Facts): number {
   return (f.adults ?? 0) + f.childAges.length;
 }
 
-export type Verdict = "likely" | "open" | "undetermined";
+export type Verdict = "likely" | "open" | "undetermined" | "none";
 
 export type ProgrammeResult = {
   id: string;
@@ -121,6 +121,8 @@ export async function qualify(f: Facts): Promise<ProgrammeResult[]> {
       !p ? "undetermined"
         : p.verdict === "likely eligible" ? "likely"
         : p.verdict === "possibly eligible" ? "open"
+        : p.verdict === "open" ? "open"
+        : p.verdict === "not eligible" ? "none"
         : "undetermined";
     return {
       id: uiId,
@@ -160,6 +162,8 @@ export async function loadRoute(f: Facts): Promise<{
       !p ? "undetermined"
         : p.verdict === "likely eligible" ? "likely"
         : p.verdict === "possibly eligible" ? "open"
+        : p.verdict === "open" ? "open"
+        : p.verdict === "not eligible" ? "none"
         : "undetermined";
     return { id: uiId, name: p?.name ?? uiId, verdict: v, reason: p?.verdict_reason ?? "Not returned." };
   });
@@ -225,7 +229,7 @@ export async function loadRoute(f: Facts): Promise<{
   const medicaidLikely = medicaid?.verdict === "likely eligible";
   const medicaidBody = medicaidLikely
     ? `${cap(incomeReason(medicaid) ?? medicaid?.verdict_reason ?? "")}.`
-    : medicaid?.verdict === "possibly eligible"
+    : medicaid?.verdict === "possibly eligible" || medicaid?.verdict === "open"
       ? `${cap(medicaid?.verdict_reason ?? "")}. One more check settles it.`
       : "Pathway cannot settle health cover for this household yet, and it will not guess. This is not a refusal.";
 
@@ -273,7 +277,20 @@ export async function loadRoute(f: Facts): Promise<{
     },
   ];
 
-  return { verdicts, steps, docs: docsFrom(r), engineSteps: r.steps.map((s) => s.id) };
+  // A programme the engine has ruled out is not a step to take. It used to be rendered like
+  // any other, with the failing test's own words as its instruction, so the screen said "do
+  // this" and "a required test fails" at the same time. The programme pages still explain
+  // what each programme tests and who it is for.
+  const ruledOut = new Set(
+    Object.keys(GRAPH_ID).filter((uiId) => verdictOf(map, uiId)?.verdict === "not eligible"),
+  );
+
+  return {
+    verdicts,
+    steps: steps.filter((s) => !ruledOut.has(s.id)),
+    docs: docsFrom(r),
+    engineSteps: r.steps.map((s) => s.id),
+  };
 }
 
 function cap(s: string): string {

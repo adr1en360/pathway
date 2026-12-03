@@ -121,6 +121,14 @@ It asserts the layer's fact vocabulary, that an invented number or identifier is
 sees it, that an OpenRouter request asks for providers that collect nothing, and that everything
 falls back when nothing is configured.
 
+With the engine running, check the whole path over HTTP: twelve households through qualify, route,
+journey, step and blocker, every figure the engine shows against the cited layer, the boundaries on
+each income limit, and the rule that more income never improves an answer.
+
+```bash
+python tests/test_end_to_end.py   # needs the engine up; writes journeys, so reseed afterwards
+```
+
 Prove the graph earns its keep. Ask who can satisfy one WIC test:
 
 ```bash
@@ -261,6 +269,7 @@ src/server.py          the five operations over HTTP, for the app
 src/phrase.py          the optional model layer: her words to facts, a packet to plain English
 tests/test_frontier.py the route logic test, no framework needed
 tests/test_phrase.py   the model layer test: vocabulary, the fence, and the keyless fallback
+tests/test_end_to_end.py  the whole path over HTTP, and every figure against the cited layer
 web/                   the app: Next.js, no API key, renders what the engine returns
 ```
 

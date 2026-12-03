@@ -102,8 +102,16 @@ def build_route(hh, journey_id=JOURNEY, mcp=None):
     for c in conferrals:
         if (c["from_programme"] in sources and c["in_programme"] in in_scope
                 and c["in_programme"] not in sources):
-            live.append(in_scope[c["in_programme"]])
-            sources.append(c["in_programme"])
+            candidate = in_scope[c["in_programme"]]
+            # A conferral can carry a programme the family never applied for, which is the
+            # whole point for school meals: a SNAP approval certifies them outright. It
+            # cannot cure a test that failed on the facts. Without this guard a household
+            # with no children was handed a WIC application step, because SNAP covers WIC's
+            # income test while WIC's own category test had failed.
+            if any(t["status"] == "failed" for t in candidate["tests"]):
+                continue
+            live.append(candidate)
+            sources.append(candidate["programme"])
     # Several programmes can confer the same test: SNAP and Medicaid both satisfy WIC's income
     # test. Prefer SNAP, because it is a household benefit, so its conferral covers everyone,
     # while Medicaid's adjunctive route reaches only the member who is certified. Ties beyond

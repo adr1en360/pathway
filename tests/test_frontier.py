@@ -115,10 +115,28 @@ def main():
         check("school meals after SNAP is REQUIRED",
               classes.get("apply-school_meals") == "REQUIRED",
               str(classes.get("apply-school_meals")))
+        print("\n6. a programme that fails its own test is not carried onto the route")
+        # The bug this guards: a conferral pulled a programme the family had been ruled out of
+        # onto the route, because only one of its tests was covered. A household with no children
+        # was handed a WIC application step whose own justification read "a required test fails".
+        # School meals still needs that path: a SNAP approval certifies them outright.
+        single = {**qualify.PERSONA, "id": "frontier-single", "size": 1, "children_ages": [],
+                  "gross_monthly_income": 1200, "label": "One adult, no children"}
+        verdicts = {p["programme"]: p["verdict"]
+                    for p in qualify.qualifies(single, mcp=mcp)["programmes"]}
+        check("WIC says no to a household with no children", verdicts.get("WIC") == "not eligible",
+              str(verdicts.get("WIC")))
+        built_single = route.build_route(single, journey_id=JOURNEY + "-single", mcp=mcp)
+        ids = {s["id"] for s in built_single["steps"]}
+        check("no WIC application step for that household",
+              not any(i.startswith("apply-wic") or i.startswith("act-wic") for i in ids),
+              str(sorted(ids)))
+        check("no WIC document is gathered for it",
+              all("WIC" not in (s.get("why") or "") for s in built_single["steps"]), str(sorted(ids)))
     finally:
         mcp.close()
 
-    print("\n6. the committed store is still a clean seed")
+    print("\n7. the committed store is still a clean seed")
     committed_mcp = Mcp(committed)
     try:
         j = committed_mcp.one("MATCH (j:Journey) RETURN count(j) AS c")
